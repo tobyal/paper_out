@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="4" failures="9" skipped="0" tests="24" time="23.943" timestamp="2026-11-27T23:10:19.348669+08:00" hostname="ubuntu"><testcase classname="" name="external.cppflow.tests.collision_checking_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow/tests/collision_checking_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/collision_checking_test.py:6: in &lt;module&gt;
+    from cppflow.problem import problem_from_filename, Problem
+E   ModuleNotFoundError: No module named 'cppflow.problem'</error></testcase><testcase classname="" name="external.cppflow.tests.optimization_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow/tests/optimization_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/optimization_test.py:7: in &lt;module&gt;
+    from cppflow.problem import problem_from_filename
+E   ModuleNotFoundError: No module named 'cppflow.problem'</error></testcase><testcase classname="" name="external.cppflow.tests.problem_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow/tests/problem_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/problem_test.py:3: in &lt;module&gt;
+    from cppflow.problem import problem_from_filename, Problem
+E   ModuleNotFoundError: No module named 'cppflow.problem'</error></testcase><testcase classname="" name="external.cppflow.tests.search_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow/tests/search_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/search_test.py:8: in &lt;module&gt;
+    from cppflow.problem import problem_from_filename
+E   ModuleNotFoundError: No module named 'cppflow.problem'</error></testcase><testcase classname="external.cppflow.tests.evaluation_utils_test.EvaluationTest" name="test_angular_changes" time="0.107" /><testcase classname="external.cppflow.tests.evaluation_utils_test.EvaluationTest" name="test_mjac_consistency" time="0.014" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test___get_rotation_and_position_row_mask" time="4.493" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__get_prismatic_and_revolute_row_mask" time="0.002" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__get_r_and_J__pose" time="0.001"><failure message="TypeError: OptimizationParameters.__init__() missing 3 required positional arguments: 'lm_lambda', 'alpha_differencing_prismatic_scaling', and 'use_pose'">self = &lt;optimization_utils_test.OptimizationUtilsTest testMethod=test__get_r_and_J__pose&gt;
+
+    def test__get_r_and_J__pose(self):
+&gt;       opt_params = OptimizationParameters(
+            # General
+            seed_w_only_pose=False,
+            # Alphas
+            alpha_position=0.25,
+            alpha_rotation=1.5,
+            alpha_differencing=0.0,
+            alpha_virtual_configs=0.0,
+            alpha_self_collision=0.0,
+            alpha_env_collision=0.0,
+            # Pose
+            pose_do_scale_down_satisfied=False,
+            pose_ignore_satisfied_threshold_scale=None,
+            pose_ignore_satisfied_scale_down=None,
+            # Differencing
+            use_differencing=False,
+            differencing_do_ignore_satisfied=None,
+            differencing_ignore_satisfied_margin_deg=None,
+            differencing_ignore_satisfied_margin_cm=None,
+            differencing_do_scale_satisfied=False,
+            differencing_scale_down_satisfied_scale=None,
+            differencing_scale_down_satisfied_shift_invalid_to_threshold=None,
+            # Virtual Configs
+            use_virtual_configs=False,
+            virtual_configs=None,
+            n_virtual_configs=None,
+            # Collisions
+            use_self_collisions=False,
+            use_env_collisions=False,
+        )
+E       TypeError: OptimizationParameters.__init__() missing 3 required positional arguments: 'lm_lambda', 'alpha_differencing_prismatic_scaling', and 'use_pose'
+
+tests/optimization_utils_test.py:345: TypeError</failure></testcase><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__scale_down_rows_from_r_J_differencing_below_error" time="0.028" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__scale_down_rows_from_r_J_differencing_below_error_all_revolute" time="0.002" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__scale_down_rows_from_r_J_differencing_below_error_with_shift" time="0.004" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test__scale_down_rows_from_r_J_pose_below_error" time="0.071" /><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test_differencing_no_ignore_satisfied" time="0.001"><failure message="TypeError: OptimizationParameters.__init__() missing 3 required positional arguments: 'lm_lambda', 'alpha_differencing_prismatic_scaling', and 'use_pose'">self = &lt;optimization_utils_test.OptimizationUtilsTest testMethod=test_differencing_no_ignore_satisfied&gt;
+
+    def test_differencing_no_ignore_satisfied(self):
+        """Test that get_residual() returns the expected residual"""
+    
+        ndof = 7  # for panda
+        n = 4
+        robot = self.panda
+        target_path = torch.zeros((n, 7))
+        x = torch.tensor(
+            [
+                [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07],
+                [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+                [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07],
+                [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07],
+            ]
+        )
+        expected = torch.tensor(
+            [
+                0.09,
+                0.18,
+                0.27,
+                0.36,
+                0.45,
+                0.54,
+                0.63,
+                -0.09,
+                -0.18,
+                -0.27,
+                -0.36,
+                -0.45,
+                -0.54,
+                -0.63,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ]
+        )[:, None]
+        assert expected.shape == ((n - 1) * ndof, 1)
+        assert x.shape == (n, ndof)
+&gt;       opt_params = _get_pose_and_differencing_optimization_parameters(1.0, 1.0, 1.0)
+
+tests/optimization_utils_test.py:632: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+alpha_pos = 1.0, alpha_rot = 1.0, alpha_diff = 1.0
+
+    def _get_pose_and_differencing_optimization_parameters(
+        alpha_pos: float, alpha_rot: float, alpha_diff: float
+    ) -&gt; OptimizationParameters:
+&gt;       return OptimizationParameters(
+            # General
+            seed_w_only_pose=False,
+            # Alphas
+            alpha_position=alpha_pos,
+            alpha_rotation=alpha_rot,
+            alpha_differencing=alpha_diff,
+            alpha_virtual_configs=0.0,
+            alpha_self_collision=0.0,
+            alpha_env_collision=0.0,
+            # Pose
+            pose_do_scale_down_satisfied=False,
+            pose_ignore_satisfied_threshold_scale=None,
+            pose_ignore_satisfied_scale_down=None,
+            # Differencing
+            use_differencing=True,
+            differencing_do_ignore_satisfied=False,
+            differencing_ignore_satisfied_margin_deg=None,
+            differencing_ignore_satisfied_margin_cm=None,
+            differencing_do_scale_satisfied=False,
+            differencing_scale_down_satisfied_scale=None,
+            differencing_scale_down_satisfied_shift_invalid_to_threshold=None,
+            # Virtual Configs
+            use_virtual_configs=False,
+            virtual_configs=None,
+            n_virtual_configs=None,
+            # Collisions
+            use_self_collisions=False,
+            use_env_collisions=False,
+        )
+E       TypeError: OptimizationParameters.__init__() missing 3 required positional arguments: 'lm_lambda', 'alpha_differencing_prismatic_scaling', and 'use_pose'
+
+tests/optimization_utils_test.py:24: TypeError</failure></testcase><testcase classname="external.cppflow.tests.optimization_utils_test.OptimizationUtilsTest" name="test_filter_rows_from_r_J_differencing" time="0.007" /><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test_Plan" time="2.130"><failure message="TypeError: problem_from_filename() missing 1 required positional argument: 'problem_filename'">self = &lt;planners_test.PlannerTest testMethod=test_Plan&gt;
+
+    def test_Plan(self):
+&gt;       problem = problem_from_filename("", filepath_override="tests/fetch__s__truncated.yaml")
+E       TypeError: problem_from_filename() missing 1 required positional argument: 'problem_filename'
+
+tests/planners_test.py:96: TypeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test__get_fixed_random_latent" time="1.977"><failure message="AttributeError: 'Planner' object has no attribute '_get_fixed_random_latent'">self = &lt;planners_test.PlannerTest testMethod=test__get_fixed_random_latent&gt;
+
+    def test__get_fixed_random_latent(self):
+        """Sanity check _get_fixed_random_latent()"""
+        # --------------------
+        # Test 1: Per-k
+        k = 15
+        target_path_n_waypoints = 300
+        distribution = "uniform"
+        latent_vector_scale = 1.5
+        per_k_or_timestep = "per_k"
+&gt;       latent = self.mocked_planner._get_fixed_random_latent(
+            k, target_path_n_waypoints, distribution, latent_vector_scale, per_k_or_timestep
+        )
+E       AttributeError: 'Planner' object has no attribute '_get_fixed_random_latent'
+
+tests/planners_test.py:228: AttributeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_no_repeats_changing_ee_path" time="2.280"><failure message="AttributeError: 'int' object has no attribute 'shape'">self = &lt;planners_test.PlannerTest testMethod=test__get_k_ikflow_qpaths_no_repeats_changing_ee_path&gt;
+
+    def test__get_k_ikflow_qpaths_no_repeats_changing_ee_path(self):
+        """Check that no elements match one another in returned qpath tensors. with a changing target pose value this
+        should be the case
+    
+        Note: This test will fail if clamp_to_joint_limits is enabled.
+        """
+        # Setup inputs
+        k = 2
+        ee_path = torch.zeros((5, 7), device=DEVICE)
+        ee_path[:, 0] = torch.arange(5)
+        batched_latents = torch.zeros((10, 9), device=DEVICE)  # latents for qpath1 are all 0
+        batched_latents[5:, :] = 1.0  # latents for qpath2 are all 1
+    
+        # Call ikflow
+&gt;       ikflow_qpaths, _ = self.mocked_planner._get_k_ikflow_qpaths(  # pylint: disable=protected-access
+            k,
+            ee_path,
+            batched_latents,
+            clamp_to_joint_limits=False,
+        )
+
+tests/planners_test.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cppflow.planners.Planner object at 0x7f1300c54a00&gt;, ee_path = 2
+batched_latent = tensor([[0., 0., 0., 0., 0., 0., 0.],
+        [1., 0., 0., 0., 0., 0., 0.],
+        [2., 0., 0., 0., 0., 0., 0.],
+        [3., 0., 0., 0., 0., 0., 0.],
+        [4., 0., 0., 0., 0., 0., 0.]], device='cuda:0')
+k = tensor([[0., 0., 0., 0., 0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0., 0., 0., 0., 0.],
+        [0., 0., 0., 0., 0... 1., 1.],
+        [1., 1., 1., 1., 1., 1., 1., 1., 1.],
+        [1., 1., 1., 1., 1., 1., 1., 1., 1.]], device='cuda:0')
+clamp_to_joint_limits = False
+
+    def _get_k_ikflow_qpaths(
+        self,
+        ee_path: torch.Tensor,
+        batched_latent: torch.Tensor,
+        k: int,
+        clamp_to_joint_limits: bool = True,
+    ) -&gt; Tuple[List[torch.Tensor], torch.Tensor]:
+        """Returns k different config space paths for the given ee_path."""
+&gt;       n = ee_path.shape[0]
+E       AttributeError: 'int' object has no attribute 'shape'
+
+cppflow/planners.py:163: AttributeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_no_repeats_fixed_ee_path" time="1.829"><failure message="TypeError: Planner._get_k_ikflow_qpaths() got an unexpected keyword argument 'verbosity'">self = &lt;planners_test.PlannerTest testMethod=test__get_k_ikflow_qpaths_no_repeats_fixed_ee_path&gt;
+
+    def test__get_k_ikflow_qpaths_no_repeats_fixed_ee_path(self):
+        """Check that no elements from one qpath tensor are found in another. This should be the case when the two
+        qpaths have different latent vectors
+        """
+        k = 2
+        ee_path = torch.zeros((5, 7), device=DEVICE)
+        batched_latents = torch.zeros((10, 9), device=DEVICE)  # latents for qpath1 are all 0
+        batched_latents[5:, :] = 1.0  # latents for qpath2 are all 1
+    
+        # qpath1 and qpath2 should be completely different, because they have different latent vectors and the same
+        # ee_path. Elements
+&gt;       ikflow_qpaths, _ = self.mocked_planner._get_k_ikflow_qpaths(  # pylint: disable=protected-access
+            k, ee_path, batched_latents, verbosity=0, clamp_to_joint_limits=False
+        )
+E       TypeError: Planner._get_k_ikflow_qpaths() got an unexpected keyword argument 'verbosity'
+
+tests/planners_test.py:172: TypeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_same_input_same_output" time="1.716"><failure message="TypeError: Planner._get_k_ikflow_qpaths() got an unexpected keyword argument 'verbosity'">self = &lt;planners_test.PlannerTest testMethod=test__get_k_ikflow_qpaths_same_input_same_output&gt;
+
+    def test__get_k_ikflow_qpaths_same_input_same_output(self):
+        """Check that the output is the same for the same input"""
+        k = 2
+    
+        # Test #1: All zeros
+        ee_path = torch.zeros((5, 7), device=DEVICE)
+        batched_latents = torch.zeros((10, 9), device=DEVICE)
+&gt;       ikflow_qpaths, _ = self.mocked_planner._get_k_ikflow_qpaths(  # pylint: disable=protected-access
+            k, ee_path, batched_latents, verbosity=0
+        )
+E       TypeError: Planner._get_k_ikflow_qpaths() got an unexpected keyword argument 'verbosity'
+
+tests/planners_test.py:146: TypeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test_batch_ik_order" time="2.171"><failure message="TypeError: problem_from_filename() missing 1 required positional argument: 'problem_filename'">self = &lt;planners_test.PlannerTest testMethod=test_batch_ik_order&gt;
+
+    def test_batch_ik_order(self):
+        """Check that the output is the same for the same input"""
+    
+        # Test #1: All zeros
+        problem_name = "fetch_arm__s"
+&gt;       problem = problem_from_filename(problem_name)
+E       TypeError: problem_from_filename() missing 1 required positional argument: 'problem_filename'
+
+tests/planners_test.py:119: TypeError</failure></testcase><testcase classname="external.cppflow.tests.planners_test.PlannerTest" name="test_use_initial_configuration" time="2.937"><failure message="TypeError: Problem.__init__() missing 1 required positional argument: 'constraints'">self = &lt;planners_test.PlannerTest testMethod=test_use_initial_configuration&gt;
+
+    def test_use_initial_configuration(self):
+    
+        # Create a the planner
+        settings = PlannerSettings(
+            k=175,
+            tmax_sec=3.0,
+            anytime_mode_enabled=True,
+            do_rerun_if_large_dp_search_mjac=True,
+            do_rerun_if_optimization_fails=False,  # TODO: test again with this True
+            do_return_search_path_mjac=True,
+            verbosity=2,
+        )
+        planner = CppFlowPlanner(settings, self.panda)
+    
+        # Create a problem. This is the beginning of the panda__1cube problem
+        xyz_offset = np.array([0, 0.5421984559194368, 0.7885155964931997])
+        target_path = np.array(
+            [
+                [0.45, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],  # x, y, z, qw, x, y, z
+                [0.44547737, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.44095477, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.43643215, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.43190953, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.4273869, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.42286432, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.4183417, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.41381907, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.40929648, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+                [0.40477386, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0],
+            ]
+        )
+        target_path[:, 0:3] += xyz_offset
+        # q0 = torch.tensor(
+        #     [1.267967, 0.711829, -0.811080, -0.810924, -2.637594, 1.767759, 0.083284],
+        #     device=DEVICE,
+        #     dtype=torch.float32,
+        # )
+        q0 = _get_initial_configuration(self.panda, target_path[0])
+    
+        target_path = to_torch(target_path)
+        torch.testing.assert_close(
+            target_path[0][None, :], self.panda.forward_kinematics(q0[None, :]), atol=0.001, rtol=0.0
+        )
+    
+&gt;       problem = Problem(
+            target_path=target_path,
+            initial_configuration=q0[None, :],
+            robot=self.panda,
+            name="test-problem",
+            full_name="test-problem",
+            obstacles=[],
+            obstacles_Tcuboids=[],
+            obstacles_cuboids=[],
+            obstacles_klampt=[],
+        )
+E       TypeError: Problem.__init__() missing 1 required positional argument: 'constraints'
+
+tests/planners_test.py:311: TypeError</failure></testcase><testcase classname="external.cppflow.tests.utils_test.UtilsTest" name="test_TestSpecification" time="0.001" /><testcase classname="external.cppflow.tests.utils_test.UtilsTest" name="test_calc_hash" time="0.001" /></testsuite></testsuites>

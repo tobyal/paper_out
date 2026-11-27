@@ -1,0 +1,94 @@
+{
+  "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+  "platform": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+  "repos": {
+    "cppflow": {
+      "commit": "ce366d1b2a72a91d1807f6c607cc23864e9afc7b",
+      "status": ""
+    },
+    "ikflow": {
+      "commit": "19634d436eb805f22578b4c5b6526f96d91d0323",
+      "status": ""
+    },
+    "jrl": {
+      "commit": "ef4c2f6eb1ba84395ff0bb01d5b7713854df6908",
+      "status": ""
+    },
+    "cppflow_paper": {
+      "commit": "2b6ad3097ad06af17e8d7eacdff78bbc98a1c3be",
+      "status": ""
+    },
+    "ikflow_paper": {
+      "commit": "36d0bcded760d19320a4fe0f051532a6cb5f2816",
+      "status": ""
+    },
+    "jrl_paper": {
+      "commit": "590234f0f5275a4568a1b0b779b9e36536d5789d",
+      "status": ""
+    }
+  },
+  "source_hashes": {
+    "src/industrial_cppflow.egg-info/top_level.txt": "547a8a1c290d552d3c7792a29044b1e42cc57e493fb484dce46b051d12b813ed",
+    "src/industrial_cppflow.egg-info/requires.txt": "6bd31e587c06276bf231cec25395b5d4a0b1e38c4d2b00813b2dd96aad14f17a",
+    "src/industrial_cppflow.egg-info/SOURCES.txt": "f8ae134e4b073a00d8fe25e25a8ca1a85005e94fd28c5561d7522c0524d6ad85",
+    "src/industrial_cppflow.egg-info/PKG-INFO": "773fd6ebdeaa09a85fbe88fb10fc2b658aa3dfbe407a2aff2b012c3bb5b29732",
+    "src/industrial_cppflow.egg-info/dependency_links.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src/industrial_cppflow.egg-info/entry_points.txt": "e96ea4aaa96130df418de462faffb7352ee5bb45e3c59c853be84453efcdd330",
+    "src/industrial_cppflow/search.py": "13f8511921d5588c2f5a170a2ca738e17aa764fd2918094cc788d0dc4e3780de",
+    "src/industrial_cppflow/rapid.py": "753a63862b1e1a95e5a8b798c549f7d2446585146031700e42ab89f1894b6c9f",
+    "src/industrial_cppflow/collision.py": "bf2d46afa116d8612e2a36309cb71d7b363132649664e7adffeb37ebbd066ad5",
+    "src/industrial_cppflow/__init__.py": "d910bf18c09d8897951581f904206ecf702d0ea4c2cbd70c8a96ae44779769d3",
+    "src/industrial_cppflow/upstream_adapter.py": "470fa13ceb014779ddf1938dcc0fe4d1e4a11a1c579134e87c76492c6623d966",
+    "src/industrial_cppflow/evaluation.py": "116f89a4c851a41af9f081812d1cb9251bb25ba4535dc2f50af071bb824edef8",
+    "src/industrial_cppflow/learning.py": "a759459293d3cec4323aba9013b87e7a75438d6b4e88b1e530c33ac2ad64e78e",
+    "src/industrial_cppflow/io.py": "07b44451eaf0de1472f4c9ad9a90819358303ecb60c6e5b5a484fe79e3aaa1f8",
+    "src/industrial_cppflow/geometry.py": "66b2b65702cacf52c89d394629dce5be1e8a84fffd3711a1b10533b6def8e73d",
+    "src/industrial_cppflow/robot.py": "0af99d18f96a451463ac59166e718a04ae9db5c1371cf6a1e4a26f2c883e2914",
+    "src/industrial_cppflow/preprocessing.py": "53d7bc2507ee8e36fa7d48f10d7ad1271a176434f0dd61426d48580073d36b1b",
+    "src/industrial_cppflow/cli.py": "caca23ab72fdaa7c938b817c2a3ef2e11c4a88b15eebddd305cb91e7a4f34b38",
+    "scripts/fit_capsules.py": "a7361521aa825e4c881dd751ea44092ba4f80f2795c8b0f6847761e51a4cad0a",
+    "scripts/isaac_scene_audit.py": "e5200a0ba9708a1667c7adc5905f3381fd39337d77183407b6d53591025fe0c8",
+    "scripts/convert_station_geometry.py": "4140e5e800730f88bada367b8f4667d9f7448a5b1626367b873edf6a37300f9b",
+    "scripts/audit_jacobian.py": "7c38ca8a3e502c27a39dfd93573ba65f9a80bc3afee9eede6fbabab85d4dbca2",
+    "scripts/make_debug_paths.py": "5841f47e766bf7574adbde0c1c06cac69dce61fc4da0fdf530e69ae8bbd7aa4e",
+    "scripts/audit_upstream_failures.py": "ffd24fd5f346a540fc499071d268661e63574d05e552654a5c5117c33bd47e9f",
+    "scripts/benchmark_debug.py": "252a013974b344fecc3f18aaa8dcb8a12ab3b5303dcfbd627934ee1fe7397dae",
+    "scripts/audit_multi_capsules.py": "ebca77c0409cf3d08b363b5351b20d45100204437020734dc444b7fddba90c82",
+    "scripts/benchmark_upstream_suite.py": "ab79635ffad7fe2593ea37d69f1aadd918b5962914ca43d6d374bebc597f5c75",
+    "scripts/upstream_benchmark.py": "81d4b20d4cdb3915068f5c60933ba179bd974ef76462c2323938be43d3d3dee6",
+    "scripts/plan_cppflow.py": "4bde59598feeca08bbd11322470f1850d1e927655091a17824e4da1c34339c02",
+    "scripts/aggregate_results.py": "eac55ce1df1250c1b6c89b95a52a10af1d09527def23a3dddc4f8ee4581e16ae",
+    "scripts/fit_multi_capsules.py": "0906793f353e101dab2e9c8c1fdc0ea3ee6635aa8428ac08e73f7a1559151172",
+    "scripts/train_ikflow.py": "a47edf618fa59c4e09b946b1d007f82747f89b345f49e6959bc21f0329fb4702",
+    "scripts/capture_provenance.py": "f323f1d4ea2d072265de870c42f9a85b2669dbedf4868508459a3445414baadf",
+    "scripts/audit_capsules.py": "c09d42b898b02776e9549778f914867a3eee31998dcd2dee3075b8ab258b7bfb",
+    "scripts/register_industrial_tasks.py": "f2d544fe8e68c29d61b87ed0efdebf6af05b1a38edcfab504c7cbcc49b6ea0e7",
+    "scripts/make_figures.py": "64ce3ad25d4219157b14ffeece54c3ccf5d708e2ad61abebfe2ff828155ab284",
+    "scripts/isaac_smoke.py": "fa7ee54333b784bc50dc3ccb4765aef19de50db7ae97fabd2cbc0f0312eec2f1",
+    "scripts/correct_scope_metadata.py": "7fcb52183f3d32b3a7a43e8a52f963ded7382b37d2ae7db0c4b711bbb67db239",
+    "scripts/prepare_dense_replay.py": "0c91c3035bd7fd05549899324c356009c1b46e3c123327e77359a655d85ea7fe",
+    "scripts/validate_kinematics.py": "cb21788109677a74897fa7ecc1e76b748bf2c5a2489242fc78dc25c6a632859a",
+    "scripts/write_report.py": "9ff2f44093a35daec7ba1648d660f6ea88d9b15a54a24af94bc198f401171204",
+    "scripts/run_pipeline.py": "917f6b5ada868313e3593cf954885ad1706a281e285dea73eb29474a39e7b789",
+    "scripts/evaluate_ikflow.py": "6fdb02b9ad9c4dee8015e324ce7357dce874cb46f0b8bcfbbfb39cf1f7cd9cf6",
+    "scripts/isaac_validate_robot.py": "5d47d733953ab99494d1ba7f69e3a9af9c3cbf552bfca0b1e29f15ba1c0ff74e",
+    "scripts/inspect_step.py": "59616826f7df147ce7f2262f9c434a1e3354b4093af3adb72c836a6a5337ec75",
+    "tests/test_upstream_adapter.py": "cd5bd7c0ba81f71d27e427aafd13303a8157c32faa57586637a18a3fa0e79294",
+    "tests/test_data_regression.py": "835c9fdffa6860e534c26ab8900230931aa541a358450e383ca828d097ed7cc5",
+    "tests/test_geometry.py": "b661fd1da7e237018afb4e8eafcc0d5289d6b06557db778e800b44c2df4b6035",
+    "tests/test_robot.py": "f3c735b74ef52f46b831e369b71e199fbae42db549372b5af12a5d5303ba7580",
+    "tests/test_evaluation_search.py": "a076baffbc1070f5fec7796ad1666e2a291e769a6d6ee5883d244640e96b32e3",
+    "configs/verified/abb.json": "a9bfe3f12e64d485c3749d7309670b4e8e987886b9f0532735d9ec5d9f12a8b5",
+    "configs/assumption/abb_reconstructed.json": "3bacd0df65b3f48ea962cf24cdae4d2fdf18a19972fc9c128869101b564ec7cd"
+  },
+  "official_weights_sha256": {
+    "/home/kxliu/.cache/ikflow/models/fetch__sleek-microwave-65__global_step%3D9.25M.pkl": "6cd6d17cb75c10b3ef467f6389a54abaf4bfa7c4dd6112f5c1cc34a1fb650c8e",
+    "/home/kxliu/.cache/ikflow/models/fetch_arm__major-hill-186__global_step%3D9.25M.pkl": "f3ac72817c957d01ad1b77438aaaa07c2959379427f5392de529e805dacb5ffe",
+    "/home/kxliu/.cache/ikflow/models/panda__lyric-puddle-191__global_step%3D5.25M.pkl": "1ca739a595c31779292778aedd3e431cb697b48c3a2a4ea7c59e7fde1faa3d59"
+  },
+  "local_debug_weights": {
+    "checkpoints/abb_debug_10k_seed0/best_weights.pkl": "4d997006ebed2a196a5f0fa2d2a67e2742d99171cf5e17f16f5dd478cee05af2",
+    "checkpoints/abb_debug_100k_seed0/best_weights.pkl": "fa6c8c0074744406fda52043873d375c5dcf861f596925ff541f705518219416"
+  },
+  "gpu": "0, NVIDIA RTX A6000, 595.84, 49140 MiB\n1, NVIDIA RTX A6000, 595.84, 49140 MiB\n2, NVIDIA RTX A6000, 595.84, 49140 MiB\n3, NVIDIA RTX A6000, 595.84, 49140 MiB\n"
+}

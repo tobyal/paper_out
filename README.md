@@ -1,0 +1,80 @@
+# Industrial CppFlow
+
+Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
+
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。任务书见 `docs/Codex_CppFlow_Master_Prompt.md`。
+
+**当前尚未完成正式工业验收。** `E_debug` 是重建模型的合成 FK 路径测试，不能替代原始 162 条任务。实际结果、失败和缺失参数见 `docs/experiment_report.md`、`docs/PROGRESS.md`、`docs/blockers.md`。
+
+## 执行位置
+
+本地镜像：`E:\codex_projects\paper_out\industrial_cppflow`。远程执行目录：`ubuntuA6000:/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow`。原始数据只读副本位于远程 `data/raw/涂装工站`，21 个文件 SHA256 已核对。
+
+以下命令在远程项目根目录执行。规划/训练用 `envs/planning/bin/python`（Python 3.10/PyTorch 2.7.0+cu126），论文提交版本用 `envs/paper/bin/python`（Python 3.8.19/PyTorch 2.3.0），CAD 用 `envs/geometry/bin/python`。Isaac Sim 入口是 `/mnt/sda/ubuntu/isaac-sim-development/isaac-sim/python.sh`，实际版本 6.0.1-rc.7。
+
+先设置 `export CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`。Isaac 使用 GPU0；不要终止其他用户作业。下载走现有 SSH 反向代理：`export http_proxy=http://127.0.0.1:17891 https_proxy=http://127.0.0.1:17891`。后续连接使用 `ssh -o ClearAllForwardings=yes ubuntuA6000`，避免重复占用转发端口。
+
+## 数据与阶段恢复
+
+```bash
+envs/planning/bin/python -m industrial_cppflow.cli --help
+envs/planning/bin/python -m industrial_cppflow.cli inspect_data --data-root data/raw/涂装工站 --analysis-root data/analysis --output-root data
+envs/planning/bin/python -m industrial_cppflow.cli prepare_paths --data-root data/raw/涂装工站 --analysis-root data/analysis --output-root data/processed --resume
+envs/planning/bin/python -m industrial_cppflow.cli run_pipeline --from-stage 1 --profile full --resume --gpu 2
+envs/planning/bin/python scripts/register_industrial_tasks.py --resume
+```
+
+Orchestrator 支持阶段、profile、配置/数据路径、机器人/窗口、模式/场景、种子、预算与 GPU 参数。缺标定时，正式 Phase 2–6 写入 BLOCKED，继续处理和汇总独立分支。**参数补齐后的全自动正式执行仍未完成**：通过门禁后明确返回 NOT_RUN，仍需接入真实任务坐标、各机器人搜索域、可靠碰撞模型和训练验收。不能把 CLI 存在理解为已完成工业实验。
+
+全部正式任务状态在 `results/industrial/task_status.csv`。25,920 个预定方法/场景/种子组合在 `planned_runs.csv`，不是已执行次数。
+
+## 上游复现
+
+```bash
+envs/planning/bin/python -m industrial_cppflow.cli upstream_benchmark --problem panda__1cube --seed 0 --budget 60 --output-root results/E0/new_trial --resume
+envs/planning/bin/python scripts/benchmark_upstream_suite.py --seeds 10 --budget 60 --resume
+envs/planning/bin/python scripts/benchmark_upstream_suite.py --seeds 10 --budget 60 --resume --problems fetch__rot_yz2 fetch_arm__rot_yz2 --output-root results/E0/official/standard_rot_yz2
+cd external/cppflow_paper
+../../envs/paper/bin/python scripts/evaluate.py --planner_name CppFlowPlanner --problem panda__1cube
+```
+
+第一套 130 次包含旧 rot_yz 变体；另 20 次覆盖当前官方清单中的 rot_yz2。汇总区分标准集合与旧变体。上游两个版本的原测试存在失败，日志保留，没有修改上游源文件隐藏失败。
+
+## 名义模型与实际训练
+
+```bash
+envs/planning/bin/python -m industrial_cppflow.cli build_robot --config configs/assumption/abb_reconstructed.json --output-root assets/assumption_robot --assumption-debug
+envs/planning/bin/python -m industrial_cppflow.cli validate_kinematics --config configs/assumption/abb_reconstructed.json --output-root assets/assumption_robot --jrl
+envs/planning/bin/python -m industrial_cppflow.cli generate_ikflow_dataset --urdf assets/assumption_robot/robot.urdf --output-root checkpoints/abb_debug_100k_seed0 --samples 100000 --resume
+envs/planning/bin/python -m industrial_cppflow.cli train_ikflow --urdf assets/assumption_robot/robot.urdf --output-root checkpoints/abb_debug_100k_seed0 --samples 100000 --steps 10000 --resume
+envs/planning/bin/python -m industrial_cppflow.cli evaluate_ikflow --urdf assets/assumption_robot/robot.urdf --checkpoint-root checkpoints/abb_debug_100k_seed0 --output-root results/E1/abb_debug_100k/run001 --refinement-batch-size 8192 --resume
+```
+
+实际训练复用官方条件归一化流和 SoftFlow 损失：10k 样本/2k 步、100k 样本/10k 步，各有独立 1k 验证和 1k 测试。**未自碰撞过滤，未收敛验收，不是正式工业模型。** `latest.pt` 保存模型、优化器、调度器和随机状态；最佳权重、逐步损失、数据 hash 均保留。继续训练前应保存原最佳权重快照，改变数据/模型身份必须用新目录。
+
+## 规划、基线、消融
+
+```bash
+envs/planning/bin/python scripts/make_debug_paths.py --urdf assets/assumption_robot/robot.urdf --output-root data/debug_paths
+envs/planning/bin/python -m industrial_cppflow.cli plan_cppflow --urdf assets/assumption_robot/robot.urdf --robot-config configs/assumption/abb_reconstructed.json --checkpoint-root checkpoints/abb_debug_100k_seed0 --target-npz data/debug_paths/fk_fixture_1.npz --output-root results/E_debug/new_cppflow --scene kinematics_debug --assumption-debug --seed 0 --budget 60
+envs/planning/bin/python -m industrial_cppflow.cli run_fixed_ik --urdf assets/assumption_robot/robot.urdf --robot-config configs/assumption/abb_reconstructed.json --checkpoint-root checkpoints/abb_debug_100k_seed0 --target-npz data/debug_paths/fk_fixture_1.npz --output-root results/E_debug/new_fixed --scene kinematics_debug --assumption-debug
+envs/planning/bin/python -m industrial_cppflow.cli benchmark --checkpoint-root checkpoints/abb_debug_100k_seed0 --output-root results/E_debug/ablation_100k --seeds 3 --resume
+```
+
+完整链路复用官方潜变量采样、IKFlow、DP 递推和交替 LM。单独的 adapter 修正真实关节差分、末端固定法兰 Jacobian、独立有效解追踪；DP 保留上游 100/1000 惩罚与 5 rad/m 平移缩放。另一个无量纲 DP 是单独测试实现。
+
+B1=上一解初值加四个固定随机重启；B2=数值候选+DP；B3=数值候选+DP+同一 LM。A/B/C/D 为 flow、flow+DP、flow+LM、完整链路，受控消融单轮 K=175；CppFlow 独立入口支持预算内增广。B0 固定轴与自由七轴搜索空间不同，分开报告。合成实验不能支持工业优劣结论。
+
+## Isaac Sim 与汇总
+
+```bash
+envs/planning/bin/python -m industrial_cppflow.cli convert_station_geometry --data-root data/raw/涂装工站 --output-root assets/station_debug --resume
+envs/planning/bin/python scripts/prepare_dense_replay.py --urdf assets/assumption_robot/robot.urdf --path results/E_debug/ablation_10k/fk_fixture_1/CppFlow/2/run001/path.npz --output-root results/isaac_replay/new_replay
+CUDA_VISIBLE_DEVICES=0 envs/planning/bin/python -m industrial_cppflow.cli replay_and_validate --urdf assets/assumption_robot/robot.urdf --reference results/isaac_replay/new_replay/reference.npz --output-root results/isaac_replay/new_replay/run001
+CUDA_VISIBLE_DEVICES=3 RUN_UPSTREAM_TESTS=1 envs/planning/bin/python -m pytest tests -q
+envs/planning/bin/python -m industrial_cppflow.cli aggregate_results
+```
+
+`build_isaac_scene` 和 `replay_and_validate` 复用真实导入/回放脚本，先构建再读取 articulation 实测位姿。PhysX overlap_mesh 是凸近似，已观察到大量近似重叠，不能作为详细碰撞/最小间隙验收。工站 USD 是视觉资产，未把未经验证的 LOD 当成可靠 collider。
+
+已有成功/失败运行不覆盖，不同配置用新 output-root。Suite 的 resume 跳过已有终态，不把旧失败偷偷替换成新成功。恢复前先读 PROGRESS 和 suite_progress；上游、工业账本、合成调试结果始终独立。

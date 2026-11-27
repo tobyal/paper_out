@@ -1,0 +1,17 @@
+parameter,value,unit,status,source,verification,scope,unknown
+robot_model,IRB4400/L10-253,,DOCUMENTED,original STEP filename and assembly labels,CAD assembly parsed,all,controller mechanical revision still unconfirmed
+tcp_ECCO_0_50_NEW,null,m/wxyz,MISSING,RAPID reference only,controller tooldata required,all,T_F_TCP
+tcp_ECCO_45_50_NEW,null,m/wxyz,MISSING,RAPID reference only,controller tooldata required,all,T_F_TCP
+tcp_ECCO_75_50_NEW,null,m/wxyz,MISSING,RAPID reference only,controller tooldata required,all,T_F_TCP
+wobj_isvwobj_pegsus,null,m/wxyz,MISSING,RAPID reference only,controller wobjdata required,R11/R12/R22,T_C_O and mechanical unit
+wobj_isvwobj_Hercules,null,m/wxyz,MISSING,RAPID reference only,controller wobjdata required,R21,T_C_O and mechanical unit
+rail_direction,null,sign,MISSING,station text only states along X,controller configuration required,all,positive direction
+rail_zero_offset,null,m,MISSING,no controller backup identified,controller configuration required,all,zero offset
+rail_physical_limits,null,m,MISSING,observed extax is not physical limit,controller configuration required,all,travel limits
+nominal_lengths,0.2;0.68;0.89;0.15;1.5;0.085,m,RECONSTRUCTED,ABB product manual page54 and original STEP,independent FK consistency only,debug,site calibration
+revolute_limits,-165..165;-70..95;-60..65;-200..200;-120..120;-400..400,deg,DOCUMENTED,ABB product manual page52,nominal mechanical limits only,debug,actual controller overrides
+rail_training_domain,-2.728751..3.501742,m,OBSERVED,RAPID extax union,shared debug training domain only,debug,per-robot physical domain
+flange_rotation_y,90,deg,ASSUMED,nominal flange frame choice,FK and Jacobian implementation tested,debug,controller flange convention
+joint_velocity_parser_placeholder,1,rad/s or m/s,ASSUMED,JRL requires positive finite metadata,not used for drives or timing,debug,true velocity limits
+robot_self_collision_proxy,84 capsules,,NOT_VALIDATED,clustered source mesh triangles,100 false positives in 101 test states,debug,accurate normal assembly contact exclusions and full geometry
+vehicle_source_units,0.001,m per numeric unit,ASSUMED,OBJ bounds and vehicle scale,original USD declaration conflict retained,debug,verified CAD coordinate convention

@@ -1,0 +1,12 @@
+collision_validation,convex_overlap_states,dense_target_pose_status,industrial_success,path,position_max_mm,rotation_max_deg,samples,scope,status
+DEBUG_CONVEX_OVERLAP_ONLY,79,PASSED,False,results/isaac_replay/cppflow_debug_1/run002/validation.json,0.002148947516069659,5.526052856152689e-05,79,shared reconstructed URDF vs Isaac measured flange; NOT site calibration,PASSED
+NO_QUERY_MESHES,0,PASSED,False,results/isaac_replay/cppflow_debug_1/run001/validation.json,0.002148947516069659,5.526052856152689e-05,79,shared reconstructed URDF vs Isaac measured flange; NOT site calibration,PASSED
+,,,False,results/isaac_robot/run002/validation.json,,,,,FAILED
+,,,False,results/isaac_robot/run003/validation.json,,,,,FAILED
+NOT_RUN,,,False,results/isaac_robot/run006/validation.json,0.004360399261582518,0.0008339613076810432,100,shared reconstructed URDF vs Isaac measured flange; NOT site calibration,PASSED
+,,,False,results/isaac_robot/run001/validation.json,,,,,FAILED
+,,,False,results/isaac_robot/run005/validation.json,,,,,FAILED
+,,,False,results/isaac_robot/run004/validation.json,,,,,FAILED
+,,,False,results/isaac_station/run001/validation.json,,,,known-collision/noncollision/refresh regression only; vehicle geometry visual only,PASSED
+,,,False,results/kinematics/jacobian_audit/validation.json,,,,,PASSED
+,,,False,results/isaac_smoke/run001/validation.json,,,,headless_app_stage_asset_loading_only,PASSED

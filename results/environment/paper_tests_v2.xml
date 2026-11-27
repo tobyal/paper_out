@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="3" failures="4" skipped="0" tests="20" time="25.410" timestamp="2026-11-27T23:24:17.022654" hostname="ubuntu"><testcase classname="" name="external.cppflow_paper.tests.optimization_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow_paper/tests/optimization_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../envs/python/cpython-3.8.19-linux-x86_64-gnu/lib/python3.8/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/optimization_test.py:18: in &lt;module&gt;
+    from cppflow.lm_residuals_naive import LmResidualFnsNaive
+E   ModuleNotFoundError: No module named 'cppflow.lm_residuals_naive'</error></testcase><testcase classname="" name="external.cppflow_paper.tests.optimization_utils_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow_paper/tests/optimization_utils_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../envs/python/cpython-3.8.19-linux-x86_64-gnu/lib/python3.8/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/optimization_utils_test.py:15: in &lt;module&gt;
+    from cppflow.lm_residuals_naive import LmResidualFnsNaive
+E   ModuleNotFoundError: No module named 'cppflow.lm_residuals_naive'</error></testcase><testcase classname="" name="external.cppflow_paper.tests.self_collision_ml_test" time="0.000"><error message="collection failure">ImportError while importing test module '/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow_paper/tests/self_collision_ml_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../envs/python/cpython-3.8.19-linux-x86_64-gnu/lib/python3.8/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/self_collision_ml_test.py:8: in &lt;module&gt;
+    from cppflow.config import device
+E   ImportError: cannot import name 'device' from 'cppflow.config' (/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow_paper/cppflow/config.py)</error></testcase><testcase classname="external.cppflow_paper.tests.collision_checking_test.CollisionCheckingTest" name="test_qpaths_filtered_the_same" time="2.838" /><testcase classname="external.cppflow_paper.tests.evaluation_utils_test.EvaluationTest" name="test_angular_changes" time="0.004" /><testcase classname="external.cppflow_paper.tests.evaluation_utils_test.EvaluationTest" name="test_mjac_consistency" time="0.006" /><testcase classname="external.cppflow_paper.tests.math_utils_test.MathUtilsTest" name="test_tile_tensor" time="0.001" /><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test_Plan" time="3.878"><failure message="AttributeError: 'Planner' object has no attribute '_plan_from_qpath'">self = &lt;planners_test.PlannerTest testMethod=test_Plan&gt;
+
+    def test_Plan(self):
+        problem = problem_from_filename("", filepath_override="tests/fetch__s__truncated.yaml")
+        assert isinstance(problem.robot, Robot), f"problem.robot is {type(problem.robot)}, should be Robot"
+        planner = Planner(problem.robot, is_mock=True)
+        problem.target_path = problem.target_path[0:5, :]
+    
+        qpath = torch.randn((5, 8))
+&gt;       plan = planner._plan_from_qpath(qpath, problem)
+E       AttributeError: 'Planner' object has no attribute '_plan_from_qpath'
+
+tests/planners_test.py:86: AttributeError</failure></testcase><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test__get_fixed_random_latent" time="1.325"><failure message="AssertionError: 0.07501377165317535 != 0 within 0.03 delta (0.07501377165317535 difference)">self = &lt;planners_test.PlannerTest testMethod=test__get_fixed_random_latent&gt;
+
+    def test__get_fixed_random_latent(self):
+        """Sanity check _get_fixed_random_latent()"""
+        # --------------------
+        # Test 1: Per-k
+        k = 15
+        target_path_n_waypoints = 300
+        distribution = "uniform"
+        latent_scale_parameter = 1.5
+        per_k_or_timestep = "per_k"
+        latent = self.mocked_planner._get_fixed_random_latent(
+            k, target_path_n_waypoints, distribution, latent_scale_parameter, per_k_or_timestep
+        )
+        # Test that the latents are nearly uniform, and also that there are k unique ones
+        self.assertEqual(latent.shape, (4500, 9))
+&gt;       self.assert_nearly_uniform(latent, -0.75, 0.75)
+
+tests/planners_test.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/planners_test.py:57: in assert_nearly_uniform
+    self.assertAlmostEqual(x.mean().item(), 0, delta=max_delta)
+E   AssertionError: 0.07501377165317535 != 0 within 0.03 delta (0.07501377165317535 difference)</failure></testcase><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_no_repeats_changing_ee_path" time="1.363" /><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_no_repeats_fixed_ee_path" time="1.336" /><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test__get_k_ikflow_qpaths_same_input_same_output" time="1.408" /><testcase classname="external.cppflow_paper.tests.planners_test.PlannerTest" name="test_batch_ik_order" time="3.441"><failure message="TypeError: cannot unpack non-iterable PlannerResult object">self = &lt;planners_test.PlannerTest testMethod=test_batch_ik_order&gt;
+
+    def test_batch_ik_order(self):
+        """Check that the output is the same for the same input"""
+    
+        # Test #1: All zeros
+        problem_name = "fetch_arm__s"
+        problem = problem_from_filename(problem_name)
+        planner = PlannerSearcher(problem.robot)
+        verbosity = 0
+    
+        set_seed()  # set seed to ensure that ikflow returns the same tensor back
+&gt;       plan_pre_search, _, _ = planner.generate_plan(
+            problem, k=15, verbosity=verbosity, batch_ik_order="pre_search", run_batch_ik=True
+        )
+E       TypeError: cannot unpack non-iterable PlannerResult object
+
+tests/planners_test.py:108: TypeError</failure></testcase><testcase classname="external.cppflow_paper.tests.problem_test.ProblemTest" name="test_offset_target_path" time="0.000" /><testcase classname="external.cppflow_paper.tests.problem_test.ProblemTest" name="test_path_length_calculation" time="0.000"><failure message="TypeError: __init__() missing 3 required positional arguments: 'obstacles_Tcuboids', 'obstacles_cuboids', and 'obstacles_klampt'">self = &lt;problem_test.ProblemTest testMethod=test_path_length_calculation&gt;
+
+    def test_path_length_calculation(self):
+        target_path = np.array([
+            [0, 0, 0, 1.0, 0, 0, 0],
+            [0, 0, 0, 1.0, 0, 0, 0],
+            [0, 0, 0, 1.0, 0, 0, 0],
+            [0, 0, 0, 1.0, 0, 0, 0],
+        ])
+&gt;       problem = self._get_problem(target_path)
+
+tests/problem_test.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;problem_test.ProblemTest testMethod=test_path_length_calculation&gt;
+target_path = array([[0., 0., 0., 1., 0., 0., 0.],
+       [0., 0., 0., 1., 0., 0., 0.],
+       [0., 0., 0., 1., 0., 0., 0.],
+       [0., 0., 0., 1., 0., 0., 0.]])
+
+    def _get_problem(self, target_path):
+&gt;       return Problem(
+            target_path=target_path,
+            robot=None,
+            name=None,
+            full_name=None,
+            obstacles=[],
+        )
+E       TypeError: __init__() missing 3 required positional arguments: 'obstacles_Tcuboids', 'obstacles_cuboids', and 'obstacles_klampt'
+
+tests/problem_test.py:11: TypeError</failure></testcase><testcase classname="external.cppflow_paper.tests.problem_test.ProblemTest" name="test_problem" time="1.357" /><testcase classname="external.cppflow_paper.tests.search_test.SearchTest" name="test_joint_limit_almost_violations" time="1.565" /><testcase classname="external.cppflow_paper.tests.search_test.SearchTest" name="test_joint_limit_avoidance" time="1.909" /><testcase classname="external.cppflow_paper.tests.utils_test.UtilsTest" name="test_TestSpecification" time="0.001" /><testcase classname="external.cppflow_paper.tests.utils_test.UtilsTest" name="test_calc_hash" time="0.001" /></testsuite></testsuites>

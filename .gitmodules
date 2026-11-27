@@ -1,0 +1,18 @@
+[submodule "cppflow"]
+	path = external/cppflow
+	url = https://github.com/jstmn/cppflow.git
+[submodule "ikflow"]
+	path = external/ikflow
+	url = https://github.com/jstmn/ikflow.git
+[submodule "jrl"]
+	path = external/jrl
+	url = https://github.com/jstmn/Jrl.git
+[submodule "cppflow_paper"]
+	path = external/cppflow_paper
+	url = https://github.com/jstmn/cppflow.git
+[submodule "ikflow_paper"]
+	path = external/ikflow_paper
+	url = https://github.com/jstmn/ikflow.git
+[submodule "jrl_paper"]
+	path = external/jrl_paper
+	url = https://github.com/jstmn/Jrl.git

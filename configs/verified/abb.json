@@ -1,0 +1,43 @@
+{
+  "name": "abb_irb4400_l10_rail",
+  "scope": "verified industrial configuration, incomplete",
+  "kinematics": {
+    "status": "MISSING",
+    "urdf": null
+  },
+  "rail": {
+    "status": "MISSING",
+    "direction": null,
+    "zero_offset_m": null,
+    "physical_limits_m": null
+  },
+  "collision_model": {
+    "status": "MISSING"
+  },
+  "tools": {
+    "ECCO_0_50_NEW": {
+      "status": "MISSING",
+      "T_F_TCP": null
+    },
+    "ECCO_45_50_NEW": {
+      "status": "MISSING",
+      "T_F_TCP": null
+    },
+    "ECCO_75_50_NEW": {
+      "status": "MISSING",
+      "T_F_TCP": null
+    }
+  },
+  "wobjs": {
+    "isvwobj_pegsus": {
+      "status": "MISSING",
+      "T_C_O": null,
+      "mechanical_unit": null
+    },
+    "isvwobj_Hercules": {
+      "status": "MISSING",
+      "T_C_O": null,
+      "mechanical_unit": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "run_records": 298,
+  "validation_records": 11,
+  "formal_industrial_success_count": 0,
+  "selection": "all saved actual run records; historical reruns included and identified by full path",
+  "summary_selection": "latest run ID per same experiment/task/method/seed; all earlier records retained in runs.csv",
+  "publication_status": "preliminary diagnostic tables; timing contention and historical code revisions prohibit paper claims"
+}

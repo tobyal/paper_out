@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.cache/
+.venv/
+.env
+.env.*
+
+# Private inputs, CAD derivatives, model weights and local runtimes stay offline.
+/data/
+/assets/
+/checkpoints/
+/envs/
+/deliveries/
+/docs/sources/
+*.tgz
+*.tar.gz
+
+# Official implementations are tracked only as pinned Git submodules.
+/external/*
+
+# Publish the experiment report evidence, not raw trajectories or machine logs.
+/results/*
+!/results/aggregate/
+!/results/environment/
+/results/environment/*
+!/results/environment/provenance.json
+!/results/environment/planning_freeze.txt
+!/results/environment/paper_freeze.txt
+!/results/environment/geometry_freeze.txt
+!/results/environment/planning_requirements.lock
+!/results/environment/project_tests_v2.log
+!/results/environment/project_tests_v2.xml
+!/results/environment/upstream_tests_continued.log
+!/results/environment/upstream_tests_continued.xml
+!/results/environment/paper_tests_v2.log
+!/results/environment/paper_tests_v2.xml
+!/results/environment/all_cli_help_v2.log
+!/results/environment/cli_help.txt

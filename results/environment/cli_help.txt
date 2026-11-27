@@ -1,0 +1,30 @@
+usage: cli.py [-h]
+              {upstream_benchmark,validate_kinematics,run_fixed_ik,generate_ikflow_dataset,train_ikflow,evaluate_ikflow,plan_cppflow,build_isaac_scene,replay_and_validate,convert_station_geometry,benchmark,aggregate_results,run_pipeline,register_industrial_tasks,build_robot,inspect_data,prepare_paths}
+              ...
+
+Industrial CppFlow: reproducible, evidence-based stages
+
+positional arguments:
+  {upstream_benchmark,validate_kinematics,run_fixed_ik,generate_ikflow_dataset,train_ikflow,evaluate_ikflow,plan_cppflow,build_isaac_scene,replay_and_validate,convert_station_geometry,benchmark,aggregate_results,run_pipeline,register_industrial_tasks,build_robot,inspect_data,prepare_paths}
+    upstream_benchmark  Run upstream_benchmark.py
+    validate_kinematics
+                        Run validate_kinematics.py
+    run_fixed_ik        Run plan_cppflow.py
+    generate_ikflow_dataset
+                        Run train_ikflow.py
+    train_ikflow        Run train_ikflow.py
+    evaluate_ikflow     Run evaluate_ikflow.py
+    plan_cppflow        Run plan_cppflow.py
+    build_isaac_scene   Run isaac_validate_robot.py
+    replay_and_validate
+                        Run isaac_validate_robot.py
+    convert_station_geometry
+                        Run convert_station_geometry.py
+    benchmark           Run benchmark_debug.py
+    aggregate_results   Run aggregate_results.py
+    run_pipeline        Run run_pipeline.py
+    register_industrial_tasks
+                        Run register_industrial_tasks.py
+
+options:
+  -h, --help            show this help message and exit

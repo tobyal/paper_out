@@ -1,0 +1,9 @@
+{
+  "failed_runs": 29,
+  "violated_conditions": {
+    "self_collision": 4,
+    "limits": 7,
+    "environment_collision": 22
+  },
+  "note": "Exact limit checks retained. Tiny floating-point overshoots reported separately; thresholds were not silently relaxed."
+}

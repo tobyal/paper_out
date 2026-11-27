@@ -1,0 +1,6 @@
+experiment,failed,first_valid_median_success_only_s,industrial_success,passed,robot,runs,success_2_5s,success_50s,success_rate,time_failure_handling
+E0,1,1.5478160288184881,False,59,fetch,60,0.9333333333333333,0.9833333333333333,0.9833333333333333,right censored; excluded only from explicitly success-only median
+E0,12,1.5601695217192173,False,48,fetch_arm,60,0.75,0.8,0.8,right censored; excluded only from explicitly success-only median
+E0,16,1.0271801645867527,False,14,panda,30,0.4666666666666667,0.4666666666666667,0.4666666666666667,right censored; excluded only from explicitly success-only median
+E_debug,81,0.8215132434852421,False,64,ABB_reconstructed,145,0.31724137931034485,0.4413793103448276,0.4413793103448276,right censored; excluded only from explicitly success-only median
+integration,1,0.13979362323880196,False,1,unknown,2,0.5,0.5,0.5,right censored; excluded only from explicitly success-only median

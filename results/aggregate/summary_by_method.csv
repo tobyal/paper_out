@@ -1,0 +1,22 @@
+experiment,failed,first_valid_median_success_only_s,industrial_success,method,passed,runs,scope,success_2_5s,success_50s,success_rate,time_failure_handling,variant
+E0,28,1.5517575200647116,False,official_CppFlow,102,130,official upstream,0.7461538461538462,0.7846153846153846,0.7846153846153846,right censored; excluded only from explicitly success-only median,official_standard
+E0,1,0.9554208051413298,False,official_CppFlow,19,20,official upstream,0.9,0.95,0.95,right censored; excluded only from explicitly success-only median,legacy_rot_yz
+E_debug,9,,False,A_flow,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,0,0.24693572986871004,False,B0_fixed,9,9,ASSUMPTION diagnostic,1.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,0,1.0710898283869028,False,B1_numeric,9,9,ASSUMPTION diagnostic,1.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,9,,False,B2_numeric_DP,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,0,5.264402478002012,False,B3_numeric_DP_LM,9,9,ASSUMPTION diagnostic,0.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,9,,False,B_flow_DP,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,7,0.2474209456704557,False,C_flow_LM,2,9,ASSUMPTION diagnostic,0.2222222222222222,0.2222222222222222,0.2222222222222222,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,7,0.3999827937223017,False,CppFlow,2,9,ASSUMPTION diagnostic,0.2222222222222222,0.2222222222222222,0.2222222222222222,right censored; excluded only from explicitly success-only median,ablation_100k
+E_debug,9,,False,A_flow,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,0,0.2550735520198941,False,B0_fixed,9,9,ASSUMPTION diagnostic,1.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,0,1.0841416912153363,False,B1_numeric,9,9,ASSUMPTION diagnostic,1.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,9,,False,B2_numeric_DP,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,0,5.417073246091604,False,B3_numeric_DP_LM,9,9,ASSUMPTION diagnostic,0.0,1.0,1.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,9,,False,B_flow_DP,0,9,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,4,0.26206373423337936,False,C_flow_LM,5,9,ASSUMPTION diagnostic,0.5555555555555556,0.5555555555555556,0.5555555555555556,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,8,0.3203649837523699,False,CppFlow,1,9,ASSUMPTION diagnostic,0.1111111111111111,0.1111111111111111,0.1111111111111111,right censored; excluded only from explicitly success-only median,ablation_10k
+E_debug,1,,False,CppFlow,0,1,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,initial_debug
+integration,1,,False,CppFlow,0,1,ASSUMPTION diagnostic,0.0,0.0,0.0,right censored; excluded only from explicitly success-only median,initial_debug
+integration,0,0.13979362323880196,False,B0_fixed,1,1,ASSUMPTION diagnostic,1.0,1.0,1.0,right censored; excluded only from explicitly success-only median,initial_debug

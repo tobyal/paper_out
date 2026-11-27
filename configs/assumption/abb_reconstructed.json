@@ -1,0 +1,190 @@
+{
+  "name": "abb_irb4400_l10_rail_reconstructed",
+  "scope": "ASSUMPTION / engineering debug only; not calibrated industrial experiments",
+  "kinematics": {
+    "status": "RECONSTRUCTED",
+    "source": "ABB 3HAC022032-001 AB p54 + source STEP cylindrical axes",
+    "unknown": "wrist signs and flange frame require controller/reference pose verification; auxiliary parallel linkage omitted"
+  },
+  "rail": {
+    "status": "ASSUMED",
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "zero_offset_m": 0,
+    "range_basis": "observed union, not physical limits"
+  },
+  "collision_model": {
+    "status": "MISSING"
+  },
+  "tools": {},
+  "wobjs": {},
+  "joints": [
+    {
+      "name": "external_axis",
+      "type": "prismatic",
+      "parent": "rail_base",
+      "child": "robot_base",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": [
+        -2.728751,
+        3.501742
+      ],
+      "mesh": "assets/cad_audit/base.stl"
+    },
+    {
+      "name": "joint_1",
+      "type": "revolute",
+      "parent": "robot_base",
+      "child": "link_1",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": [
+        -2.8797932657906435,
+        2.8797932657906435
+      ],
+      "mesh": "assets/cad_audit/link01.stl"
+    },
+    {
+      "name": "joint_2",
+      "type": "revolute",
+      "parent": "link_1",
+      "child": "link_2",
+      "xyz": [
+        0.2,
+        0,
+        0.68
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        -1.2217304763960306,
+        1.6580627893946132
+      ],
+      "mesh": "assets/cad_audit/link02.stl"
+    },
+    {
+      "name": "joint_3",
+      "type": "revolute",
+      "parent": "link_2",
+      "child": "link_3",
+      "xyz": [
+        0,
+        0,
+        0.89
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        -1.0471975511965976,
+        1.1344640137963142
+      ],
+      "mesh": "assets/cad_audit/link03.stl"
+    },
+    {
+      "name": "joint_4",
+      "type": "revolute",
+      "parent": "link_3",
+      "child": "link_4",
+      "xyz": [
+        0,
+        0,
+        0.15
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": [
+        -3.490658503988659,
+        3.490658503988659
+      ],
+      "mesh": "assets/cad_audit/link04.stl"
+    },
+    {
+      "name": "joint_5",
+      "type": "revolute",
+      "parent": "link_4",
+      "child": "link_5",
+      "xyz": [
+        1.5,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ],
+      "mesh": "assets/cad_audit/link05.stl"
+    },
+    {
+      "name": "joint_6",
+      "type": "revolute",
+      "parent": "link_5",
+      "child": "link_6",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "limits": [
+        -6.981317007977318,
+        6.981317007977318
+      ],
+      "mesh": "assets/cad_audit/link06.stl"
+    },
+    {
+      "name": "flange_frame",
+      "type": "fixed",
+      "parent": "link_6",
+      "child": "flange",
+      "xyz": [
+        0.085,
+        0,
+        0
+      ],
+      "rpy": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "status": "ASSUMED orientation; DOCUMENTED nominal 85mm distance"
+    }
+  ]
+}
