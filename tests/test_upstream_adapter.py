@@ -50,3 +50,49 @@ def test_damping_and_fixed_rail_are_scoped():
         assert q[0,1].item()<2.
     assert opt.ALT_LOSS_V2_1_POSE.lm_lambda==damping
     assert opt.clamp_to_joint_limits is clamp
+
+
+def test_tcp_jacobian_and_restoration():
+    import torch
+    from types import SimpleNamespace
+    from jrl.config import DEVICE
+    from industrial_cppflow.robot import jrl_robot,SerialRobot
+    from industrial_cppflow.tcp_optimization import tcp_frame
+    from industrial_cppflow.geometry import tool_poses
+    path=Path(__file__).resolve().parents[1]/'assets/assumption_robot/robot.urdf'
+    r=jrl_robot(path);ind=SerialRobot(path)
+    q=np.array([[1.2,.2,-.3,.6,.7,.5,-.9],[-1.,-.4,.1,-.3,.4,-.7,1.3]])
+    x=torch.tensor(q,device=DEVICE,dtype=torch.float32);original=r.forward_kinematics(x).clone()
+    tool=np.eye(4);tool[:3,3]=[.05,-.02,.59]
+    problem=SimpleNamespace(target_path=original.clone())
+    with tcp_frame(r,problem,tool):
+        expected=np.array([ind.jacobian(row,tool)[[3,4,5,0,1,2]] for row in q])
+        np.testing.assert_allclose(r.jacobian(x).cpu(),expected,atol=1e-6)
+        np.testing.assert_allclose(r.forward_kinematics(x).cpu()[:,:3],tool_poses(ind.fk(q),tool)[:,:3],atol=1e-6)
+    torch.testing.assert_close(r.forward_kinematics(x),original)
+    torch.testing.assert_close(problem.target_path,original)
+
+
+def test_bounded_pose_update_descends_tcp_error():
+    import torch
+    from types import SimpleNamespace
+    from jrl.config import DEVICE
+    from industrial_cppflow.robot import jrl_robot
+    from industrial_cppflow.tcp_optimization import tcp_frame
+    from industrial_cppflow.stable_lm import pose_error,stable_pose_step
+    from cppflow.lm_hyper_parameters import ALT_LOSS_V2_1_POSE
+    from industrial_cppflow.upstream_adapter import industrial_semantics
+    path=Path(__file__).resolve().parents[1]/'assets/assumption_robot/robot.urdf';r=jrl_robot(path)
+    torch.manual_seed(51);limits=torch.tensor(r.actuated_joints_limits,device=DEVICE,dtype=torch.float32)
+    q=limits[:,0]+(.2+.6*torch.rand((32,7),device=DEVICE))*(limits[:,1]-limits[:,0])
+    x=(q+.3*torch.randn_like(q)).clamp(limits[:,0]+1e-5,limits[:,1]-1e-5)
+    problem=SimpleNamespace(robot=r,target_path=r.forward_kinematics(q));tool=np.eye(4);tool[2,3]=.59
+    with tcp_frame(r,problem,tool),industrial_semantics('kinematics_debug',lm_damping=.001):
+        params=ALT_LOSS_V2_1_POSE;weights=torch.tensor([params.alpha_rotation]*3+[params.alpha_position]*3,device=DEVICE)[None,:,None]
+        before=(pose_error(r,x,problem.target_path)*weights).square().sum((1,2))
+        updated=stable_pose_step(problem,SimpleNamespace(x=x),params)
+        after=(pose_error(r,updated,problem.target_path)*weights).square().sum((1,2))
+        assert bool((after<=before+1e-6).all())
+        assert float(after.mean())<float(before.mean())*.8
+        assert float((updated-x)[:,0].abs().max())<=.060001
+        assert float((updated-x)[:,1:].abs().max())<=.300001

@@ -10,7 +10,7 @@ import numpy as np
 
 
 @contextmanager
-def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value=None):
+def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value=None,stable_pose=False):
     import torch
     import cppflow.search as search
     import cppflow.optimization as opt
@@ -59,15 +59,44 @@ def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value
         if lm_damping<=0:raise ValueError('LM damping must be positive')
         for params in (opt.ALT_LOSS_V2_1_DIFF,opt.ALT_LOSS_V2_1_POSE):patch(params,'lm_lambda',lm_damping)
     patch(search,'_get_mjacs',mjacs);patch(opt,'x_is_valid',valid)
+    if stable_pose:
+        from .stable_lm import stable_pose_step
+        patch(opt,'levenberg_marquardt_only_pose',stable_pose_step)
     try:yield
     finally:
         for obj,key,value in reversed(saved):setattr(obj,key,value)
 
 
 def physical_dp(robot,candidates,self_collision,env_collision):
-    """Official DP recurrence with physical deltas; original 5 rad/m scaling."""
-    from cppflow.search import dp_search
-    return dp_search(robot,candidates,self_collision,env_collision,use_cuda=True,verbosity=0)
+    """Official bottleneck recurrence, streamed over time and destination rows.
+
+    Preserves upstream penalties, tie breaking and the V2 physical joint deltas.
+    The previous K*K*(N-1)*DOF temporary exhausted 48 GB on real long paths.
+    This implementation needs O(K*N + 128*K*DOF), without pruning candidates.
+    """
+    import torch
+    from cppflow.search import joint_limit_almost_violations_3d,K_JLIM_COST,K_COLLISION_COST
+    q=candidates;k,n,dof=q.shape
+    external=(K_JLIM_COST*joint_limit_almost_violations_3d(robot,q)
+              +K_COLLISION_COST*(self_collision+env_collision)).to(q.device)
+    costs=external[:,0].clone()
+    memo=torch.zeros((k,n),dtype=torch.int64,device=q.device)
+    scale=torch.ones(dof,device=q.device,dtype=q.dtype)
+    scale[robot.prismatic_joint_idxs]=5.
+    for t in range(1,n):
+        next_cost=torch.empty_like(costs)
+        for start in range(0,k,128):
+            stop=min(start+128,k)
+            delta=(q[start:stop,t,None,:]-q[None,:,t-1,:]).abs()*scale
+            transitions=torch.maximum(delta.amax(2),costs[None,:])
+            transitions=transitions+external[start:stop,t,None]
+            next_cost[start:stop],memo[start:stop,t]=transitions.min(1)
+        costs=next_cost
+    # Backtracking on CPU avoids one GPU synchronization per timestep.
+    index=int(costs.argmin());back=memo.cpu().numpy();indices=[]
+    for t in range(n-1,-1,-1):
+        indices.append(index);index=int(back[index,t])
+    return q[torch.tensor(indices[::-1],device=q.device),torch.arange(n,device=q.device)]
 
 
 def make_sampler(solver,k,budget):

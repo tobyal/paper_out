@@ -12,7 +12,8 @@ from industrial_cppflow.evaluation import evaluate_path
 from industrial_cppflow.learning import load_solver,refine_pose
 from industrial_cppflow.upstream_adapter import industrial_semantics,physical_dp,make_sampler
 from industrial_cppflow.nominal import external_series
-from industrial_cppflow.geometry import tool_poses
+from industrial_cppflow.geometry import tool_poses,angular_distance
+from industrial_cppflow.tcp_optimization import tcp_frame
 
 
 def main():
@@ -22,12 +23,15 @@ def main():
     p.add_argument('--assumption-debug',action='store_true');p.add_argument('--capsules')
     p.add_argument('--scope',choices=['synthetic_debug','industrial_nominal','verified_industrial'],default='verified_industrial')
     p.add_argument('--scene',choices=['kinematics_debug','self_only','vehicle_env'],default='self_only')
-    p.add_argument('--method',choices=['CppFlow','A_flow','B_flow_DP','C_flow_LM','B0_fixed','B1_numeric','B2_numeric_DP','B3_numeric_DP_LM'],default='CppFlow')
+    p.add_argument('--method',choices=['CppFlow','A_flow','B_flow_DP','C_flow_LM','B0_fixed','B1_numeric','B2_numeric_DP','B3_numeric_DP_LM','B4_numeric_continuation'],default='CppFlow')
     p.add_argument('--seed',type=int,default=0);p.add_argument('--k',type=int,default=175)
     p.add_argument('--budget',type=float,default=60);p.add_argument('--resume',action='store_true')
     p.add_argument('--single-round',action='store_true',help='Same candidate budget for controlled module ablation')
     p.add_argument('--lm-damping',type=float,default=1e-6,help='Recorded sensitivity; official default is 1e-6')
     p.add_argument('--rail-mode',choices=['free_7dof','fixed_original'],default='free_7dof')
+    p.add_argument('--tcp-residual',action='store_true',help='Optimize the same nominal TCP used for acceptance')
+    p.add_argument('--stable-pose',action='store_true',help='Scaled SO(3) pose LM with bounded updates and backtracking')
+    p.add_argument('--selection-policy',choices=['legacy','pose_first'],default='pose_first')
     a=p.parse_args();out=Path(a.output_root);out.mkdir(parents=True,exist_ok=True)
     if (out/'metrics.json').exists():
         if a.resume:
@@ -35,7 +39,7 @@ def main():
             expected_scope='synthetic_debug' if a.assumption_debug else a.scope
             prior_scope=prior.get('scope','synthetic_debug' if prior.get('assumption_debug') else 'verified_industrial')
             if prior_scope!=expected_scope:raise ValueError('Resume experiment scope differs')
-            for key in ('method','seed','k','budget','single_round','scene','assumption_debug'):
+            for key in ('method','seed','k','budget','single_round','scene','assumption_debug','tcp_residual','stable_pose','selection_policy'):
                 if prior.get(key)!=getattr(a,key):raise ValueError('Resume configuration mismatch: '+key)
             for key,default in (('lm_damping',1e-6),('rail_mode','free_7dof')):
                 expected='fixed_original' if key=='rail_mode' and a.method=='B0_fixed' else getattr(a,key)
@@ -51,7 +55,7 @@ def main():
     implementation={}
     root=Path(__file__).resolve().parents[1]
     for source in [Path(__file__),*[root/'src/industrial_cppflow'/name for name in
-            ('upstream_adapter.py','robot.py','geometry.py','evaluation.py','learning.py','nominal.py')]]:
+            ('upstream_adapter.py','robot.py','geometry.py','evaluation.py','learning.py','nominal.py','tcp_optimization.py','numeric_continuation.py','stable_lm.py')]]:
         content=source.read_bytes();snapshot=out/'implementation'/source.name;snapshot.parent.mkdir(exist_ok=True)
         snapshot.write_bytes(content);implementation[source.name]=sha256(snapshot)
     cfg=read_json(a.robot_config)
@@ -72,7 +76,7 @@ def main():
         if not a.capsules:raise CalibrationMissing('self_only requires explicit collision proxy')
         caps={k:None if v is None else torch.tensor(v,device=DEVICE) for k,v in read_json(a.capsules)['capsules'].items()}
     robot=jrl_robot(a.urdf,caps)
-    numerical=a.method.startswith(('B0_','B1_','B2_','B3_'))
+    numerical=a.method.startswith(('B0_','B1_','B2_','B3_','B4_'))
     if not numerical and not a.checkpoint_root:raise ValueError('IKFlow methods require --checkpoint-root')
     # Supplying the checkpoint to numerical comparison runs preserves the
     # historical seeded RNG initialization. Pure numerical CLI use needs none.
@@ -143,17 +147,39 @@ def main():
         from cppflow.collision_detection import qpaths_batched_self_collisions,qpaths_batched_env_collisions
         return qpaths_batched_self_collisions(problem,q),qpaths_batched_env_collisions(problem,q)
     def select_without_dp(q,sc,ec):
-        # Identical deterministic seed rule for A and C: penalties then physical
-        # normalized bottleneck then pose error, stable lowest-index tie break.
         fk=robot.forward_kinematics(q.reshape(-1,7)).reshape(len(q),n,7)
+        if a.selection_policy=='pose_first':
+            # Pose feasibility before continuity; include orientation and the
+            # actual acceptance TCP. Sub-tolerance errors receive equal rank.
+            actual=tool_poses(fk.detach().cpu().numpy().reshape(-1,7),tool).reshape(len(q),n,7)
+            position=np.linalg.norm(actual[:,:,:3]-task_target[None,:,:3],axis=2)/.0001
+            rotation=angular_distance(actual[:,:,3:],task_target[None,:,3:])/np.deg2rad(.1)
+            pose_score=np.maximum(position,rotation)
+            delta=np.abs(np.diff(q.detach().cpu().numpy(),axis=1));delta[:,:,0]/=.02;delta[:,:,1:]/=np.deg2rad(7)
+            continuity=delta.max((1,2)) if n>1 else np.zeros(len(q))
+            collision=(sc+ec).sum(1).cpu().numpy()
+            order=np.lexsort((np.arange(len(q)),continuity,np.maximum(pose_score.max(1)-1,0),
+                (pose_score>1).sum(1),collision))
+            return q[int(order[0])]
         pos=torch.linalg.vector_norm(fk[:,:,:3]-T[:,:3],dim=2).mean(1)
         d=(q[:,1:]-q[:,:-1]).abs();d[:,:,0]/=.02;d[:,:,1:]/=np.deg2rad(7)
         penalty=(sc+ec).sum(1)*1000
         cost=penalty+d.amax((1,2))+pos
         return q[cost.argmin()]
     try:
-        with industrial_semantics(a.scene,observe,a.lm_damping,fixed_rail):
-            if a.method in ('B0_fixed','B1_numeric'):
+        with industrial_semantics(a.scene,observe,a.lm_damping,fixed_rail,a.stable_pose):
+            if a.method=='B4_numeric_continuation':
+                from industrial_cppflow.numeric_continuation import solve
+                with tcp_frame(robot,problem,tool,True):
+                    chains,detail=measured('numeric',lambda:solve(robot,problem.target_path,a.k,
+                        max(.001,a.budget-(time.perf_counter()-started))))
+                write_json(out/'continuation.json',detail)
+                # Validate completed chains independently, keeping all initial
+                # seeds in the denominator and reporting a failed run if none pass.
+                for chain in chains:
+                    if observe(chain,'bounded_continuation'):break
+                    if time.perf_counter()-started>a.budget:break
+            elif a.method in ('B0_fixed','B1_numeric'):
                 # Continuous numerical baseline: previous valid seed, then four
                 # fixed RNG restarts. Same exact thresholds, no access to truth q.
                 from scipy.optimize import least_squares
@@ -213,9 +239,10 @@ def main():
                     else:path=measured('dp',lambda:physical_dp(robot,candidates,sc_all,ec_all))
                     observe(path,'seed');rounds.append({'round':round_id,'candidate_paths':len(candidates),'seconds':time.perf_counter()-started})
                     if a.method not in ('A_flow','B_flow_DP','B2_numeric_DP') and time.perf_counter()-started<a.budget:
-                        res=measured('lm',lambda:run_lm_optimization(problem,path,max_n_steps=75,
-                            tmax_sec=max(.001,a.budget-(time.perf_counter()-started)),return_if_valid_after_n_steps=0,
-                            convergence_threshold=.005,verbosity=0))
+                        with tcp_frame(robot,problem,tool,a.tcp_residual):
+                            res=measured('lm',lambda:run_lm_optimization(problem,path,max_n_steps=75,
+                                tmax_sec=max(.001,a.budget-(time.perf_counter()-started)),return_if_valid_after_n_steps=0,
+                                convergence_threshold=.005,verbosity=0))
                         observe(res.x_opt,'LM_return')
                     if valids or a.single_round or a.method!='CppFlow':break
                     round_id+=1
