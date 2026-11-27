@@ -74,7 +74,9 @@ def run_nominal_pipeline(a):
                 record=run(6,'isaac_replay',command,out/'replay'/'isaac'/'validation.json',isaac=True)
                 record['densification']=prep
         else:
-            record=run(7,'aggregate',[sys.executable,'scripts/aggregate_nominal.py','--root',a.output_root])
+            # A resumed single-task pipeline must not overwrite the global
+            # multi-experiment publication table with its one-task subset.
+            record=run(7,'aggregate',[sys.executable,'scripts/aggregate_nominal.py','--root',str(out),'--output-root',str(out/'aggregate')])
         records.append(record);print(record,flush=True)
         write_json(out/'progress.json',{'scope':'Industrial Nominal Simulation','stages':records,
             'verified_industrial_complete':False,'collision_validation_required_separately':True})

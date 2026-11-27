@@ -1,11 +1,39 @@
 {
   "scope": "Industrial Nominal Simulation, kinematics-only pilot",
   "selection": "All saved runs including repeated attempts; not an unbiased 162-task success rate",
-  "run_count": 1,
+  "run_count": 132,
   "methods": {
+    "A_flow": {
+      "runs": 18,
+      "kinematic_successes": 0
+    },
+    "B_flow_DP": {
+      "runs": 18,
+      "kinematic_successes": 0
+    },
+    "C_flow_LM": {
+      "runs": 18,
+      "kinematic_successes": 4
+    },
     "CppFlow": {
-      "runs": 1,
-      "kinematic_successes": 1
+      "runs": 38,
+      "kinematic_successes": 17
+    },
+    "B0_fixed": {
+      "runs": 10,
+      "kinematic_successes": 4
+    },
+    "B1_numeric": {
+      "runs": 12,
+      "kinematic_successes": 0
+    },
+    "B2_numeric_DP": {
+      "runs": 9,
+      "kinematic_successes": 0
+    },
+    "B3_numeric_DP_LM": {
+      "runs": 9,
+      "kinematic_successes": 0
     }
   },
   "collision_validated_runs": 0,
