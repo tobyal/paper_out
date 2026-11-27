@@ -166,6 +166,17 @@ def main():
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     colors=dict(zip(models,plt.rcParams['axes.prop_cycle'].by_key()['color']))
+    ablation=complete.get('fast_r12_ablation_corrected_seed2')
+    if ablation:
+        from matplotlib.colors import ListedColormap
+        tasks=sorted(set(r['task_id'] for r in ablation));methods=['A_flow','B_flow_DP','C_flow_LM','CppFlow']
+        lookup={(r['task_id'],r['method']):r['success'] for r in ablation}
+        values=np.array([[lookup[(t,m)] for m in methods] for t in tasks])
+        fig,ax=plt.subplots(figsize=(6,7));ax.imshow(values,aspect='auto',interpolation='nearest',cmap=ListedColormap(['#eceff1','#1565c0']),vmin=0,vmax=1)
+        ax.set_xticks(range(4),[name+'\n'+str(values[:,i].sum())+'/'+str(len(tasks)) for i,name in enumerate(['Flow','Flow + DP','Flow + LM','Full'])])
+        ax.set_yticks(range(24),tasks);ax.tick_params(axis='y',labelsize=8)
+        ax.set_title('R12 single-round ablation, seed 2, K175\nBlue: passed; gray: failed (unchanged constraints)')
+        fig.tight_layout();fig.savefig(out/'module_ablation.png',dpi=180);fig.savefig(out/'module_ablation.pdf');plt.close(fig)
     model_runs={name:complete.get('fast_r12_model_'+name) for name in models}
     if all(model_runs.values()) and len(set(r['model'] for r in synthetic))==len(models):
         labels=['V2 20k','FK bound 1','FK bound 100','NLL reset +10k','NLL 100k']
@@ -181,7 +192,7 @@ def main():
         axes[1].set(ylabel='Complete R12 paths solved',ylim=(0,26))
         fig.tight_layout();fig.savefig(out/'model_transfer.png',dpi=180);fig.savefig(out/'model_transfer.pdf');plt.close(fig)
     if cmp:
-        fig,axes=plt.subplots(1,2,figsize=(11,4))
+        fig,axes=plt.subplots(1,2,figsize=(11,4.5))
         per_robot=cmp[1:];x=np.arange(len(per_robot))
         axes[0].bar(x-.18,[100*r['cppflow_success']/r['n'] for r in per_robot],width=.36,label='CppFlow adapted')
         axes[0].bar(x+.18,[100*r['numeric_success']/r['n'] for r in per_robot],width=.36,label='Numeric continuation')
@@ -191,9 +202,10 @@ def main():
             grid=np.r_[0,np.geomspace(.01,50,200)]
             axes[1].plot(grid,[(times<=t).mean()*100 for t in grid],label=label)
         axes[1].set(xlabel='Measured online time (s)',ylabel='Solved / all 162 paths (%)',xlim=(0,50),ylim=(0,105))
-        for ax in axes:ax.legend(fontsize=8)
+        handles,labels=axes[0].get_legend_handles_labels()
+        fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.5,.94),ncol=2,fontsize=9)
         fig.suptitle('Frozen seed 1, same A6000 shared server; kinematics only')
-        fig.tight_layout();fig.savefig(out/'all162_confirmation.png',dpi=180);fig.savefig(out/'all162_confirmation.pdf');plt.close(fig)
+        fig.tight_layout(rect=[0,0,1,.86]);fig.savefig(out/'all162_confirmation.png',dpi=180);fig.savefig(out/'all162_confirmation.pdf');plt.close(fig)
     if curves:
         fig,axes=plt.subplots(1,2,figsize=(11,4))
         for name,loss in curves.items():

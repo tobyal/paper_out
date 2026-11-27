@@ -1,6 +1,7 @@
 {
   "complete_cohorts": [
     "fast_all162_cpp_seed1",
+    "fast_all162_numeric_seed1",
     "fast_r12_ablation_corrected_seed2",
     "fast_r12_damping1e2_seed2",
     "fast_r12_damping1e3_seed2",
@@ -12,7 +13,58 @@
     "fast_r12_model_nll_reset10k",
     "fast_r12_model_v2_20k"
   ],
-  "all162_comparison": [],
+  "all162_comparison": [
+    {
+      "robot": "ALL",
+      "n": 162,
+      "cppflow_success": 152,
+      "numeric_success": 159,
+      "both_success": 152,
+      "cppflow_only": 0,
+      "numeric_only": 7,
+      "both_fail": 3
+    },
+    {
+      "robot": "R11",
+      "n": 57,
+      "cppflow_success": 52,
+      "numeric_success": 55,
+      "both_success": 52,
+      "cppflow_only": 0,
+      "numeric_only": 3,
+      "both_fail": 2
+    },
+    {
+      "robot": "R12",
+      "n": 24,
+      "cppflow_success": 24,
+      "numeric_success": 24,
+      "both_success": 24,
+      "cppflow_only": 0,
+      "numeric_only": 0,
+      "both_fail": 0
+    },
+    {
+      "robot": "R21",
+      "n": 57,
+      "cppflow_success": 52,
+      "numeric_success": 56,
+      "both_success": 52,
+      "cppflow_only": 0,
+      "numeric_only": 4,
+      "both_fail": 1
+    },
+    {
+      "robot": "R22",
+      "n": 24,
+      "cppflow_success": 24,
+      "numeric_success": 24,
+      "both_success": 24,
+      "cppflow_only": 0,
+      "numeric_only": 0,
+      "both_fail": 0
+    }
+  ],
   "industrial_path_inference": "Descriptive complete-cohort counts; paths are correlated, no IID significance claim",
   "failures": [
     {
@@ -164,6 +216,51 @@
       "total_waypoints": null,
       "surviving_chains": null,
       "metrics_sha256": "cb27e63caa6658210567535dc2629009db1afa53f6f8e621259699633d11044a"
+    },
+    {
+      "cohort": "fast_all162_numeric_seed1",
+      "task_id": "R11_W008",
+      "method": "B4_numeric_continuation",
+      "failed_conditions": "pose",
+      "error": null,
+      "trace_count": 175,
+      "pose_feasible_iterates": 0,
+      "continuous_iterates": 175,
+      "any_jointly_valid_iterate": false,
+      "completed_waypoints": 1,
+      "total_waypoints": 33,
+      "surviving_chains": 0,
+      "metrics_sha256": "073cdde72f9f3ff22f96e522b6f2f244a6ca3f5b1c3c5b9125dd6b2464a7fa92"
+    },
+    {
+      "cohort": "fast_all162_numeric_seed1",
+      "task_id": "R11_W031",
+      "method": "B4_numeric_continuation",
+      "failed_conditions": "pose",
+      "error": null,
+      "trace_count": 175,
+      "pose_feasible_iterates": 0,
+      "continuous_iterates": 175,
+      "any_jointly_valid_iterate": false,
+      "completed_waypoints": 1,
+      "total_waypoints": 39,
+      "surviving_chains": 0,
+      "metrics_sha256": "eae1033d7daec3b10869a6834a4bc50a73d428f688d44b8d461a6209dae1f019"
+    },
+    {
+      "cohort": "fast_all162_numeric_seed1",
+      "task_id": "R21_W003",
+      "method": "B4_numeric_continuation",
+      "failed_conditions": "pose",
+      "error": null,
+      "trace_count": 175,
+      "pose_feasible_iterates": 0,
+      "continuous_iterates": 175,
+      "any_jointly_valid_iterate": false,
+      "completed_waypoints": 1,
+      "total_waypoints": 37,
+      "surviving_chains": 0,
+      "metrics_sha256": "3ff960719c4883cf36d3ba423773a6a4dbc9241baf87274beed01fa7f936f49a"
     },
     {
       "cohort": "fast_r12_ablation_corrected_seed2",

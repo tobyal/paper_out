@@ -103,6 +103,33 @@ for task in ['R12_W005','R12_W014']:
 write_json(OUT/'simulation_validation.json',dict(results=simulation_rows,
     scope='same dense states; nominal kinematic replay plus independent FCL/SerialRobot triangles; no dynamics or full-station safety claim'))
 
+audit_file=ROOT/'mesh_seed1_fcl_full/validation.json'
+if audit_file.exists():
+    audit=read_json(audit_file)
+    if audit['status']=='COMPLETED':
+        assert len(audit['results'])==48
+        indexed={}
+        for entry in audit['results']:
+            key=entry['reference_sha256'];counts=(entry['sample_count'],entry['self_colliding_states'],entry['environment_colliding_states'])
+            if key in indexed:assert indexed[key]==counts
+            indexed[key]=counts
+        cross=[]
+        for task in sorted((ROOT/'fast_r12_mesh_seed1').glob('R12_W*')):
+            for variant in ['mesh_off','mesh_on']:
+                run=task/variant;metric=read_json(run/'metrics.json');file_hash=sha256(run/'path.npz')
+                n,sc,ec=indexed[file_hash]
+                assert n==len(metric['per_sample_pos_err_mm'])
+                cross.append(dict(task_id=task.name,variant=variant,samples=n,reference_sha256=file_hash,
+                    planner_success=metric['success'],klampt_self_states=metric['self_colliding_states'],
+                    klampt_environment_states=metric['env_colliding_states'],fcl_self_states=sc,fcl_environment_states=ec,
+                    collision_counts_agree=sc==metric['self_colliding_states'] and ec==metric['env_colliding_states']))
+        assert len(cross)==48
+        with (OUT/'geometry_crosscheck.csv').open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(cross[0]),lineterminator='\n');writer.writeheader();writer.writerows(cross)
+        write_json(OUT/'geometry_crosscheck.json',dict(checked_outputs=48,
+            all_collision_counts_agree=all(r['collision_counts_agree'] for r in cross),results=cross,
+            scope='All seed-1 mesh_off/on planner-output nodes, including failures; independent FCL and SerialRobot, same source triangles; not a continuous sweep'))
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

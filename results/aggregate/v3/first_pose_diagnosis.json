@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "task_id": "R11_W008",
+      "source_sha256": "187644c06b0397da6d0605e56b3cfc157e715662175d87ff83c2eb7468969c08",
+      "target_sha256": "c1ec12750d4e6d883de64222389b43679a1c6aa4cf57c0e11a7e5f765ec4fd3c",
+      "results": [
+        {
+          "method": "original175_step80",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 43.32993992492197,
+          "best_position_mm": 4.332993992492198,
+          "best_rotation_deg": 0.09660829921055979
+        },
+        {
+          "method": "same175_step400",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 43.32993992492197,
+          "best_position_mm": 4.332993992492198,
+          "best_rotation_deg": 0.09660829921055979
+        },
+        {
+          "method": "uniform1024_step400",
+          "candidates": 1024,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 43.325535513957675,
+          "best_position_mm": 4.332553551395768,
+          "best_rotation_deg": 0.09659611454012881
+        }
+      ],
+      "total_seconds": 12.820069916546345,
+      "scope": "First target only, TCP numerical IK; no full-path or mathematical unreachability claim"
+    },
+    {
+      "task_id": "R11_W031",
+      "source_sha256": "187644c06b0397da6d0605e56b3cfc157e715662175d87ff83c2eb7468969c08",
+      "target_sha256": "61395b70a2a3eb8522be9d12539a2d7831406de7b3a1df5203f8853276687d7b",
+      "results": [
+        {
+          "method": "original175_step80",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 720.2197791870113,
+          "best_position_mm": 72.02197791870114,
+          "best_rotation_deg": 1.6541952316237327
+        },
+        {
+          "method": "same175_step400",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 719.2396041557539,
+          "best_position_mm": 71.9239604155754,
+          "best_rotation_deg": 1.6498681034187204
+        },
+        {
+          "method": "uniform1024_step400",
+          "candidates": 1024,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 719.2137792333383,
+          "best_position_mm": 71.92137792333384,
+          "best_rotation_deg": 1.64976345739001
+        }
+      ],
+      "total_seconds": 12.860893495380878,
+      "scope": "First target only, TCP numerical IK; no full-path or mathematical unreachability claim"
+    },
+    {
+      "task_id": "R21_W003",
+      "source_sha256": "187644c06b0397da6d0605e56b3cfc157e715662175d87ff83c2eb7468969c08",
+      "target_sha256": "b8a81827fc5295a58d1d39321575211686bb4bf6674781c23b04b077459bef60",
+      "results": [
+        {
+          "method": "original175_step80",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 314.5175760776287,
+          "best_position_mm": 31.45175760776287,
+          "best_rotation_deg": 0.7253752263277959
+        },
+        {
+          "method": "same175_step400",
+          "candidates": 175,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 313.6076886482584,
+          "best_position_mm": 31.36076886482584,
+          "best_rotation_deg": 0.7245164201195107
+        },
+        {
+          "method": "uniform1024_step400",
+          "candidates": 1024,
+          "accepted_count": 0,
+          "inner_margin_count": 0,
+          "best_normalized_error": 313.5061204951328,
+          "best_position_mm": 31.35061204951328,
+          "best_rotation_deg": 0.7238359908060492
+        }
+      ],
+      "total_seconds": 12.82547443266958,
+      "scope": "First target only, TCP numerical IK; no full-path or mathematical unreachability claim"
+    }
+  ]
+}

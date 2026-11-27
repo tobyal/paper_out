@@ -2,7 +2,7 @@
 
 2026-11-28：当前以 V3 为准。四组新增训练、五组确认评价及 R12 模型/模块/阻尼实验已完成。冻结 CppFlow 全 162 条为 152/162（含两个短路径实现异常）；这两个异常已修复并单独复验成功，不回填冻结主表。R12 模块消融为 Flow 0/24、Flow+DP 0/24、Flow+LM 22/24、完整单轮 23/24。碰撞筛选 seed 0 为 21→22/24，seed 1 为 18→22/24。W005/W014 同一加密输入 q 的 FCL/Isaac 验证完成。23 项项目测试及实际短路径 LM 检查通过。
 
-实际运行：GPU3 的 B4 全 162 条顺序对照仍在执行；seed 1 碰撞批次全部 48 个输出的独立 FCL 审计在执行。训练已全部结束，最佳权重与最新训练状态均保留，不要重复训练或改变已评价权重。详见 [V3 报告](V3_research_report.md)和 [协议](V3_experiment_protocol.md)。完整私有证据位于 `results/v3/`、`checkpoints/abb_v3_*`。
+本轮研究队列全部结束：B4 全 162 条为 159/162；seed 1 全部 48 个碰撞输出的 FCL/SerialRobot 计数与 Klampt 完全一致。四组新增训练已结束，最佳权重与最新训练状态均保留，不要重复训练或改变已评价权重。三个共同失败任务另做 1024 初值/400 步的首目标诊断，仍未找到原约束下有效解，不宣称数学不可达。详见 [V3 报告](V3_research_report.md)和 [协议](V3_experiment_protocol.md)。私有证据位于 `results/v3/`、`checkpoints/abb_v3_*`；归档入口为 `scripts/package_v3.py`，生成校验回执后再交付。
 
 V3 主比较恢复使用 `results/v3/code_fast` 和各自原参数运行 `scripts/v3_batch.py --resume`，逐任务核对输入、模型、源码及产物哈希。消融为 `code_fast_ablation` / `fast_r12_ablation_corrected_seed2`；短路径复验为 `code_short`，三个版本不可混表。`scripts/v3_model_followup.py` 会跳过身份匹配的已完成评价和模型规划，再恢复修正消融与碰撞队列。训练快照在各模型目录的 implementation.py；改变训练条件必须新建目录。汇总入口为 `scripts/aggregate_v3.py` 和 `scripts/analyze_v3_results.py`，保留不完整、排除及失败记录。
 

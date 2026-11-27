@@ -9,6 +9,9 @@ False,fast_all162_cpp_seed1,,670,,pose,CppFlow,6c8a96e8f5f0aa69f35a57c83191085e3
 False,fast_all162_cpp_seed1,,10,,pose;continuity,CppFlow,6f4b4c1497f9bb8fa4bd4108ab1455e23dd5487247ced35a2e709911934bbe9b,9,,R21_W030,,740
 False,fast_all162_cpp_seed1,,0,,continuity,CppFlow,87f4394681f1b221d84e764eb0384ccdb13348cdb301a51f5915231b3aef8e64,286,,R21_W043,,997
 False,fast_all162_cpp_seed1,,0,"AssertionError: Error, 8 virtual configs provided, but only 7 configs provided",,CppFlow,cb27e63caa6658210567535dc2629009db1afa53f6f8e621259699633d11044a,1,,R21_W055,,6
+False,fast_all162_numeric_seed1,1,175,,pose,B4_numeric_continuation,073cdde72f9f3ff22f96e522b6f2f244a6ca3f5b1c3c5b9125dd6b2464a7fa92,0,0,R11_W008,33,175
+False,fast_all162_numeric_seed1,1,175,,pose,B4_numeric_continuation,eae1033d7daec3b10869a6834a4bc50a73d428f688d44b8d461a6209dae1f019,0,0,R11_W031,39,175
+False,fast_all162_numeric_seed1,1,175,,pose,B4_numeric_continuation,3ff960719c4883cf36d3ba423773a6a4dbc9241baf87274beed01fa7f936f49a,0,0,R21_W003,37,175
 False,fast_r12_ablation_corrected_seed2,,1,,pose,A_flow,77a6da4b65e94cb9a8e837f8d28a668ba946e7344bf5bc5be544c3bb680d6d94,0,,R12_W001,,1
 False,fast_r12_ablation_corrected_seed2,,1,,pose,B_flow_DP,4044a1ebdcf63c660eb281386cd6f9fb3342baeb9325715ff6925005fe84092f,0,,R12_W001,,1
 False,fast_r12_ablation_corrected_seed2,,1,,pose,A_flow,7c805938600475bf7067755b9c44daf4cdf16b29fdf4062966f221179d1fc20d,0,,R12_W002,,1

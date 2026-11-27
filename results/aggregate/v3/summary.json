@@ -59,16 +59,16 @@
     {
       "cohort": "fast_all162_numeric_seed1",
       "method": "B4_numeric_continuation",
-      "completed": 69,
+      "completed": 162,
       "planned_total": 162,
-      "successful": 67,
-      "success_rate_completed": 0.9710144927536232,
-      "median_first_valid_seconds_success_only": 4.570984156802297,
+      "successful": 159,
+      "success_rate_completed": 0.9814814814814815,
+      "median_first_valid_seconds_success_only": 4.47957681119442,
       "within_1s": 0,
-      "within_5s": 37,
-      "within_10s": 55,
+      "within_5s": 91,
+      "within_10s": 124,
       "excluded_from_final": false,
-      "complete": false
+      "complete": true
     },
     {
       "cohort": "fast_r12_ablation_corrected_seed2",
@@ -435,8 +435,8 @@
       "complete": true
     }
   ],
-  "rows": 1010,
+  "rows": 1103,
   "scope": "nominal simulation; no pooled overall success rate",
-  "source_code_sha256": "cbf5bd061a4dd26f056132781165e6428d8b2c4aae514b3cfc9f09da8dda3369",
+  "source_code_sha256": "33424f854c55e497d1c8a1ab323b5e3f9448fb3ab32c0c38ca947ae1c3d5c054",
   "incomplete_cohorts_are_not_final": true
 }
