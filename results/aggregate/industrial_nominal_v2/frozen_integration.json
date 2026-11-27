@@ -1,0 +1,29 @@
+{
+  "code_commit": "2b46e1ddfd372380114f5c188eb6e475cc873c8d",
+  "task_id": "R12_W009",
+  "scope": "industrial_nominal",
+  "tool_offset_m": 0.59,
+  "implementation_matches_commit": {
+    "scripts/plan_cppflow.py": true,
+    "src/industrial_cppflow/upstream_adapter.py": true,
+    "src/industrial_cppflow/robot.py": true,
+    "src/industrial_cppflow/geometry.py": true,
+    "src/industrial_cppflow/evaluation.py": true,
+    "src/industrial_cppflow/learning.py": true,
+    "src/industrial_cppflow/nominal.py": true
+  },
+  "planner_success": true,
+  "planner_first_valid_seconds": 0.25189847871661186,
+  "simulator_points": 151,
+  "simulator_tcp_position_max_mm": 0.02014052349047126,
+  "simulator_tcp_rotation_max_deg": 0.0004471150101133431,
+  "process_exit": {
+    "artifacts_committed": true,
+    "native_cleanup": "SKIPPED_EXPLICIT_WORKAROUND",
+    "reason": "Isaac 6.0.1 native teardown deadlock; prior watchdog traces preserved",
+    "exit_code": 0
+  },
+  "resume_exit_code": 0,
+  "mismatch_rejected": true,
+  "verified_industrial": false
+}

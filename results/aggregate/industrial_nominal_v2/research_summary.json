@@ -837,7 +837,10 @@
       "pose_status": "PASSED",
       "collision_validated": false,
       "source_vehicle_checked": 98,
-      "source_vehicle_colliding_states": 98
+      "source_vehicle_colliding_states": 98,
+      "source_self_checked": null,
+      "source_self_colliding_states": null,
+      "source_self_min_distance_m": null
     },
     {
       "task_id": "R12_W009",
@@ -848,7 +851,10 @@
       "pose_status": "PASSED",
       "collision_validated": false,
       "source_vehicle_checked": 151,
-      "source_vehicle_colliding_states": 0
+      "source_vehicle_colliding_states": 0,
+      "source_self_checked": 151,
+      "source_self_colliding_states": 0,
+      "source_self_min_distance_m": 0.0011743345270944876
     }
   ]
 }

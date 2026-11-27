@@ -80,11 +80,17 @@ def main():
         vf=f.parents[1]/'source_vehicle_validation'/'validation.json'
         if vf.exists():
             v=read_json(vf);row['source_vehicle_checked']=v['checked_sample_count'];row['source_vehicle_colliding_states']=v['colliding_states']
+        sf=f.parents[1]/'detailed_mesh_audit'/'audit.json'
+        if sf.exists():
+            v=read_json(sf);row['source_self_checked']=v.get('path_sample_count');row['source_self_colliding_states']=v.get('path_colliding_states')
+            row['source_self_min_distance_m']=v.get('path_min_mesh_distance_m')
     stats['simulation']=sims
     lines+=['','仿真通过只针对运动学位姿。机器人主链自碰撞、车体碰撞、未知枪体安装和轨道分别记录：','']
     for row in sims:
         if 'source_vehicle_checked' in row:
             lines.append(f'- {row["task_id"]}/{row["scenario"]}：源车体三角网格实际检查 {row["source_vehicle_checked"]} 点，其中 {row["source_vehicle_colliding_states"]} 点检测到机器人主链与车体相交。')
+        if row.get('source_self_checked'):
+            lines.append(f'- {row["task_id"]}/{row["scenario"]}：主链源网格自碰撞检查 {row["source_self_checked"]} 点，{row["source_self_colliding_states"]} 点相交；非相邻连杆最小离散间隙 {row["source_self_min_distance_m"]*1000:.4f} mm。')
     lines+=['- 胶囊代理误报与真实车体相交是不同问题。零位/腕部扫描/首条路径的逐对网格审计验证了 FK 与查询一致性，未删除碰撞对。',
         '- PhysX overlap_mesh 的凸近似仍报告腕部重叠；未将它当成详细网格真值。',
         '- 工站为名义视觉放置；枪体安装、物理轨道和辅助平衡机构尚未完整验证。当前无整站无碰撞结论，也没有现场验证结论。',
@@ -92,7 +98,8 @@ def main():
         '## 恢复与剩余验收','',
         '早期先导运行期间适配代码仍在开发，旧配置中的源哈希是在运行结束时记录，不能对所有旧运行保证精确的进程内代码快照。现已改为启动时保存实现副本及哈希；发表级对比应冻结提交后重跑。表中数值是实际先导观测，不是严格控制版本的最终论文结论。',
         '', 'Isaac 6.0.1 出现过原生退出阶段死锁，位姿文件已保存但进程失败。流水线现使用明确记录的 batch-exit：等待截图完成、同步保存测量与 USD 后退出自身进程，跳过有问题的 Kit 清理；历史失败日志保留。',
-        '', '可恢复名义入口：`envs/planning/bin/python scripts/run_pipeline.py --scope industrial_nominal --stage 2 5 6 7 --window R12_W001 --lm-damping 0.001 --gpu 1 --output-root results/industrial_nominal/pipeline_batch --resume`。训练和实验各自保留检查点及独立输出目录；失败不覆盖。',
+        '', '代码提交 `2b46e1d` 冻结后，另行完整执行 R12_W009、0.59 m 名义工具偏移的任务变换→CppFlow→加密→Isaac→汇总，进程全部正常返回；实现副本和哈希保存在每个运行目录。该集成验证不是 117 次先导对比的冻结版本重跑。',
+        '', '恢复该冻结集成结果：`envs/planning/bin/python scripts/run_pipeline.py --scope industrial_nominal --stage 2 5 6 7 --window R12_W009 --tool-length-m 0.59 --lm-damping 0.001 --gpu 1 --output-root results/industrial_nominal/frozen_integration --resume`。训练和实验各自保留检查点及独立输出目录；失败不覆盖。',
         '', '仍需完成：原始 IKFlow 精度验收；可靠碰撞距离/梯度及车辆避碰规划；更广且预先定义的任务覆盖；工具安装和动态仿真的额外验证。Verified Industrial 的现场参数缺失保持原状。当前不能宣称 Phase 0–7 全项目验收完成。','']
     write_json(OUT/'research_summary.json',stats)
     Path('docs/v2_experiment_report.md').write_text('\n'.join(lines),encoding='utf-8')
