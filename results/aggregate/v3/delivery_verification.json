@@ -1,0 +1,16 @@
+{
+  "status": "VERIFIED",
+  "archive": "industrial_cppflow_v3_20261128.tgz",
+  "archive_sha256": "e932e7ea3caa242a2af3054bc30eb5537f72119ce7d8a445d26ead0cf011b770",
+  "archive_bytes": 1253548458,
+  "manifest_sha256": "39591f65e5e03fda556fedfdefecb01d2d51831094353b3b7fc642eeaa796bfd",
+  "archived_git_commit": "944bab134d68a267b4fd30bc14b291c841a133a6",
+  "server_verified_files": 26582,
+  "local_verified_files": 26582,
+  "local_verified_bytes": 1453062414,
+  "local_verified_at": "2026-11-28T04:09:25.4742315+08:00",
+  "scope": "Private V3 overlay: frozen experiment code, full run evidence and four new model checkpoints. Archive is not published to GitHub.",
+  "requires": "Existing V2 original data, assets, pinned upstream checkouts and runtimes",
+  "base_v2_archive_sha256": "353e467ace6d6e899f9999169767a8e28ec55929435b07b7e582be120353b0d8",
+  "subsequent_changes": "Delivery receipt and documentation clarifications only; experimental artifacts remain at the archived commit."
+}

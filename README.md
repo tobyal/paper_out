@@ -14,6 +14,8 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 先设置 `export CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`。Isaac 使用 GPU0；不要终止其他用户作业。下载走现有 SSH 反向代理：`export http_proxy=http://127.0.0.1:17891 https_proxy=http://127.0.0.1:17891`。后续连接使用 `ssh -o ClearAllForwardings=yes ubuntuA6000`，避免重复占用转发端口。
 
+V3 的批次恢复、冻结代码和模型身份见 [当前进度](docs/PROGRESS.md)。下面保留早期流水线和合成调试入口，历史训练规模与状态不代表 V3 结果；已经完成的 V3 实验不应重新执行。
+
 ## 数据与阶段恢复
 
 ```bash
@@ -24,7 +26,7 @@ envs/planning/bin/python -m industrial_cppflow.cli run_pipeline --scope industri
 envs/planning/bin/python scripts/register_industrial_tasks.py --resume
 ```
 
-名义流水线已实际接入任务变换、固定/自由外轴、IKFlow/DP/LM、轨迹加密、Isaac 和统计；`--scope verified_industrial` 单独保留现场标定门禁。私有站位配置 `configs/assumption/station_nominal_v2.json` 已在本地/服务器保存，公共仓库只提供 `.example.json` 字段模板。公共仓库不包含原始轨迹、CAD、权重或私有站位数值，克隆后需从授权本地资产恢复。训练验收与可靠车辆避碰规划仍未完成。
+名义流水线已实际接入任务变换、固定/自由外轴、IKFlow/DP/LM、轨迹加密、Isaac 和统计；`--scope verified_industrial` 单独保留现场标定门禁。私有站位配置 `configs/assumption/station_nominal_v2.json` 已在本地/服务器保存，公共仓库只提供 `.example.json` 字段模板。公共仓库不包含原始轨迹、CAD、权重或私有站位数值，克隆后需从授权本地资产恢复。V3 已完成名义模型训练评价及已建模网格范围内的避碰研究，仍无整站安全或现场验收结论。
 
 全部正式任务状态在 `results/industrial/task_status.csv`。25,920 个预定方法/场景/种子组合在 `planned_runs.csv`，不是已执行次数。
 
@@ -50,7 +52,7 @@ envs/planning/bin/python -m industrial_cppflow.cli train_ikflow --urdf assets/as
 envs/planning/bin/python -m industrial_cppflow.cli evaluate_ikflow --urdf assets/assumption_robot/robot.urdf --checkpoint-root checkpoints/abb_debug_100k_seed0 --output-root results/E1/abb_debug_100k/run001 --refinement-batch-size 8192 --resume
 ```
 
-实际训练复用官方条件归一化流和 SoftFlow 损失：10k 样本/2k 步、100k 样本/10k 步，各有独立 1k 验证和 1k 测试。**未自碰撞过滤，未收敛验收，不是正式工业模型。** `latest.pt` 保存模型、优化器、调度器和随机状态；最佳权重、逐步损失、数据 hash 均保留。继续训练前应保存原最佳权重快照，改变数据/模型身份必须用新目录。
+上述早期调试训练复用官方条件归一化流和 SoftFlow 损失：10k 样本/2k 步、100k 样本/10k 步，各有独立 1k 验证和 1k 测试。**这些历史调试模型未自碰撞过滤、未收敛验收。** V3 的四组新增训练及五组权重评价另见最新报告。`latest.pt` 保存模型、优化器、调度器和随机状态；最佳权重、逐步损失、数据 hash 均保留。继续训练前应保存原最佳权重快照，改变数据/模型身份必须用新目录。
 
 ## 规划、基线、消融
 

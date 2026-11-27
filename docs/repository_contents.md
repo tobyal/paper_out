@@ -13,4 +13,4 @@ git submodule update --init --recursive
 
 原始工业数据、处理后的实际工艺轨迹、CAD/网格/USD、训练数据和权重、运行环境、完整逐次运行目录及交付压缩包不提交到公开仓库。这些仍保存在服务器 `/mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow` 及已有本地镜像中。公开汇总表不意味着底层私有输入已公开；README 中依赖这些输入的命令应在具有原始资料的执行环境运行。
 
-实验结论和验收状态以 `experiment_report.md` 和 `PROGRESS.md` 为准：正式工业实验仍然 BLOCKED，合成调试结果不替代工业验收。发布代码不会改变任何实验判定。
+当前实验结论以 [V3 研究报告](V3_research_report.md)、[V3 协议](V3_experiment_protocol.md)和 [当前进度](PROGRESS.md)为准。V3 已完成原始工业路径的名义仿真实验；`experiment_report.md` 和 `v2_experiment_report.md` 保留前两轮历史判定。名义仿真不等于现场标定、完整工站安全或生产验收。发布代码不会改变任何实验判定。
