@@ -1,0 +1,55 @@
+{
+  "models": [
+    {
+      "model": "v2_20k",
+      "candidates": 175175,
+      "rail_outside_fraction": 0.08915084915084916,
+      "in_domain_fraction": 0.8367004424147281,
+      "tasks_with_no_domain_candidate_at_some_waypoint": 0,
+      "raw_tcp_position_mean_mm": 192.67277858272146,
+      "clamped_tcp_position_mean_mm": 199.68372347649458,
+      "raw_rotation_mean_deg": 94.09271980454982
+    },
+    {
+      "model": "fk_weak_bounds",
+      "candidates": 175175,
+      "rail_outside_fraction": 0.9990923362351933,
+      "in_domain_fraction": 0.000907663764806622,
+      "tasks_with_no_domain_candidate_at_some_waypoint": 23,
+      "raw_tcp_position_mean_mm": 65.22118526026156,
+      "clamped_tcp_position_mean_mm": 846.1375436375657,
+      "raw_rotation_mean_deg": 5.987507856779443
+    },
+    {
+      "model": "fk_strong_bounds",
+      "candidates": 175175,
+      "rail_outside_fraction": 0.825243328100471,
+      "in_domain_fraction": 0.17352361923790496,
+      "tasks_with_no_domain_candidate_at_some_waypoint": 1,
+      "raw_tcp_position_mean_mm": 67.73822318685848,
+      "clamped_tcp_position_mean_mm": 333.409089343664,
+      "raw_rotation_mean_deg": 14.112397857465
+    },
+    {
+      "model": "nll_reset10k",
+      "candidates": 175175,
+      "rail_outside_fraction": 0.07747680890538033,
+      "in_domain_fraction": 0.8536948765520194,
+      "tasks_with_no_domain_candidate_at_some_waypoint": 0,
+      "raw_tcp_position_mean_mm": 195.86368616305896,
+      "clamped_tcp_position_mean_mm": 201.17071574732162,
+      "raw_rotation_mean_deg": 93.41655874547381
+    },
+    {
+      "model": "nll_extended100k",
+      "candidates": 175175,
+      "rail_outside_fraction": 0.06724133009847295,
+      "in_domain_fraction": 0.8520450977593834,
+      "tasks_with_no_domain_candidate_at_some_waypoint": 0,
+      "raw_tcp_position_mean_mm": 168.47709321247785,
+      "clamped_tcp_position_mean_mm": 172.06612153668857,
+      "raw_rotation_mean_deg": 94.2970088993484
+    }
+  ],
+  "scope": "All R12 first-round candidates; same official per-path correlated latent samples; no retraining on these diagnostics"
+}

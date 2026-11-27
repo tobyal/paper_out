@@ -1,0 +1,34 @@
+{
+  "urdf_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+  "main_chain_meshes": {
+    "robot_base": {
+      "file": "base.stl",
+      "sha256": "92375e1fcdf6acf6e5a9501f7b06b74ae3b366717e2388f1d5c830e265380a29"
+    },
+    "link_1": {
+      "file": "link01.stl",
+      "sha256": "bdf4637218ab8fa7813d1e645abc858092144fc9d196b3e6c4bc2972eda46f03"
+    },
+    "link_2": {
+      "file": "link02.stl",
+      "sha256": "2faba183fdf3086033d8c280698534ce65cfb7063317de5e4999fa9e41a9a458"
+    },
+    "link_3": {
+      "file": "link03.stl",
+      "sha256": "e94216127125b443a61dfb14cad146e87f6a677ab1f1f17f30d8744721d747fe"
+    },
+    "link_4": {
+      "file": "link04.stl",
+      "sha256": "d38f698f0ef17c37b593f13f6c462201b15e244ffc190da21df5de037312d791"
+    },
+    "link_5": {
+      "file": "link05.stl",
+      "sha256": "5bde6872f9383ef2c78bbf92b6164819601acea69ae631f489d75ecbfc99be5e"
+    },
+    "link_6": {
+      "file": "link06.stl",
+      "sha256": "a2b6d76bcba3d4aea451ad4d0759f141672ffd487a670ca129fd870171d5acc5"
+    }
+  },
+  "nominal_scene": "pre-existing V2 robot and uniform 0.59 m TCP; private placement matrices unchanged"
+}

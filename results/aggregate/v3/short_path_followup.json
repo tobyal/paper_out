@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "task_id": "R11_W020",
+      "original_error": "AssertionError: Error, 8 virtual configs provided, but only 8 configs provided",
+      "original_success": false,
+      "followup_success": true,
+      "first_valid_seconds": 12.672479652799666,
+      "position_max_mm": 0.03073530624629244,
+      "rotation_max_deg": 0.06579625980592013,
+      "followup_metrics_sha256": "9bedb0a31e27bf71055eae501d0d9d2b8c7227d05bfe0ba9691d1f4479f5c1c4",
+      "original_metrics_sha256": "9e3376947b71ee401b320b083ea78ab27cd483841921f642c6db189fe2bc55d8",
+      "original_adapter_sha256": "cb05b8541fd6abec357d4c73d5d4ce2a4957ecffb113e4a12bc9d30b300901e2",
+      "followup_adapter_sha256": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f"
+    },
+    {
+      "task_id": "R21_W055",
+      "original_error": "AssertionError: Error, 8 virtual configs provided, but only 7 configs provided",
+      "original_success": false,
+      "followup_success": true,
+      "first_valid_seconds": 15.077001193538308,
+      "position_max_mm": 0.007559444799512063,
+      "rotation_max_deg": 0.022764216693015,
+      "followup_metrics_sha256": "e2eef0620733b2e58168265b5ec387e7be1f788a8fc8a412e6215f84db3aabb3",
+      "original_metrics_sha256": "cb27e63caa6658210567535dc2629009db1afa53f6f8e621259699633d11044a",
+      "original_adapter_sha256": "cb05b8541fd6abec357d4c73d5d4ce2a4957ecffb113e4a12bc9d30b300901e2",
+      "followup_adapter_sha256": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f"
+    }
+  ],
+  "scope": "Separate corrected-code follow-ups; not backfilled into the frozen 162-path success rate"
+}

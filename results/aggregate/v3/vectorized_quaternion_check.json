@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "samples": 512,
+  "pose_steps": 3,
+  "bitwise_equal": true,
+  "slow_seconds": 2.8306650603190064,
+  "vectorized_seconds": 0.06992440484464169,
+  "scope": "synthetic diagnostic; shared GPU timing",
+  "upstream_modified": false
+}

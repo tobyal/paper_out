@@ -10,10 +10,10 @@ packaging==26.4
 pillow==12.3.0
 pyparsing==3.3.3
 python-dateutil==3.0.0
+python-fcl==0.7.0.8
 scipy==1.15.3
 six==1.17.0
 trimesh==5.2.2
 tzdata==2026.6
 usd-core==26.8
 vtk==9.6.2
-Using Python 3.10.12 environment at: envs/geometry

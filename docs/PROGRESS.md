@@ -1,10 +1,10 @@
 # 当前进度：V3 Industrial Nominal Simulation
 
-2026-11-28：当前以 V3 为准。规划实现已冻结并推送 `research/v3`，提交 `9aef1b1`。R12 seed 0 探索已完成：V2 21/24、分块 DP 21/24、TCP 21/24、有界 SO(3) 22/24、修复数值连续基线 20/24。独立成对网格实验 21/24→22/24；W005 同一加密 q 的 Klampt、FCL、Isaac 验证已完成。23 项测试通过。
+2026-11-28：当前以 V3 为准。四组新增训练、五组确认评价及 R12 模型/模块/阻尼实验已完成。冻结 CppFlow 全 162 条为 152/162（含两个短路径实现异常）；这两个异常已修复并单独复验成功，不回填冻结主表。R12 模块消融为 Flow 0/24、Flow+DP 0/24、Flow+LM 22/24、完整单轮 23/24。碰撞筛选 seed 0 为 21→22/24，seed 1 为 18→22/24。W005/W014 同一加密输入 q 的 FCL/Isaac 验证完成。23 项项目测试及实际短路径 LM 检查通过。
 
-实际运行：NLL 继续训练至 100k；FK 一致性扩展训练 10k；冻结 CppFlow 全 162 条 seed 1。数值全 162 条初批受 GPU1 外部负载影响，已保留并排除最终对比；同卡串行重跑排在 CppFlow 确认批之后。不要重复启动已有训练或并发争用同一卡。详见 [V3 报告](V3_research_report.md)及 [协议](V3_experiment_protocol.md)。执行中状态与完整私有证据在 `results/v3/`、`checkpoints/abb_v3_*`。
+实际运行：GPU3 的 B4 全 162 条顺序对照仍在执行；seed 1 碰撞批次全部 48 个输出的独立 FCL 审计在执行。训练已全部结束，最佳权重与最新训练状态均保留，不要重复训练或改变已评价权重。详见 [V3 报告](V3_research_report.md)和 [协议](V3_experiment_protocol.md)。完整私有证据位于 `results/v3/`、`checkpoints/abb_v3_*`。
 
-V3 恢复使用原冻结目录 `results/v3/code_confirm` 和原参数运行 `scripts/v3_batch.py --resume`，脚本核对模型、任务、代码哈希。训练各自 `--resume`，不要改写 V2 目录。公开汇总入口为 `scripts/aggregate_v3.py`；它分开列队列、失败、未完成及资源排除，不合并为总成功率。
+V3 主比较恢复使用 `results/v3/code_fast` 和各自原参数运行 `scripts/v3_batch.py --resume`，逐任务核对输入、模型、源码及产物哈希。消融为 `code_fast_ablation` / `fast_r12_ablation_corrected_seed2`；短路径复验为 `code_short`，三个版本不可混表。`scripts/v3_model_followup.py` 会跳过身份匹配的已完成评价和模型规划，再恢复修正消融与碰撞队列。训练快照在各模型目录的 implementation.py；改变训练条件必须新建目录。汇总入口为 `scripts/aggregate_v3.py` 和 `scripts/analyze_v3_results.py`，保留不完整、排除及失败记录。
 
 ## V2 历史记录
 

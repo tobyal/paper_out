@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "task_id": "R12_W005",
+      "source_path_sha256": "d7234ec2d4b121f33e2d5e3d9e3e186ff1a4e58d51b9539954cd4ea37fae83d0",
+      "reference_sha256": "79fdda155c169a14888deb262204f4833d25748cd5495fd510819e2d31400c53",
+      "same_q_and_reference_bitwise_verified": true,
+      "samples": 189,
+      "dense_pose_status": "PASSED",
+      "dense_position_max_mm": 0.003372665626042032,
+      "dense_rotation_max_deg": 0.00012017930683411031,
+      "isaac_tcp_position_max_mm": 0.0032018867301485724,
+      "isaac_tcp_rotation_max_deg": 0.00016805402935342721,
+      "isaac_tcp_pose_status": "PASSED",
+      "fcl_self_colliding_states": 0,
+      "fcl_environment_colliding_states": 0
+    },
+    {
+      "task_id": "R12_W014",
+      "source_path_sha256": "d050e66cf91056300ff21a800e76d5292141c0861405b039287166f8237a97a8",
+      "reference_sha256": "d29a5190887ae0f418bd968d0686680501022a5d7d60421ae4304f790ddc2b74",
+      "same_q_and_reference_bitwise_verified": true,
+      "samples": 131,
+      "dense_pose_status": "PASSED",
+      "dense_position_max_mm": 0.006054323717310808,
+      "dense_rotation_max_deg": 0.0013064781667147358,
+      "isaac_tcp_position_max_mm": 0.008233544123475092,
+      "isaac_tcp_rotation_max_deg": 0.008503706808651363,
+      "isaac_tcp_pose_status": "PASSED",
+      "fcl_self_colliding_states": 0,
+      "fcl_environment_colliding_states": 0
+    }
+  ],
+  "scope": "same dense states; nominal kinematic replay plus independent FCL/SerialRobot triangles; no dynamics or full-station safety claim"
+}

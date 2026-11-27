@@ -20,11 +20,18 @@ for ledger in sorted(ROOT.glob('*/ledger.json')):
         error=metric.get('error','')
         failure='CUDA_OOM' if 'OutOfMemoryError' in error else metric.get('failure_reason')
         failed=metric.get('failed_conditions') or [key for key,val in metric.get('conditions',{}).items() if not val]
-        stage='DP_memory' if 'OutOfMemoryError' in error else ('time_budget' if not record['success'] and not failed and not error else ';'.join(failed))
+        timing=read_json(run/'timing.json') if (run/'timing.json').exists() else {}
+        initial=record.get('initial_seed') or {}
+        stage='DP_memory' if 'OutOfMemoryError' in error else ('runtime_error' if error else ('time_budget' if not record['success'] and not failed else ';'.join(failed)))
         row=dict(cohort=cohort,task_id=record['task_id'],robot=record['task_id'].split('_')[0],method=method,seed=seed,
             success=bool(record['success']),first_valid_seconds=record.get('first_valid_seconds'),
             position_max_mm=metric.get('pos_err_mm',{}).get('max'),rotation_max_deg=metric.get('rot_err_deg',{}).get('max'),
             revolute_step_deg=metric.get('mjac_revolute_deg'),rail_step_mm=metric.get('mjac_prismatic_mm'),
+            motion_revolute_rad=metric.get('motion_revolute_rad'),motion_prismatic_m=metric.get('motion_prismatic_m'),
+            waypoints=len(metric.get('per_sample_pos_err_mm',[])),initial_tcp_position_max_mm=initial.get('position_max_mm'),
+            initial_rotation_max_deg=initial.get('rotation_max_deg'),
+            online_seconds=timing.get('total',metric.get('measured_online_seconds')),
+            flow_seconds=timing.get('flow'),dp_seconds=timing.get('dp'),lm_seconds_including_validation=timing.get('lm'),
             failed_conditions=';'.join(failed),failure_reason=failure,failure_stage=stage,
             self_colliding_states=metric.get('self_colliding_states'),environment_colliding_states=metric.get('env_colliding_states'),
             excluded_from_final=exclusion.get('excluded_from_final_comparison',False),metrics_sha256=sha256(run/'metrics.json'))
@@ -34,6 +41,7 @@ for ledger in sorted(ROOT.glob('*/ledger.json')):
         summaries.append(dict(cohort=cohort,method=method,completed=len(part),planned_total=data['planned_runs'],
             successful=len(successes),success_rate_completed=len(successes)/len(part),
             median_first_valid_seconds_success_only=float(np.median(times)) if times else None,
+            within_1s=sum(t<=1 for t in times),within_5s=sum(t<=5 for t in times),within_10s=sum(t<=10 for t in times),
             excluded_from_final=exclusion.get('excluded_from_final_comparison',False),complete=data['completed_runs']==data['planned_runs']))
 if rows:
     with (OUT/'task_metrics.csv').open('w',newline='') as f:
@@ -74,6 +82,26 @@ if (base/'isaac/measurements.npz').exists() and (base/'fcl/validation.json').exi
     for key in ['dense_source_matches_plan','isaac_q_bitwise_equal','isaac_reference_bitwise_equal','self_audit_q_bitwise_equal','vehicle_reference_matches','fcl_reference_matches']:
         if not checks[key]:raise AssertionError('Identity verification failed: '+key)
     write_json(OUT/'W005_validation.json',checks)
+
+simulation_rows=[]
+for task in ['R12_W005','R12_W014']:
+    base=ROOT/'validation'/task
+    if not all((base/name).exists() for name in ['isaac/measurements.npz','isaac/validation.json','fcl/validation.json']):continue
+    dense=read_json(base/'dense/dense_validation.json');sim=read_json(base/'isaac/validation.json');fcl=read_json(base/'fcl/validation.json')
+    source=ROOT/'r12_mesh_paired'/task/'mesh_on/path.npz';reference_hash=sha256(base/'dense/reference.npz')
+    with np.load(base/'dense/reference.npz') as data:q=data['q'].copy();pose=data['poses'].copy()
+    with np.load(base/'isaac/measurements.npz') as data:
+        assert np.array_equal(q,data['q']) and np.array_equal(pose,data['reference'])
+    assert dense['source_sha256']==sha256(source) and fcl['results'][0]['reference_sha256']==reference_hash
+    simulation_rows.append(dict(task_id=task,source_path_sha256=sha256(source),reference_sha256=reference_hash,
+        same_q_and_reference_bitwise_verified=True,samples=len(q),dense_pose_status=dense['pose_status'],
+        dense_position_max_mm=dense['position_max_mm'],dense_rotation_max_deg=dense['rotation_max_deg'],
+        isaac_tcp_position_max_mm=sim['nominal_tcp_position_max_mm'],isaac_tcp_rotation_max_deg=sim['nominal_tcp_rotation_max_deg'],
+        isaac_tcp_pose_status=sim['nominal_tcp_pose_status'],
+        fcl_self_colliding_states=fcl['results'][0]['self_colliding_states'],
+        fcl_environment_colliding_states=fcl['results'][0]['environment_colliding_states']))
+write_json(OUT/'simulation_validation.json',dict(results=simulation_rows,
+    scope='same dense states; nominal kinematic replay plus independent FCL/SerialRobot triangles; no dynamics or full-station safety claim'))
 
 import matplotlib
 matplotlib.use('Agg')

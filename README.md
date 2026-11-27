@@ -4,7 +4,7 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V3](docs/Codex_CppFlow_Research_Prompt_V3.md)，Master 与 V2 保留为历史参考，主线为 Industrial Nominal Simulation。
 
-第三轮已运行 R12 全 24 条路径的多组对照，碰撞筛选实际改变了 W005 的选路，并完成同一关节路径的 FCL/Isaac 验证。完整 162 条确认实验与新模型训练正在执行。**这不是整站无碰撞或现场验收。** 最新结果见 [V3 实验报告](docs/V3_research_report.md)、[V3 实验协议](docs/V3_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。[V2 实验报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
+第三轮已完成四组新增训练、五组权重评价、全 162 条 CppFlow 规划及 R12 全集的模型、模块、阻尼和两个种子的碰撞实验。碰撞筛选确实改变选路，W005/W014 同一输入关节路径已完成 FCL/Isaac 验证。数值全 162 条顺序对照正在执行。**这不是整站无碰撞或现场验收。** 最新结果见 [V3 实验报告](docs/V3_research_report.md)、[V3 实验协议](docs/V3_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。[V2 实验报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
 
 ## 执行位置
 

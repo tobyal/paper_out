@@ -73,11 +73,58 @@ def main():
             continuous=[x for x in trace if x.get('mjac_revolute_deg',float('inf'))<=7 and x.get('mjac_prismatic_mm',float('inf'))<=20]
             failures.append(dict(cohort=directory.name,task_id=row['task_id'],method=method,
                 failed_conditions=';'.join(metric.get('failed_conditions',[])),
-                error=metric.get('error'),trace_count=len(trace),pose_feasible_iterates=len(pose_met),
+                error=metric.get('error','').strip().split('\n')[-1] or None,trace_count=len(trace),pose_feasible_iterates=len(pose_met),
                 continuous_iterates=len(continuous),any_jointly_valid_iterate=any(x.get('success',False) for x in trace),
                 completed_waypoints=continuation.get('completed_waypoints'),total_waypoints=continuation.get('total_waypoints'),
                 surviving_chains=continuation.get('surviving_chains'),metrics_sha256=sha256(run/'metrics.json')))
     export_csv(out/'confirmation_failures.csv',failures)
+    industrial_candidates=[];industrial_summary=[]
+    for name in models:
+        file=root/'industrial_candidate_audit'/name/'metrics.json'
+        if not file.exists():continue
+        records=read_json(file)['results'];assert len(records)==24
+        industrial_candidates.extend(dict(model=name,**row) for row in records)
+        total=sum(r['candidates'] for r in records)
+        industrial_summary.append(dict(model=name,candidates=total,
+            rail_outside_fraction=sum(r['rail_outside_count'] for r in records)/total,
+            in_domain_fraction=sum(r['in_domain_candidates'] for r in records)/total,
+            tasks_with_no_domain_candidate_at_some_waypoint=sum(r['timesteps_without_in_domain_candidates']>0 for r in records),
+            raw_tcp_position_mean_mm=sum(r['raw_tcp_position_mean_mm']*r['candidates'] for r in records)/total,
+            clamped_tcp_position_mean_mm=sum(r['clamped_tcp_position_mean_mm']*r['candidates'] for r in records)/total,
+            raw_rotation_mean_deg=sum(r['raw_rotation_mean_deg']*r['candidates'] for r in records)/total))
+    export_csv(out/'industrial_candidate_audit.csv',industrial_candidates)
+    write_json(out/'industrial_candidate_summary.json',dict(models=industrial_summary,
+        scope='All R12 first-round candidates; same official per-path correlated latent samples; no retraining on these diagnostics'))
+    single=root/'fast_r12_damping1e3_seed2/R12_W007/CppFlow/seed2'
+    multi=root/'failure_followup/R12_W007_multiround'
+    if (multi/'metrics.json').exists():
+        a=read_json(single/'config.json');b=read_json(multi/'config.json')
+        for key in ['target_sha256','weights_sha256','source_sha256','method','seed','k','budget','lm_damping','tcp_residual','stable_pose']:
+            assert a[key]==b[key],key
+        first_a=read_json(single/'optimizer_trace.json')[0];first_b=read_json(multi/'optimizer_trace.json')[0]
+        assert {k:v for k,v in first_a.items() if k!='seconds'}=={k:v for k,v in first_b.items() if k!='seconds'}
+        am=read_json(single/'metrics.json');bm=read_json(multi/'metrics.json');rounds=read_json(multi/'rounds.json')
+        write_json(out/'W007_candidate_followup.json',dict(task_id='R12_W007',seed=2,
+            single_round_success=am['success'],multi_round_success=bm['success'],
+            first_valid_seconds=bm['first_valid_seconds'],candidate_rounds=rounds,
+            first_seed_metrics_identical_except_timing=True,acceptance_thresholds=bm['thresholds'],
+            source_sha256=a['source_sha256'],single_metrics_sha256=sha256(single/'metrics.json'),
+            multi_metrics_sha256=sha256(multi/'metrics.json'),
+            interpretation='Additional candidates changed the graph initialization and led to a valid LM solution; this single follow-up does not prove absence of feasible solutions in the original candidate basin.'))
+    short=[]
+    for task in ['R11_W020','R21_W055']:
+        old=root/'fast_all162_cpp_seed1'/task/'CppFlow/seed1';new=root/'short_path_followup'/task
+        if not (new/'metrics.json').exists():continue
+        a=read_json(old/'config.json');b=read_json(new/'config.json')
+        for key in ['target_sha256','weights_sha256','method','seed','k','budget','lm_damping','tcp_residual','stable_pose']:
+            assert a[key]==b[key],key
+        before=read_json(old/'metrics.json');after=read_json(new/'metrics.json')
+        short.append(dict(task_id=task,original_error=before.get('error','').strip().split('\n')[-1],
+            original_success=before['success'],followup_success=after['success'],first_valid_seconds=after.get('first_valid_seconds'),
+            position_max_mm=after.get('pos_err_mm',{}).get('max'),rotation_max_deg=after.get('rot_err_deg',{}).get('max'),
+            followup_metrics_sha256=sha256(new/'metrics.json'),original_metrics_sha256=sha256(old/'metrics.json'),
+            original_adapter_sha256=sha256(old/'implementation/upstream_adapter.py'),followup_adapter_sha256=sha256(new/'implementation/upstream_adapter.py')))
+    write_json(out/'short_path_followup.json',dict(results=short,scope='Separate corrected-code follow-ups; not backfilled into the frozen 162-path success rate'))
     cmp=[];first=complete.get('fast_all162_cpp_seed1');second=complete.get('fast_all162_numeric_seed1')
     if first is not None and second is not None:
         aa={x['task_id']:x for x in first};bb={x['task_id']:x for x in second};assert aa.keys()==bb.keys() and len(aa)==162
@@ -119,6 +166,34 @@ def main():
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     colors=dict(zip(models,plt.rcParams['axes.prop_cycle'].by_key()['color']))
+    model_runs={name:complete.get('fast_r12_model_'+name) for name in models}
+    if all(model_runs.values()) and len(set(r['model'] for r in synthetic))==len(models):
+        labels=['V2 20k','FK bound 1','FK bound 100','NLL reset +10k','NLL 100k']
+        fig,axes=plt.subplots(1,2,figsize=(11,4));x=np.arange(len(models))
+        for k,offset in [(1,-.18),(175,.18)]:
+            values=[next(r['target_success_rate'] for r in synthetic if r['model']==name and r['method']=='IKFlow_pose_LM' and r['K']==k)*100 for name in models]
+            axes[0].bar(x+offset,values,width=.36,label='K='+str(k))
+        values=[sum(r['success'] for r in model_runs[name]) for name in models]
+        axes[1].bar(x,values,color=[colors[name] for name in models])
+        for i,v in enumerate(values):axes[1].text(i,v+.3,f'{v}/24',ha='center',fontsize=8)
+        for ax in axes:ax.set_xticks(x,labels,rotation=25,ha='right')
+        axes[0].set(ylabel='Fresh FK target coverage after 15 LM (%)',ylim=(0,105));axes[0].legend(loc='upper center',bbox_to_anchor=(.5,1.16),ncol=2)
+        axes[1].set(ylabel='Complete R12 paths solved',ylim=(0,26))
+        fig.tight_layout();fig.savefig(out/'model_transfer.png',dpi=180);fig.savefig(out/'model_transfer.pdf');plt.close(fig)
+    if cmp:
+        fig,axes=plt.subplots(1,2,figsize=(11,4))
+        per_robot=cmp[1:];x=np.arange(len(per_robot))
+        axes[0].bar(x-.18,[100*r['cppflow_success']/r['n'] for r in per_robot],width=.36,label='CppFlow adapted')
+        axes[0].bar(x+.18,[100*r['numeric_success']/r['n'] for r in per_robot],width=.36,label='Numeric continuation')
+        axes[0].set_xticks(x,[r['robot']+' (n='+str(r['n'])+')' for r in per_robot]);axes[0].set(ylabel='Path success (%)',ylim=(0,105))
+        for label,records in [('CppFlow adapted',first),('Numeric continuation',second)]:
+            times=np.array([r['first_valid_seconds'] if r['success'] else np.inf for r in records])
+            grid=np.r_[0,np.geomspace(.01,50,200)]
+            axes[1].plot(grid,[(times<=t).mean()*100 for t in grid],label=label)
+        axes[1].set(xlabel='Measured online time (s)',ylabel='Solved / all 162 paths (%)',xlim=(0,50),ylim=(0,105))
+        for ax in axes:ax.legend(fontsize=8)
+        fig.suptitle('Frozen seed 1, same A6000 shared server; kinematics only')
+        fig.tight_layout();fig.savefig(out/'all162_confirmation.png',dpi=180);fig.savefig(out/'all162_confirmation.pdf');plt.close(fig)
     if curves:
         fig,axes=plt.subplots(1,2,figsize=(11,4))
         for name,loss in curves.items():

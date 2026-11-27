@@ -59,6 +59,20 @@ def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value
         if lm_damping<=0:raise ValueError('LM damping must be positive')
         for params in (opt.ALT_LOSS_V2_1_DIFF,opt.ALT_LOSS_V2_1_POSE):patch(params,'lm_lambda',lm_damping)
     patch(search,'_get_mjacs',mjacs);patch(opt,'x_is_valid',valid)
+    original_full=opt.levenberg_marquardt_full
+    def full_with_short_path_anchors(problem,state,params,*args,**kwargs):
+        # Upstream anchors four configurations at each end and asserts 2*k<n.
+        # Preserve the original objective exactly whenever that domain holds.
+        if not params.use_virtual_configs or 2*params.n_virtual_configs<len(state.x):
+            return original_full(problem,state,params,*args,**kwargs)
+        count=params.n_virtual_configs;enabled=params.use_virtual_configs
+        try:
+            params.n_virtual_configs=max(0,(len(state.x)-1)//2)
+            params.use_virtual_configs=params.n_virtual_configs>0
+            return original_full(problem,state,params,*args,**kwargs)
+        finally:
+            params.n_virtual_configs=count;params.use_virtual_configs=enabled
+    patch(opt,'levenberg_marquardt_full',full_with_short_path_anchors)
     if stable_pose:
         from .stable_lm import stable_pose_step
         patch(opt,'levenberg_marquardt_only_pose',stable_pose_step)

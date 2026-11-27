@@ -1,0 +1,45 @@
+{
+  "task_id": "R12_W007",
+  "seed": 2,
+  "single_round_success": false,
+  "multi_round_success": true,
+  "first_valid_seconds": 26.025969887152314,
+  "candidate_rounds": [
+    {
+      "round": 0,
+      "candidate_paths": 175,
+      "seconds": 0.1445598592981696
+    },
+    {
+      "round": 1,
+      "candidate_paths": 300,
+      "seconds": 7.062781400047243
+    },
+    {
+      "round": 2,
+      "candidate_paths": 425,
+      "seconds": 13.808112394995987
+    },
+    {
+      "round": 3,
+      "candidate_paths": 550,
+      "seconds": 20.517109523527324
+    },
+    {
+      "round": 4,
+      "candidate_paths": 675,
+      "seconds": 25.532326676882803
+    }
+  ],
+  "first_seed_metrics_identical_except_timing": true,
+  "acceptance_thresholds": {
+    "position_mm": 0.1,
+    "rotation_deg": 0.1,
+    "revolute_step_deg": 7.0,
+    "prismatic_step_mm": 20.0
+  },
+  "source_sha256": "b5fb079a67061f162d99358a79984930c4ce0237f6d1c35f5daa29fd9d54baef",
+  "single_metrics_sha256": "a414a03371b7fe6684fe4946918f5373f29afb9a0e72c20a48034fb266ff389c",
+  "multi_metrics_sha256": "cd2d99a40cffd6c614103083bde8d7af5d753b4c9dd251773c7bd1d75b00d852",
+  "interpretation": "Additional candidates changed the graph initialization and led to a valid LM solution; this single follow-up does not prove absence of feasible solutions in the original candidate basin."
+}

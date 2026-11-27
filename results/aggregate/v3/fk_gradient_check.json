@@ -1,0 +1,6 @@
+{
+  "status": "PASSED",
+  "max_absolute_gradient_error": 2.9022554919322374e-06,
+  "comparison": "float32 training autograd through JRL quaternion FK vs independent float64 SerialRobot central finite difference",
+  "samples": 2
+}

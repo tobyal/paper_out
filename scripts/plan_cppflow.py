@@ -208,7 +208,6 @@ def main():
                         # tolerances must not be discarded for a random branch
                         # merely because the latter has a smaller sub-tolerance
                         # residual. That caused large artificial joint jumps.
-                        from industrial_cppflow.geometry import angular_distance
                         achieved=robot.forward_kinematics_klampt(candidate[1][None])[0]
                         pose_valid=np.linalg.norm(achieved[:3]-pose[:3])<=.0001 and np.rad2deg(angular_distance(achieved[3:],pose[3:]))<=.1
                         if pose_valid:

@@ -49,9 +49,9 @@ def main():
             '--code-root',str(code),'--checkpoint-root',checkpoint,
             '--output-root',str(root/('fast_r12_model_'+name)),
             '--seeds','1','--tcp-residual','--stable-pose','--resume'])
-    run('fast_r12_ablation_seed2','v3_batch.py',[
-        '--code-root',str(code),'--checkpoint-root','checkpoints/'+model_names['v2_20k'],
-        '--output-root',str(root/'fast_r12_ablation_seed2'),'--seeds','2',
+    run('fast_r12_ablation_corrected_seed2','v3_batch.py',[
+        '--code-root',str(root/'code_fast_ablation'),'--checkpoint-root','checkpoints/'+model_names['v2_20k'],
+        '--output-root',str(root/'fast_r12_ablation_corrected_seed2'),'--seeds','2',
         '--methods','A_flow','B_flow_DP','C_flow_LM','CppFlow',
         '--single-round','--tcp-residual','--stable-pose','--resume'])
     run('fast_r12_mesh_seed1','v3_collision_plan.py',[

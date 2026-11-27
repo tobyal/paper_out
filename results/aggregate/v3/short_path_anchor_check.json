@@ -1,0 +1,81 @@
+{
+  "status": "PASSED",
+  "cases": [
+    {
+      "n": 2,
+      "observed": [
+        {
+          "configurations": 2,
+          "anchors": 0,
+          "enabled": false
+        }
+      ],
+      "finite": true
+    },
+    {
+      "n": 3,
+      "observed": [
+        {
+          "configurations": 3,
+          "anchors": 1,
+          "enabled": true
+        },
+        {
+          "configurations": 3,
+          "anchors": 1,
+          "enabled": true
+        }
+      ],
+      "finite": true
+    },
+    {
+      "n": 7,
+      "observed": [
+        {
+          "configurations": 7,
+          "anchors": 3,
+          "enabled": true
+        },
+        {
+          "configurations": 7,
+          "anchors": 3,
+          "enabled": true
+        }
+      ],
+      "finite": true
+    },
+    {
+      "n": 8,
+      "observed": [
+        {
+          "configurations": 8,
+          "anchors": 3,
+          "enabled": true
+        },
+        {
+          "configurations": 8,
+          "anchors": 3,
+          "enabled": true
+        }
+      ],
+      "finite": true
+    },
+    {
+      "n": 12,
+      "observed": [
+        {
+          "configurations": 12,
+          "anchors": 4,
+          "enabled": true
+        },
+        {
+          "configurations": 12,
+          "anchors": 4,
+          "enabled": true
+        }
+      ],
+      "finite": true
+    }
+  ],
+  "scope": "Actual official differencing LM; cap endpoint anchor count only where upstream domain assertion fails; global settings restored"
+}

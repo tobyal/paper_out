@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "model": "v2_20k",
+      "status": "PASSED",
+      "executed_steps": 20000,
+      "steps_are": "total",
+      "validation_selected_step": 19800,
+      "validation_selection_objective": "validation_nll",
+      "best_validation_objective": -18.519824981689453,
+      "last_validation_objective": -18.102333068847656,
+      "elapsed_seconds": 1277.2927696658298,
+      "weights_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+      "loss_csv_sha256": "6732dd549871b3b1b8513b1390e101d83ab253906ce833334e02ad2b9eb6628d",
+      "training_source_sha256": null
+    },
+    {
+      "model": "fk_weak_bounds",
+      "status": "COMPLETED",
+      "executed_steps": 10000,
+      "steps_are": "additional from V2",
+      "validation_selected_step": 8900,
+      "validation_selection_objective": "validation_objective",
+      "best_validation_objective": -17.573347091674805,
+      "last_validation_objective": -17.424007415771484,
+      "elapsed_seconds": 1376.2723383130506,
+      "weights_sha256": "b8c61e9d9c76bd6ac686611e8b5b9c7493b5b562d000aaf484d0faf42ef9fe7b",
+      "loss_csv_sha256": "8cb2867fad2a26bbe3694b2abee117101cbdd83e48f666cb6e640dfa1b725f21",
+      "training_source_sha256": "dd55604e52697c974586864af33cf8be27ba0a7e9d6e2f20b51a9834bf8bc589"
+    },
+    {
+      "model": "fk_strong_bounds",
+      "status": "COMPLETED",
+      "executed_steps": 10000,
+      "steps_are": "additional from V2",
+      "validation_selected_step": 9900,
+      "validation_selection_objective": "validation_objective",
+      "best_validation_objective": -17.30556297302246,
+      "last_validation_objective": -16.78358268737793,
+      "elapsed_seconds": 1118.3497595926747,
+      "weights_sha256": "91a209f2167438bd88a76cc96f1d1265047b3d894626c85de4eefe05963370b5",
+      "loss_csv_sha256": "02625e061f2841ff2a3fefb88b32852417563bf6c6bc73317ea2a830caf1dd91",
+      "training_source_sha256": "6a31cbe352bb4b9dc40c6df0629648f7a0a768f57cb96202c77ae8eb37cd2fc0"
+    },
+    {
+      "model": "nll_reset10k",
+      "status": "COMPLETED",
+      "executed_steps": 10000,
+      "steps_are": "additional from V2",
+      "validation_selected_step": 5800,
+      "validation_selection_objective": "validation_objective",
+      "best_validation_objective": -18.607337951660156,
+      "last_validation_objective": -17.96797752380371,
+      "elapsed_seconds": 901.5175517816097,
+      "weights_sha256": "f6eecdf74d983963151c8fe0fa9226c7df0fa1bebca8b9ca1e71ceb2306f0599",
+      "loss_csv_sha256": "f42c1a581ef717b2c51e24e84765863a1de18fba1f73c535323fd463d9563669",
+      "training_source_sha256": "af56b0eb2653f35d0473538bd72909c01bdc315e1e7372b8ff6f845e93081b20"
+    },
+    {
+      "model": "nll_extended100k",
+      "status": "PASSED",
+      "executed_steps": 100000,
+      "steps_are": "total",
+      "validation_selected_step": 31400,
+      "validation_selection_objective": "validation_nll",
+      "best_validation_objective": -18.748249053955078,
+      "last_validation_objective": -6.867268085479736,
+      "elapsed_seconds": 6696.53985344898,
+      "weights_sha256": "bcd1000e1db4a6b82dea0c1540512cc30a43e9c510d8ecd9cd997599c1c60f77",
+      "loss_csv_sha256": "54a3e694ae9392f5c182cc99b0eb4d28a3d7780e705b27056bf86b0a4317000c",
+      "training_source_sha256": "0299ff8fa8b1dc233e16da03d91c2196d826b3c917e7c6109277c615ea1573d6"
+    }
+  ],
+  "caveat": "NLL validation contains SoftFlow noise; selected-weight step and completed training step are reported separately. Fresh confirmation targets never used for selection."
+}
