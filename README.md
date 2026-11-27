@@ -2,9 +2,9 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
-研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。任务书见 `docs/Codex_CppFlow_Master_Prompt.md`。
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V2](docs/Codex_CppFlow_Research_Prompt_V2.md)，主线为 Industrial Nominal Simulation。
 
-**当前尚未完成正式工业验收。** `E_debug` 是重建模型的合成 FK 路径测试，不能替代原始 162 条任务。实际结果、失败和缺失参数见 `docs/experiment_report.md`、`docs/PROGRESS.md`、`docs/blockers.md`。
+已完成真实 R12_W001 法兰代理路径、R12_W009 全局名义工具偏移场景的 CppFlow→Isaac 位姿闭环，保存原始失败、模型训练和对比实验。**这不是整站无碰撞或现场验收。** 最新结果见 [V2 实验报告](docs/v2_experiment_report.md)、[实验协议](docs/v2_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。`docs/experiment_report.md` 保留 V1 历史结果。
 
 ## 执行位置
 
@@ -20,11 +20,11 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 envs/planning/bin/python -m industrial_cppflow.cli --help
 envs/planning/bin/python -m industrial_cppflow.cli inspect_data --data-root data/raw/涂装工站 --analysis-root data/analysis --output-root data
 envs/planning/bin/python -m industrial_cppflow.cli prepare_paths --data-root data/raw/涂装工站 --analysis-root data/analysis --output-root data/processed --resume
-envs/planning/bin/python -m industrial_cppflow.cli run_pipeline --from-stage 1 --profile full --resume --gpu 2
+envs/planning/bin/python -m industrial_cppflow.cli run_pipeline --scope industrial_nominal --stage 2 5 6 7 --window R12_W001 --lm-damping 0.001 --output-root results/industrial_nominal/pipeline_batch --resume --gpu 1
 envs/planning/bin/python scripts/register_industrial_tasks.py --resume
 ```
 
-Orchestrator 支持阶段、profile、配置/数据路径、机器人/窗口、模式/场景、种子、预算与 GPU 参数。缺标定时，正式 Phase 2–6 写入 BLOCKED，继续处理和汇总独立分支。**参数补齐后的全自动正式执行仍未完成**：通过门禁后明确返回 NOT_RUN，仍需接入真实任务坐标、各机器人搜索域、可靠碰撞模型和训练验收。不能把 CLI 存在理解为已完成工业实验。
+名义流水线已实际接入任务变换、固定/自由外轴、IKFlow/DP/LM、轨迹加密、Isaac 和统计；`--scope verified_industrial` 单独保留现场标定门禁。私有站位配置 `configs/assumption/station_nominal_v2.json` 已在本地/服务器保存，公共仓库只提供 `.example.json` 字段模板。公共仓库不包含原始轨迹、CAD、权重或私有站位数值，克隆后需从授权本地资产恢复。训练验收与可靠车辆避碰规划仍未完成。
 
 全部正式任务状态在 `results/industrial/task_status.csv`。25,920 个预定方法/场景/种子组合在 `planned_runs.csv`，不是已执行次数。
 

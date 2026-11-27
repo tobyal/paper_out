@@ -16,6 +16,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--urdf',required=True);p.add_argument('--output-root',required=True)
     p.add_argument('--samples',type=int,default=10000);p.add_argument('--steps',type=int,default=2000)
     p.add_argument('--batch-size',type=int,default=512);p.add_argument('--width',type=int,default=512)
+    p.add_argument('--blocks',type=int,default=6);p.add_argument('--latent-dim',type=int,default=8)
+    p.add_argument('--softflow-scale',type=float,default=.001)
     p.add_argument('--seed',type=int,default=0);p.add_argument('--resume',action='store_true')
     p.add_argument('--dataset-only',action='store_true')
     args=p.parse_args();out=Path(args.output_root);out.mkdir(parents=True,exist_ok=True)
@@ -26,8 +28,8 @@ def main():
     from jrl.config import DEVICE
     from jrl.utils import set_seed
     set_seed(args.seed);robot=jrl_robot(args.urdf)
-    hp=IkflowModelParameters();hp.nb_nodes=6;hp.dim_latent_space=8
-    hp.coeff_fn_internal_size=args.width;hp.coeff_fn_config=3;hp.softflow_noise_scale=.001
+    hp=IkflowModelParameters();hp.nb_nodes=args.blocks;hp.dim_latent_space=args.latent_dim
+    hp.coeff_fn_internal_size=args.width;hp.coeff_fn_config=3;hp.softflow_noise_scale=args.softflow_scale
     identity={'urdf_sha256':sha256(args.urdf),'samples':args.samples,'seed':args.seed,
               'network':vars(hp),'batch_size':args.batch_size,'learning_rate':1e-4,
               'scope':'ASSUMPTION debug, no collision filter, no site calibration',
@@ -55,7 +57,10 @@ def main():
             'identity_hash':ident,'seed':args.seed})
     if args.dataset_only:
         print('Dataset available:',data_path,'sha256=',sha256(data_path));return
-    data=np.load(data_path);solver=IKFlowSolver(hp,robot)
+    # NpzFile indexing decompresses an entire member on every access. Materialize
+    # each split once; batching must not repeatedly decompress 100k training rows.
+    with np.load(data_path) as archive:data={key:archive[key] for key in archive.files}
+    solver=IKFlowSolver(hp,robot)
     model=IkfLitModel(solver,hp,learning_rate=1e-4,checkpoint_every=250,optimizer_name='adamw')
     optimizer=torch.optim.AdamW(solver.nn_model.parameters(),lr=1e-4,weight_decay=1.8e-5)
     scheduler=torch.optim.lr_scheduler.StepLR(optimizer,step_size=10000,gamma=.9794578299341784)

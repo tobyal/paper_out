@@ -33,3 +33,20 @@ def test_rotated_terminal_flange_jacobian():
     actual=r.jacobian(torch.tensor(q,device=DEVICE,dtype=torch.float32)).cpu().numpy()
     expected=np.array([independent.jacobian(row)[[3,4,5,0,1,2]] for row in q])
     np.testing.assert_allclose(actual,expected,atol=1e-6)
+
+
+def test_damping_and_fixed_rail_are_scoped():
+    import torch
+    from types import SimpleNamespace
+    from jrl.config import DEVICE
+    import cppflow.optimization as opt
+    from industrial_cppflow.upstream_adapter import industrial_semantics
+    damping=opt.ALT_LOSS_V2_1_POSE.lm_lambda;clamp=opt.clamp_to_joint_limits
+    robot=SimpleNamespace(actuated_joints_limits=[[1.,3.5],[-2.,2.]])
+    with industrial_semantics('kinematics_debug',lm_damping=.001,fixed_rail_value=1.):
+        assert opt.ALT_LOSS_V2_1_POSE.lm_lambda==.001
+        q=opt.clamp_to_joint_limits(robot,torch.tensor([[2.,4.]],device=DEVICE))
+        assert q[0,0].item()==1.
+        assert q[0,1].item()<2.
+    assert opt.ALT_LOSS_V2_1_POSE.lm_lambda==damping
+    assert opt.clamp_to_joint_limits is clamp

@@ -9,6 +9,13 @@ import numpy as np
 from industrial_cppflow.io import write_json,read_json,sha256
 from industrial_cppflow.geometry import angular_distance as quaternion_angle
 from industrial_cppflow.learning import load_solver,refine_pose
+from industrial_cppflow.evaluation import candidate_pose_errors
+
+def finite_json(value):
+    if isinstance(value,dict):return {k:finite_json(v) for k,v in value.items()}
+    if isinstance(value,list):return [finite_json(v) for v in value]
+    if isinstance(value,float) and not np.isfinite(value):return None
+    return value
 
 
 def main():
@@ -52,9 +59,7 @@ def main():
             q=raw if method=='IKFlow_raw' else torch.cat([refine_pose(robot,raw[i:i+chunk].clone(),T[i:i+chunk],a.steps)
                 for i in range(0,len(T),chunk)])
             torch.cuda.synchronize();refinement=0. if method=='IKFlow_raw' else time.perf_counter()-t0
-            Q=q.detach().cpu().numpy();v0=time.perf_counter();fk=robot.forward_kinematics_klampt(Q)
-            pos=np.linalg.norm(fk[:,:3]-repeated[:,:3],axis=1)*1000
-            rot=np.rad2deg(quaternion_angle(fk[:,3:],repeated[:,3:]))
+            Q=q.detach().cpu().numpy();v0=time.perf_counter();fk,pos,rot,finite=candidate_pose_errors(robot,Q,repeated)
             in_limits=((Q>=limits[:,0])&(Q<=limits[:,1])).all(1)
             valid=(pos<=.1)&(rot<=.1)&in_limits
             # Diversity in separate physical units, no addition of radians/metres.
@@ -63,6 +68,9 @@ def main():
                 'target_success_count':int(valid.reshape(-1,k).any(1).sum()),
                 'target_success_rate':float(valid.reshape(-1,k).any(1).mean()),
                 'candidate_valid_rate':float(valid.mean()),'position_mean_mm':float(pos.mean()),
+                'invalid_candidate_count':int((~finite).sum()),'error_statistics_population':'all candidates; undefined nonfinite aggregate is null, not silently excluded',
+                'finite_position_mean_mm':float(pos[finite].mean()) if finite.any() else None,
+                'finite_rotation_mean_deg':float(rot[finite].mean()) if finite.any() else None,
                 'position_max_mm':float(pos.max()),'rotation_mean_deg':float(rot.mean()),
                 'rotation_max_deg':float(rot.max()),'limit_violation_count':int((~in_limits).sum()),
                 'mean_rail_std_m':float(shaped[:,:,0].std(1).mean()),
@@ -77,19 +85,18 @@ def main():
         lim=torch.as_tensor(limits,device=DEVICE,dtype=u.dtype);u=lim[:,0]+u*(lim[:,1]-lim[:,0])
         q=torch.cat([refine_pose(robot,u[i:i+chunk],T[i:i+chunk],a.steps) for i in range(0,len(T),chunk)])
         torch.cuda.synchronize();numerical=time.perf_counter()-t0
-        Q=q.cpu().numpy();fk=robot.forward_kinematics_klampt(Q)
-        pos=np.linalg.norm(fk[:,:3]-repeated[:,:3],axis=1)*1000
-        rot=np.rad2deg(quaternion_angle(fk[:,3:],repeated[:,3:]))
+        Q=q.cpu().numpy();fk,pos,rot,finite=candidate_pose_errors(robot,Q,repeated)
         valid=(pos<=.1)&(rot<=.1)&((Q>=limits[:,0])&(Q<=limits[:,1])).all(1)
         row={'method':'uniform_pose_LM','K':k,'targets':len(target),'candidate_count':len(Q),
              'target_success_count':int(valid.reshape(-1,k).any(1).sum()),
              'target_success_rate':float(valid.reshape(-1,k).any(1).mean()),
              'candidate_valid_rate':float(valid.mean()),'position_mean_mm':float(pos.mean()),
+             'invalid_candidate_count':int((~finite).sum()),
              'rotation_mean_deg':float(rot.mean()),'numerical_seconds':numerical,
              'collision_status':'NOT_RUN','industrial_success':False}
         rows.append(row);print(row,flush=True)
         np.savez_compressed(out/f'uniform_pose_LM_K{k}.npz',q=Q,target=target,fk=fk,pos_err_mm=pos,rot_err_deg=rot,valid=valid)
-    keys=sorted(set().union(*(r.keys() for r in rows)))
+    rows=finite_json(rows);keys=sorted(set().union(*(r.keys() for r in rows)))
     with (out/'metrics.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(rows)
     write_json(out/'metrics.json',{'status':'PASSED','scope':'evaluation executed, not model acceptance',

@@ -3,6 +3,18 @@ import numpy as np
 from .geometry import angular_distance
 
 
+def candidate_pose_errors(robot, q, reference):
+    """Invalid candidates remain failures in the original denominator."""
+    q,reference=np.asarray(q),np.asarray(reference)
+    fk=np.full((len(q),7),np.nan);pos=np.full(len(q),np.inf);rot=np.full(len(q),np.inf)
+    good_q=np.isfinite(q).all(1)
+    if good_q.any():fk[good_q]=robot.forward_kinematics_klampt(q[good_q])
+    good=good_q&np.isfinite(fk).all(1)&(np.linalg.norm(fk[:,3:],axis=1)>1e-12)
+    pos[good]=np.linalg.norm(fk[good,:3]-reference[good,:3],axis=1)*1000
+    rot[good]=np.rad2deg(angular_distance(fk[good,3:],reference[good,3:]))
+    return fk,pos,rot,good
+
+
 def evaluate_path(q, reference, actual, limits, prismatic_indices=(0,),
                   self_collisions=None, env_collisions=None, scene='self_only',
                   position_mm=.1, rotation_deg=.1, revolute_step_deg=7., prismatic_step_mm=20.,

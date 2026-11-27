@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "industrial_nominal",
+  "source": "Populate from authorized private station theoretical-zero documentation; never fit individual paths",
+  "base_translation_m": {"R11": null, "R12": null, "R21": null, "R22": null},
+  "base_rotation": [[-1,0,0],[0,-1,0],[0,0,1]],
+  "T_C_O": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+  "rail_axis_in_base": [1,0,0],
+  "rail_zero_offset_m": 0,
+  "primary_tool_length_m": 0,
+  "tool_length_sensitivity_m": [0,0.3,0.59],
+  "assumptions": {
+    "T_C_O": "Nominal identity; controller wobjdata unverified",
+    "rail": "Nominal local +X and zero offset; per-robot observed range is a search domain",
+    "tool": "Length 0 means flange proxy. Nonzero values are uniform nominal sensitivity scenarios, never measured TCPs",
+    "collision": "Kinematics-only planning; source triangle validation saved separately"
+  },
+  "verified_industrial_eligible": false
+}

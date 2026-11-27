@@ -10,7 +10,7 @@ import numpy as np
 
 
 @contextmanager
-def industrial_semantics(scene, observer=None):
+def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value=None):
     import torch
     import cppflow.search as search
     import cppflow.optimization as opt
@@ -33,7 +33,9 @@ def industrial_semantics(scene, observer=None):
         # Inset is below physical accuracy threshold; avoids float32 rounding
         # the exact documented bound outward. Validation still uses exact bounds.
         lim=torch.as_tensor(robot.actuated_joints_limits,device=x.device,dtype=x.dtype)
-        return x.clamp(lim[:,0]+1e-6,lim[:,1]-1e-6)
+        result=x.clamp(lim[:,0]+1e-6,lim[:,1]-1e-6)
+        if fixed_rail_value is not None:result[...,0]=fixed_rail_value
+        return result
     original_valid=opt.x_is_valid
     def valid(*args,**kwargs):
         result=original_valid(*args,**kwargs)
@@ -53,6 +55,9 @@ def industrial_semantics(scene, observer=None):
     if scene=='kinematics_debug':
         for params in (opt.ALT_LOSS_V2_1_DIFF,opt.ALT_LOSS_V2_1_POSE):
             for key in ('use_self_collisions','use_env_collisions'):patch(params,key,False)
+    if lm_damping is not None:
+        if lm_damping<=0:raise ValueError('LM damping must be positive')
+        for params in (opt.ALT_LOSS_V2_1_DIFF,opt.ALT_LOSS_V2_1_POSE):patch(params,'lm_lambda',lm_damping)
     patch(search,'_get_mjacs',mjacs);patch(opt,'x_is_valid',valid)
     try:yield
     finally:

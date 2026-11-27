@@ -14,6 +14,7 @@ __pycache__/
 /envs/
 /deliveries/
 /docs/sources/
+/configs/assumption/station_nominal_v2.json
 *.tgz
 *.tar.gz
 
@@ -38,3 +39,5 @@ __pycache__/
 !/results/environment/paper_tests_v2.xml
 !/results/environment/all_cli_help_v2.log
 !/results/environment/cli_help.txt
+!/results/environment/project_tests_v5.log
+!/results/environment/project_tests_v5.xml

@@ -80,3 +80,13 @@ def flange_targets(tcp_poses, T_C_B0, T_C_O, T_F_TCP):
     left = np.linalg.inv(T_C_B0) @ T_C_O
     right = np.linalg.inv(T_F_TCP)
     return np.array([matrix_pose(left @ pose_matrix(p) @ right) for p in tcp_poses])
+
+
+def tool_poses(flange_poses, T_F_TCP):
+    poses=np.asarray(flange_poses,float)
+    if np.array_equal(T_F_TCP,np.eye(4)):return poses.copy()
+    matrix_pose(T_F_TCP)
+    rotation=Rotation.from_quat(normalize(poses[:,3:])[:,[1,2,3,0]])
+    xyz=poses[:,:3]+rotation.apply(np.asarray(T_F_TCP)[:3,3])
+    q=(rotation*Rotation.from_matrix(np.asarray(T_F_TCP)[:3,:3])).as_quat()[:,[3,0,1,2]]
+    return np.c_[xyz,q]

@@ -12,13 +12,24 @@ from industrial_cppflow.robot import require_verified,CalibrationMissing
 def main():
     p=argparse.ArgumentParser();p.add_argument('--stage',type=int,nargs='+',choices=range(8));p.add_argument('--from-stage',type=int,default=0)
     p.add_argument('--profile',choices=['smoke','pilot','full'],default='pilot');p.add_argument('--resume',action='store_true')
+    p.add_argument('--scope',choices=['industrial_nominal','verified_industrial'],default='industrial_nominal')
+    p.add_argument('--station-config',default='configs/assumption/station_nominal_v2.json')
+    p.add_argument('--tool-length-m',type=float,default=0.,help='Explicit preregistered nominal sensitivity scenario')
+    p.add_argument('--urdf',default='assets/assumption_robot/robot.urdf')
+    p.add_argument('--checkpoint-root',default='checkpoints/abb_debug_100k_seed0')
+    p.add_argument('--lm-damping',type=float,default=1e-6)
+    p.add_argument('--isaac-python',default='/mnt/sda/ubuntu/isaac-sim-development/isaac-sim/python.sh')
     p.add_argument('--robot-config',default='configs/verified/abb.json');p.add_argument('--data-root',default='data/raw/涂装工站')
     p.add_argument('--processed-root',default='data/processed');p.add_argument('--analysis-root',default='data/analysis')
     p.add_argument('--robot');p.add_argument('--window');p.add_argument('--mode',choices=['fixed_original','free_7dof'],default='free_7dof')
-    p.add_argument('--scene',choices=['self_only','vehicle_env','kinematics_debug'],default='self_only')
+    p.add_argument('--scene',choices=['self_only','vehicle_env','kinematics_debug'])
     p.add_argument('--seed',type=int,default=0);p.add_argument('--budget',type=float,default=60)
     p.add_argument('--gpu',default='0');p.add_argument('--device',choices=['cuda','cpu'],default='cuda')
     p.add_argument('--output-root',default='results/pipeline');a=p.parse_args()
+    if a.scope=='industrial_nominal':
+        from industrial_cppflow.nominal_pipeline import run_nominal_pipeline
+        run_nominal_pipeline(a);return
+    a.scene=a.scene or 'self_only'
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');out=Path(a.output_root)/stamp;out.mkdir(parents=True)
     write_json(out/'config.json',vars(a));env=dict(os.environ,CUDA_VISIBLE_DEVICES=a.gpu if a.device=='cuda' else '',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')
     stages=a.stage if a.stage is not None else list(range(a.from_stage,8));records=[]

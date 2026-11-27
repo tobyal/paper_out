@@ -7,6 +7,9 @@ from pathlib import Path
 from .preprocessing import inspect_data, prepare_paths
 
 SCRIPTS={
+    'prepare_nominal_tasks':('prepare_nominal_tasks.py',[]),
+    'diagnose_flow':('diagnose_flow.py',[]),'screen_nominal_reachability':('screen_nominal_reachability.py',[]),
+    'aggregate_nominal':('aggregate_nominal.py',[]),
     'upstream_benchmark':('upstream_benchmark.py',[]),
     'validate_kinematics':('validate_kinematics.py',[]),
     'run_fixed_ik':('plan_cppflow.py',['--method','B0_fixed']),

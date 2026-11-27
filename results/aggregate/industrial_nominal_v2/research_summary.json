@@ -1,0 +1,854 @@
+{
+  "reachability_screen": [
+    {
+      "scenario": "flange_proxy",
+      "successes": 87,
+      "tasks": 162
+    },
+    {
+      "scenario": "tool_offset_0.3",
+      "successes": 154,
+      "tasks": 162
+    },
+    {
+      "scenario": "tool_offset_0.59",
+      "successes": 159,
+      "tasks": 162
+    }
+  ],
+  "flow_diagnostics": [
+    {
+      "model": "100k",
+      "n": 1000,
+      "roundtrip_q_max": 7.152557373046875e-06,
+      "cache_fk_position_max_mm": 0.0,
+      "cache_fk_rotation_max_deg": 0.0,
+      "klampt_fk_position_max_mm": 0.0006614412646177747,
+      "klampt_fk_rotation_max_deg": 1.6250414742729653e-05,
+      "quat_norm_max_error": 1.1920928955078125e-07,
+      "negative_qw_fraction": 0.37,
+      "nll_actual": -15.196508407592773,
+      "nll_quaternion_shuffled": 48.23191452026367,
+      "nll_position_shuffled": 584300.9375,
+      "nll_quaternion_sign_flipped": -11.692366600036621,
+      "encoded_latent_mean": [
+        0.03993787243962288,
+        0.2353389710187912,
+        0.06456375867128372,
+        0.034330882132053375,
+        -0.08740782737731934,
+        -0.08438954502344131,
+        0.08813203871250153,
+        0.07700809091329575
+      ],
+      "encoded_latent_std": [
+        1.031255841255188,
+        0.9529548287391663,
+        0.990979790687561,
+        0.1628079116344452,
+        1.0875277519226074,
+        1.0322041511535645,
+        1.0148110389709473,
+        1.0042848587036133
+      ],
+      "raw_position_mean_mm": 143.62096786499023,
+      "raw_rotation_mean_deg": 112.5669168080744,
+      "out_of_limits_fraction": 0.385
+    },
+    {
+      "model": "capacity12_step10100",
+      "n": 1000,
+      "roundtrip_q_max": 1.1801719665527344e-05,
+      "cache_fk_position_max_mm": 0.0,
+      "cache_fk_rotation_max_deg": 0.0,
+      "klampt_fk_position_max_mm": 0.0006614412646177747,
+      "klampt_fk_rotation_max_deg": 1.6250414742729653e-05,
+      "quat_norm_max_error": 1.1920928955078125e-07,
+      "negative_qw_fraction": 0.37,
+      "nll_actual": -16.44911766052246,
+      "nll_quaternion_shuffled": 2968.405029296875,
+      "nll_position_shuffled": 144433446912.0,
+      "nll_quaternion_sign_flipped": -3.6924402713775635,
+      "encoded_latent_mean": [
+        -0.10696778446435928,
+        0.056843433529138565,
+        0.356953889131546,
+        0.1603340208530426,
+        0.1310468465089798,
+        0.048156969249248505,
+        -0.6329115033149719,
+        0.16776950657367706
+      ],
+      "encoded_latent_std": [
+        0.9428138732910156,
+        0.283246785402298,
+        1.149518609046936,
+        1.057593584060669,
+        1.058361291885376,
+        1.2041962146759033,
+        1.3245633840560913,
+        1.0201495885849
+      ],
+      "raw_position_mean_mm": 76.4121487736702,
+      "raw_rotation_mean_deg": 98.75129419585303,
+      "out_of_limits_fraction": 0.352
+    },
+    {
+      "model": "capacity12_20k",
+      "n": 1000,
+      "roundtrip_q_max": 1.5974044799804688e-05,
+      "cache_fk_position_max_mm": 0.0,
+      "cache_fk_rotation_max_deg": 0.0,
+      "klampt_fk_position_max_mm": 0.0006614412646177747,
+      "klampt_fk_rotation_max_deg": 1.6250414742729653e-05,
+      "quat_norm_max_error": 1.1920928955078125e-07,
+      "negative_qw_fraction": 0.37,
+      "nll_actual": -18.623619079589844,
+      "nll_quaternion_shuffled": 4626.2041015625,
+      "nll_position_shuffled": 2512031318016.0,
+      "nll_quaternion_sign_flipped": -3.541318416595459,
+      "encoded_latent_mean": [
+        0.08222100883722305,
+        -0.15518759191036224,
+        -0.1974209100008011,
+        -0.06189543753862381,
+        0.07863527536392212,
+        -0.05509374663233757,
+        0.22878870368003845,
+        -0.029471421614289284
+      ],
+      "encoded_latent_std": [
+        0.8697876930236816,
+        0.267428457736969,
+        1.0626662969589233,
+        1.010581374168396,
+        1.1853312253952026,
+        1.1063770055770874,
+        1.2553895711898804,
+        0.9400703310966492
+      ],
+      "raw_position_mean_mm": 61.492111533880234,
+      "raw_rotation_mean_deg": 99.03784941253922,
+      "out_of_limits_fraction": 0.31
+    }
+  ],
+  "heldout_evaluation": {
+    "status": "PASSED",
+    "scope": "evaluation executed, not model acceptance",
+    "results": [
+      {
+        "method": "IKFlow_raw",
+        "K": 1,
+        "targets": 1000,
+        "candidate_count": 1000,
+        "target_success_count": 0,
+        "target_success_rate": 0.0,
+        "candidate_valid_rate": 0.0,
+        "position_mean_mm": 57.72410813165945,
+        "invalid_candidate_count": 0,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 57.72410813165945,
+        "finite_rotation_mean_deg": 98.56903178318454,
+        "position_max_mm": 1346.7603806786872,
+        "rotation_mean_deg": 98.56903178318454,
+        "rotation_max_deg": 179.74805594655987,
+        "limit_violation_count": 316,
+        "mean_rail_std_m": 0.0,
+        "mean_revolute_std_rad": 0.0,
+        "inference_seconds": 0.009881777688860893,
+        "refinement_seconds": 0.0,
+        "independent_validation_seconds": 0.008827371522784233,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "IKFlow_pose_LM",
+        "K": 1,
+        "targets": 1000,
+        "candidate_count": 1000,
+        "target_success_count": 694,
+        "target_success_rate": 0.694,
+        "candidate_valid_rate": 0.694,
+        "position_mean_mm": 75.20360283034923,
+        "invalid_candidate_count": 0,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 75.20360283034923,
+        "finite_rotation_mean_deg": 7.227454422179154,
+        "position_max_mm": 3239.803007719224,
+        "rotation_mean_deg": 7.227454422179154,
+        "rotation_max_deg": 178.77292365202146,
+        "limit_violation_count": 250,
+        "mean_rail_std_m": 0.0,
+        "mean_revolute_std_rad": 0.0,
+        "inference_seconds": 0.009881777688860893,
+        "refinement_seconds": 1.1949110170826316,
+        "independent_validation_seconds": 0.00871292781084776,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "uniform_pose_LM",
+        "K": 1,
+        "targets": 1000,
+        "candidate_count": 1000,
+        "target_success_count": 397,
+        "target_success_rate": 0.397,
+        "candidate_valid_rate": 0.397,
+        "position_mean_mm": 409.1091998377304,
+        "invalid_candidate_count": 0,
+        "rotation_mean_deg": 27.076947746636712,
+        "numerical_seconds": 0.6889947168529034,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "IKFlow_raw",
+        "K": 10,
+        "targets": 1000,
+        "candidate_count": 10000,
+        "target_success_count": 0,
+        "target_success_rate": 0.0,
+        "candidate_valid_rate": 0.0,
+        "position_mean_mm": 60.443265447944334,
+        "invalid_candidate_count": 0,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 60.443265447944334,
+        "finite_rotation_mean_deg": 96.0970130665653,
+        "position_max_mm": 2563.24703296351,
+        "rotation_mean_deg": 96.0970130665653,
+        "rotation_max_deg": 179.96780894675527,
+        "limit_violation_count": 3087,
+        "mean_rail_std_m": 0.6267703771591187,
+        "mean_revolute_std_rad": 1.2960759401321411,
+        "inference_seconds": 0.04549263697117567,
+        "refinement_seconds": 0.0,
+        "independent_validation_seconds": 0.08151423186063766,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "IKFlow_pose_LM",
+        "K": 10,
+        "targets": 1000,
+        "candidate_count": 10000,
+        "target_success_count": 991,
+        "target_success_rate": 0.991,
+        "candidate_valid_rate": 0.6913,
+        "position_mean_mm": null,
+        "invalid_candidate_count": 1,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 61.56208499222228,
+        "finite_rotation_mean_deg": 5.92979330572104,
+        "position_max_mm": null,
+        "rotation_mean_deg": null,
+        "rotation_max_deg": null,
+        "limit_violation_count": 2451,
+        "mean_rail_std_m": null,
+        "mean_revolute_std_rad": null,
+        "inference_seconds": 0.04549263697117567,
+        "refinement_seconds": 6.875722877681255,
+        "independent_validation_seconds": 0.08771616127341986,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "uniform_pose_LM",
+        "K": 10,
+        "targets": 1000,
+        "candidate_count": 10000,
+        "target_success_count": 957,
+        "target_success_rate": 0.957,
+        "candidate_valid_rate": 0.4083,
+        "position_mean_mm": 379.1056027289346,
+        "invalid_candidate_count": 0,
+        "rotation_mean_deg": 25.90856652007741,
+        "numerical_seconds": 6.820869819261134,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "IKFlow_raw",
+        "K": 175,
+        "targets": 1000,
+        "candidate_count": 175000,
+        "target_success_count": 0,
+        "target_success_rate": 0.0,
+        "candidate_valid_rate": 0.0,
+        "position_mean_mm": 60.452720687830556,
+        "invalid_candidate_count": 0,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 60.452720687830556,
+        "finite_rotation_mean_deg": 96.11262234499061,
+        "position_max_mm": 4281.023324666541,
+        "rotation_mean_deg": 96.11262234499061,
+        "rotation_max_deg": 179.9999516564359,
+        "limit_violation_count": 53834,
+        "mean_rail_std_m": 0.6735626459121704,
+        "mean_revolute_std_rad": 1.3940364122390747,
+        "inference_seconds": 0.7899296898394823,
+        "refinement_seconds": 0.0,
+        "independent_validation_seconds": 1.6756200660020113,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "IKFlow_pose_LM",
+        "K": 175,
+        "targets": 1000,
+        "candidate_count": 175000,
+        "target_success_count": 1000,
+        "target_success_rate": 1.0,
+        "candidate_valid_rate": 0.6927085714285715,
+        "position_mean_mm": 68.25496927381252,
+        "invalid_candidate_count": 0,
+        "error_statistics_population": "all candidates; undefined nonfinite aggregate is null, not silently excluded",
+        "finite_position_mean_mm": 68.25496927381252,
+        "finite_rotation_mean_deg": 6.2577110054450245,
+        "position_max_mm": 9680.851836965405,
+        "rotation_mean_deg": 6.2577110054450245,
+        "rotation_max_deg": 179.9571312492672,
+        "limit_violation_count": 42245,
+        "mean_rail_std_m": 0.7614490389823914,
+        "mean_revolute_std_rad": 1.475215196609497,
+        "inference_seconds": 0.7899296898394823,
+        "refinement_seconds": 127.87166156247258,
+        "independent_validation_seconds": 2.3854671930894256,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      },
+      {
+        "method": "uniform_pose_LM",
+        "K": 175,
+        "targets": 1000,
+        "candidate_count": 175000,
+        "target_success_count": 1000,
+        "target_success_rate": 1.0,
+        "candidate_valid_rate": 0.4075885714285714,
+        "position_mean_mm": 391.2288951051555,
+        "invalid_candidate_count": 0,
+        "rotation_mean_deg": 26.521806639707947,
+        "numerical_seconds": 122.78950348030776,
+        "collision_status": "NOT_RUN",
+        "industrial_success": false
+      }
+    ],
+    "formal_eligible": false,
+    "timing_scope": "warm inference, refinement and validation separated"
+  },
+  "controlled_groups": [
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "B0_fixed",
+      "runs": 3,
+      "successes": 3,
+      "wilson_seed_interval": [
+        0.43849391955098227,
+        1.0
+      ],
+      "rail_mode": "fixed_original"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "B1_numeric",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "B2_numeric_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "B3_numeric_DP_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 2,
+      "wilson_seed_interval": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 1,
+      "wilson_seed_interval": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "B0_fixed",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "fixed_original"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "B1_numeric",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "B2_numeric_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "B3_numeric_DP_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "B0_fixed",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "fixed_original"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "B1_numeric",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "B2_numeric_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "B3_numeric_DP_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 2,
+      "wilson_seed_interval": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W001",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W001",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W001",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 2,
+      "wilson_seed_interval": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W001",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 1,
+      "wilson_seed_interval": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W009",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W009",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W009",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W009",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W016",
+      "method": "A_flow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W016",
+      "method": "B_flow_DP",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W016",
+      "method": "C_flow_LM",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "ablation_capacity12",
+      "task_id": "R12_W016",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 3,
+      "wilson_seed_interval": [
+        0.43849391955098227,
+        1.0
+      ],
+      "rail_mode": "free_7dof"
+    },
+    {
+      "suite": "rail_ablation_old100k",
+      "task_id": "R12_W001",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 1,
+      "wilson_seed_interval": [
+        0.0614903152761605,
+        0.7923450448735121
+      ],
+      "rail_mode": "fixed_original"
+    },
+    {
+      "suite": "rail_ablation_old100k",
+      "task_id": "R12_W009",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "fixed_original"
+    },
+    {
+      "suite": "rail_ablation_old100k",
+      "task_id": "R12_W016",
+      "method": "CppFlow",
+      "runs": 3,
+      "successes": 0,
+      "wilson_seed_interval": [
+        0.0,
+        0.5615060804490177
+      ],
+      "rail_mode": "fixed_original"
+    }
+  ],
+  "damping_sensitivity": [
+    {
+      "damping": 1e-06,
+      "success": false,
+      "first_valid_seconds": null
+    },
+    {
+      "damping": 0.0001,
+      "success": true,
+      "first_valid_seconds": 40.33746235538274
+    },
+    {
+      "damping": 0.001,
+      "success": true,
+      "first_valid_seconds": 0.2709240447729826
+    },
+    {
+      "damping": 0.01,
+      "success": true,
+      "first_valid_seconds": 0.3132004616782069
+    }
+  ],
+  "simulation": [
+    {
+      "task_id": "R12_W001",
+      "scenario": "damping_0.001",
+      "sample_count": 98,
+      "target_position_max_mm": 0.014831425972495437,
+      "target_rotation_max_deg": 0.0024695918853624246,
+      "pose_status": "PASSED",
+      "collision_validated": false,
+      "source_vehicle_checked": 98,
+      "source_vehicle_colliding_states": 98
+    },
+    {
+      "task_id": "R12_W009",
+      "scenario": "tool_offset_0.59",
+      "sample_count": 151,
+      "target_position_max_mm": 0.020610773365122015,
+      "target_rotation_max_deg": 0.0004471150101133431,
+      "pose_status": "PASSED",
+      "collision_validated": false,
+      "source_vehicle_checked": 151,
+      "source_vehicle_colliding_states": 0
+    }
+  ]
+}
