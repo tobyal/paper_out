@@ -55,7 +55,7 @@ def main():
     implementation={}
     root=Path(__file__).resolve().parents[1]
     for source in [Path(__file__),*[root/'src/industrial_cppflow'/name for name in
-            ('upstream_adapter.py','robot.py','geometry.py','evaluation.py','learning.py','nominal.py','tcp_optimization.py','numeric_continuation.py','stable_lm.py')]]:
+            ('upstream_adapter.py','robot.py','geometry.py','evaluation.py','learning.py','nominal.py','tcp_optimization.py','numeric_continuation.py','stable_lm.py','quaternion_checks.py')]]:
         content=source.read_bytes();snapshot=out/'implementation'/source.name;snapshot.parent.mkdir(exist_ok=True)
         snapshot.write_bytes(content);implementation[source.name]=sha256(snapshot)
     cfg=read_json(a.robot_config)

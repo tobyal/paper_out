@@ -2,6 +2,7 @@
 import csv,json,collections
 from pathlib import Path
 import numpy as np
+import xml.etree.ElementTree as ET
 from industrial_cppflow.io import read_json,write_json,sha256
 
 ROOT=Path('results/v3');OUT=Path('results/aggregate/v3');OUT.mkdir(parents=True,exist_ok=True)
@@ -39,6 +40,13 @@ if rows:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
 write_json(OUT/'summary.json',dict(cohorts=summaries,rows=len(rows),scope='nominal simulation; no pooled overall success rate',
     source_code_sha256=sha256(__file__),incomplete_cohorts_are_not_final=True))
+urdf=Path('assets/assumption_robot/robot.urdf')
+geometry_hashes={}
+for link in ET.parse(urdf).getroot().findall('link'):
+    mesh=link.find('collision/geometry/mesh')
+    if mesh is not None:geometry_hashes[link.get('name')]={'file':Path(mesh.get('filename')).name,'sha256':sha256(mesh.get('filename'))}
+write_json(OUT/'geometry_identity.json',dict(urdf_sha256=sha256(urdf),main_chain_meshes=geometry_hashes,
+    nominal_scene='pre-existing V2 robot and uniform 0.59 m TCP; private placement matrices unchanged'))
 
 # Join simulator measurements to the exact dense path, rather than borrowing
 # collision results from another run or merely trusting its success flag.
@@ -70,12 +78,12 @@ if (base/'isaac/measurements.npz').exists() and (base/'fcl/validation.json').exi
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-pilot=['r12_v2baseline','r12_streamed_dp','r12_tcp','r12_stable','r12_numeric_continuation']
+pilot=['r12_v2baseline','r12_streamed_dp','r12_tcp','r12_stable','r12_numeric_serial_seed0']
 labels=['V2 frozen','Streamed DP','TCP residual','TCP + bounded SO(3)','Numeric continuation']
 selected=[next((s for s in summaries if s['cohort']==name and s['complete']),None) for name in pilot]
 if all(selected):
     fig,ax=plt.subplots(figsize=(8,4));values=[s['successful'] for s in selected]
-    ax.barh(labels,values,color=['#78909c','#78909c','#90a4ae','#1565c0','#00897b']);ax.set_xlim(0,24)
+    ax.barh(labels,values,color=['#78909c','#78909c','#90a4ae','#1565c0','#00897b']);ax.set_xlim(0,25.4)
     ax.set_xlabel('Successful paths / 24 (R12 exploratory seed 0; kinematics only)');ax.invert_yaxis()
     for i,v in enumerate(values):ax.text(v+.15,i,str(v),va='center')
     fig.tight_layout();fig.savefig(OUT/'pilot_success.png',dpi=180);fig.savefig(OUT/'pilot_success.pdf');plt.close(fig)

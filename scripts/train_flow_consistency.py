@@ -22,10 +22,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--parent',required=True);p.add_argument('--output-root',required=True)
     p.add_argument('--steps',type=int,default=10000);p.add_argument('--batch-size',type=int,default=512)
     p.add_argument('--fk-weight',type=float,default=10.);p.add_argument('--seed',type=int,default=71);p.add_argument('--resume',action='store_true')
+    p.add_argument('--bound-weight',type=float,default=1.)
     a=p.parse_args();out=Path(a.output_root);out.mkdir(parents=True,exist_ok=True);parent=Path(a.parent)
     old=read_json(parent/'weights_manifest.json');identity=dict(vars(a),parent_weights_sha256=sha256(parent/'best_weights.pkl'),
         dataset_sha256=sha256(parent/'dataset.npz'),source_sha256=sha256(__file__),
-        objective='official SoftFlow NLL + lambda*(4*position_m_squared + SO3_chordal_half + normalized_bound_penalty)',
+        objective='official SoftFlow NLL + lambda*(4*position_m_squared + SO3_chordal_half + bound_weight*normalized_bound_penalty)',
         lr=1e-4,weight_decay=1.8e-5,selection='minimum validation combined objective; test split untouched')
     identity.pop('resume');ident=digest(identity)
     if (out/'manifest.json').exists() and read_json(out/'manifest.json')['identity_hash']!=ident:raise ValueError('resume identity mismatch')
@@ -47,7 +48,7 @@ def main():
         position=(fk[:,:3]-y[:,:3]).square().sum(1)
         rot=(quaternion_to_rotation_matrix(fk[:,3:])-quaternion_to_rotation_matrix(y[:,3:])).square().sum((1,2))*.5
         bounds=((torch.relu(limits[:,0]-q)+torch.relu(q-limits[:,1]))/width).square().sum(1)
-        return (4*position+rot+bounds).mean(),fk,q
+        return (4*position+rot+a.bound_weight*bounds).mean(),fk,q
     start=0;best=float('inf');elapsed_prior=0.;checkpoint=out/'latest.pt'
     if checkpoint.exists():
         if not a.resume:raise FileExistsError(checkpoint)
@@ -64,7 +65,8 @@ def main():
             index=torch.randint(len(data['q_train']),(a.batch_size,),device=DEVICE);q=data['q_train'][index];y=data['y_train'][index]
             optimizer.zero_grad(set_to_none=True)
             nll,_,_=model.ml_loss_fn((q,y));z=torch.randn((len(q),solver.network_width),device=DEVICE)
-            fk_loss,_,_=physical(y,z);loss=nll+a.fk_weight*fk_loss
+            fk_loss,_,_=physical(y,z)
+            loss=nll if a.fk_weight==0 else nll+a.fk_weight*fk_loss
             if not torch.isfinite(loss):raise RuntimeError('nonfinite loss')
             loss.backward();torch.nn.utils.clip_grad_value_(solver.nn_model.parameters(),1.);optimizer.step()
             if step%100==0 or step==a.steps:

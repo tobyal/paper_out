@@ -1,7 +1,23 @@
 """Frozen-code complete-cohort batch; all failures stay in the ledger."""
-import argparse,os,subprocess,sys
+import argparse,os,subprocess,sys,time
 from pathlib import Path
 from industrial_cppflow.io import write_json,read_json,sha256
+
+
+def completed_run(run,target_hash,weights_hash,source_hash):
+    """Only resume a committed result with matching identities and artifacts."""
+    required=['metrics.json','config.json','timing.json','execution.json','optimizer_trace.json']
+    if not all((run/name).exists() for name in required):return False
+    try:
+        metric=read_json(run/'metrics.json');config=read_json(run/'config.json')
+        if config['target_sha256']!=target_hash or config['weights_sha256']!=weights_hash or config['source_sha256']!=source_hash:return False
+        if not metric.get('error'):
+            required+=['path.npz','joint_path.csv','target_path.csv']
+            if not all((run/name).exists() for name in required):return False
+        hashes={name:sha256(run/name) for name in required}
+        if (run/'artifacts.json').exists() and read_json(run/'artifacts.json')!=hashes:return False
+        write_json(run/'artifacts.json',hashes);return True
+    except (KeyError,ValueError,OSError):return False
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--code-root',required=True)
@@ -21,11 +37,19 @@ def main():
     identity.pop('resume')
     if (out/'manifest.json').exists() and read_json(out/'manifest.json')!=identity:raise ValueError('Batch identity mismatch')
     write_json(out/'manifest.json',identity);rows=[]
+    write_json(out/'orchestrator.json',{'driver_sha256':sha256(__file__),
+        'planner_code_root':str(source),'resume_artifact_verification':True})
     for task in tasks:
         for method in a.methods:
             for seed in a.seeds:
                 run=out/task.parent.name/method/f'seed{seed}'
-                if not ((run/'metrics.json').exists() and a.resume):
+                complete=a.resume and completed_run(run,identity['task_hashes'][task.parent.name],identity['weights_sha256'],identity['code_hashes']['scripts/plan_cppflow.py'])
+                if not complete:
+                    if run.exists() and any(run.iterdir()):
+                        if not a.resume:raise FileExistsError(run)
+                        # Preserve every partial/corrupt attempt; rerun only this
+                        # task, never overwrite the evidence or repeat the cohort.
+                        run.rename(run.with_name(run.name+'_interrupted_'+str(time.time_ns())))
                     run.mkdir(parents=True,exist_ok=True)
                     cmd=[sys.executable,str(source/'scripts/plan_cppflow.py'),'--urdf','assets/assumption_robot/robot.urdf',
                         '--robot-config','configs/assumption/abb_reconstructed.json','--target-npz',str(task),
@@ -34,6 +58,7 @@ def main():
                         '--lm-damping','0.001','--output-root',str(run),*extra]
                     with (run/'run.log').open('w') as log:code=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT).returncode
                     write_json(run/'execution.json',{'exit_code':code})
+                    completed_run(run,identity['task_hashes'][task.parent.name],identity['weights_sha256'],identity['code_hashes']['scripts/plan_cppflow.py'])
                 m=read_json(run/'metrics.json') if (run/'metrics.json').exists() else {'success':False,'failure_reason':'no_result'}
                 trace=read_json(run/'optimizer_trace.json') if (run/'optimizer_trace.json').exists() else []
                 row={'task_id':task.parent.name,'method':method,'seed':seed,'success':m.get('success',False),

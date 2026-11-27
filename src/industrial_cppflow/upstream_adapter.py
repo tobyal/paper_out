@@ -62,7 +62,9 @@ def industrial_semantics(scene, observer=None, lm_damping=None, fixed_rail_value
     if stable_pose:
         from .stable_lm import stable_pose_step
         patch(opt,'levenberg_marquardt_only_pose',stable_pose_step)
-    try:yield
+    from .quaternion_checks import vectorized_quaternion_checks
+    try:
+        with vectorized_quaternion_checks():yield
     finally:
         for obj,key,value in reversed(saved):setattr(obj,key,value)
 
