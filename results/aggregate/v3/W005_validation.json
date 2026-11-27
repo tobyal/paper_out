@@ -1,0 +1,39 @@
+{
+  "task_id": "R12_W005",
+  "reference_sha256": "79fdda155c169a14888deb262204f4833d25748cd5495fd510819e2d31400c53",
+  "planned_path_sha256": "d7234ec2d4b121f33e2d5e3d9e3e186ff1a4e58d51b9539954cd4ea37fae83d0",
+  "dense_source_matches_plan": true,
+  "isaac_q_bitwise_equal": true,
+  "isaac_reference_bitwise_equal": true,
+  "self_audit_q_bitwise_equal": true,
+  "vehicle_reference_matches": true,
+  "fcl_reference_matches": true,
+  "dense_samples": 189,
+  "dense_position_max_mm": 0.003372665626042032,
+  "dense_rotation_max_deg": 0.00012017930683411031,
+  "isaac_tcp_position_max_mm": 0.0032018867301485724,
+  "isaac_tcp_rotation_max_deg": 0.00016805402935342721,
+  "klampt_self_colliding_states": 0,
+  "klampt_vehicle_colliding_states": 0,
+  "fcl_selected": {
+    "reference_sha256": "79fdda155c169a14888deb262204f4833d25748cd5495fd510819e2d31400c53",
+    "sample_count": 189,
+    "self_colliding_states": 0,
+    "environment_colliding_states": 0,
+    "query_seconds": 0.12210067547857761
+  },
+  "fcl_unfiltered_positive_control": {
+    "reference_sha256": "2e098aaf67229ddbb7c6fdb154d9f2328e8720c2cf8ed5d60883f9ec65e21da7",
+    "sample_count": 174,
+    "self_colliding_states": 0,
+    "environment_colliding_states": 164,
+    "query_seconds": 0.11731363367289305
+  },
+  "min_nonadjacent_self_mesh_clearance_m": 0.0015405397313950633,
+  "geometry_omissions": [
+    "installed tool",
+    "physical rail",
+    "auxiliary linkage"
+  ],
+  "scope": "same dense q; discrete triangle checks and kinematic Isaac replay; no physical dynamics or continuous safety certificate"
+}

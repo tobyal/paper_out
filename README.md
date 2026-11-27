@@ -2,9 +2,9 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
-研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V2](docs/Codex_CppFlow_Research_Prompt_V2.md)，主线为 Industrial Nominal Simulation。
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V3](docs/Codex_CppFlow_Research_Prompt_V3.md)，Master 与 V2 保留为历史参考，主线为 Industrial Nominal Simulation。
 
-已完成真实 R12_W001 法兰代理路径、R12_W009 全局名义工具偏移场景的 CppFlow→Isaac 位姿闭环，保存原始失败、模型训练和对比实验。**这不是整站无碰撞或现场验收。** 最新结果见 [V2 实验报告](docs/v2_experiment_report.md)、[实验协议](docs/v2_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。`docs/experiment_report.md` 保留 V1 历史结果。
+第三轮已运行 R12 全 24 条路径的多组对照，碰撞筛选实际改变了 W005 的选路，并完成同一关节路径的 FCL/Isaac 验证。完整 162 条确认实验与新模型训练正在执行。**这不是整站无碰撞或现场验收。** 最新结果见 [V3 实验报告](docs/V3_research_report.md)、[V3 实验协议](docs/V3_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。[V2 实验报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
 
 ## 执行位置
 

@@ -1,0 +1,107 @@
+{
+  "cohorts": [
+    {
+      "cohort": "all162_numeric_seed1",
+      "method": "B4_numeric_continuation",
+      "completed": 6,
+      "planned_total": 162,
+      "successful": 0,
+      "success_rate_completed": 0.0,
+      "median_first_valid_seconds_success_only": null,
+      "excluded_from_final": true,
+      "complete": false
+    },
+    {
+      "cohort": "all162_stable_seed1",
+      "method": "CppFlow",
+      "completed": 82,
+      "planned_total": 162,
+      "successful": 77,
+      "success_rate_completed": 0.9390243902439024,
+      "median_first_valid_seconds_success_only": 0.849772248417139,
+      "excluded_from_final": false,
+      "complete": false
+    },
+    {
+      "cohort": "r12_mesh_paired",
+      "method": "mesh_off",
+      "completed": 24,
+      "planned_total": 48,
+      "successful": 21,
+      "success_rate_completed": 0.875,
+      "median_first_valid_seconds_success_only": 4.780461332760751,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_mesh_paired",
+      "method": "mesh_on",
+      "completed": 24,
+      "planned_total": 48,
+      "successful": 22,
+      "success_rate_completed": 0.9166666666666666,
+      "median_first_valid_seconds_success_only": 5.902988903224468,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_numeric_continuation",
+      "method": "B4_numeric_continuation",
+      "completed": 24,
+      "planned_total": 24,
+      "successful": 20,
+      "success_rate_completed": 0.8333333333333334,
+      "median_first_valid_seconds_success_only": 11.900385327171534,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_stable",
+      "method": "CppFlow",
+      "completed": 24,
+      "planned_total": 24,
+      "successful": 22,
+      "success_rate_completed": 0.9166666666666666,
+      "median_first_valid_seconds_success_only": 0.9680091552436352,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_streamed_dp",
+      "method": "CppFlow",
+      "completed": 24,
+      "planned_total": 24,
+      "successful": 21,
+      "success_rate_completed": 0.875,
+      "median_first_valid_seconds_success_only": 0.45131340250372887,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_tcp",
+      "method": "CppFlow",
+      "completed": 24,
+      "planned_total": 24,
+      "successful": 21,
+      "success_rate_completed": 0.875,
+      "median_first_valid_seconds_success_only": 0.5952269788831472,
+      "excluded_from_final": false,
+      "complete": true
+    },
+    {
+      "cohort": "r12_v2baseline",
+      "method": "CppFlow",
+      "completed": 24,
+      "planned_total": 24,
+      "successful": 21,
+      "success_rate_completed": 0.875,
+      "median_first_valid_seconds_success_only": 0.3211189191788435,
+      "excluded_from_final": false,
+      "complete": true
+    }
+  ],
+  "rows": 256,
+  "scope": "nominal simulation; no pooled overall success rate",
+  "source_code_sha256": "f30031222405b31ef03dd84119f1bdb2510189103983d26c963f46b875b13b8f",
+  "incomplete_cohorts_are_not_final": true
+}

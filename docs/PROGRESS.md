@@ -1,4 +1,12 @@
-# 当前进度：V2 Industrial Nominal Simulation
+# 当前进度：V3 Industrial Nominal Simulation
+
+2026-11-28：当前以 V3 为准。规划实现已冻结并推送 `research/v3`，提交 `9aef1b1`。R12 seed 0 探索已完成：V2 21/24、分块 DP 21/24、TCP 21/24、有界 SO(3) 22/24、修复数值连续基线 20/24。独立成对网格实验 21/24→22/24；W005 同一加密 q 的 Klampt、FCL、Isaac 验证已完成。23 项测试通过。
+
+实际运行：NLL 继续训练至 100k；FK 一致性扩展训练 10k；冻结 CppFlow 全 162 条 seed 1。数值全 162 条初批受 GPU1 外部负载影响，已保留并排除最终对比；同卡串行重跑排在 CppFlow 确认批之后。不要重复启动已有训练或并发争用同一卡。详见 [V3 报告](V3_research_report.md)及 [协议](V3_experiment_protocol.md)。执行中状态与完整私有证据在 `results/v3/`、`checkpoints/abb_v3_*`。
+
+V3 恢复使用原冻结目录 `results/v3/code_confirm` 和原参数运行 `scripts/v3_batch.py --resume`，脚本核对模型、任务、代码哈希。训练各自 `--resume`，不要改写 V2 目录。公开汇总入口为 `scripts/aggregate_v3.py`；它分开列队列、失败、未完成及资源排除，不合并为总成功率。
+
+## V2 历史记录
 
 更新时间：2026-11-28。用户已明确采用 V2，当前尚未完成项目全部验收。最新结果见 `v2_experiment_report.md`。
 
