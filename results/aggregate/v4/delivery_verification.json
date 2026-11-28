@@ -1,0 +1,17 @@
+{
+  "status": "VERIFIED",
+  "scientific_git_commit": "7795959645a5f08a0f11e0eba6bad26f228fb28d",
+  "archive": "industrial_cppflow_v4_1_20261129.tgz",
+  "archive_bytes": 85449087,
+  "archive_sha256": "7fd510b38d36ea14edb7a6bcbece9c291b6cb8b9b372b940aa2ee706d3486f85",
+  "manifest_sha256": "df25567507df720cd36678bcbd8d522e8889c35945aecf6fa998bd40222a3308",
+  "verified_files": 8643,
+  "verified_bytes": 191923717,
+  "server_file_hash_verification": "PASSED",
+  "local_file_hash_verification": "PASSED",
+  "local_verified_at": "2026-11-29T01:34:41.0099818+08:00",
+  "base_v3_archive_sha256": "e932e7ea3caa242a2af3054bc30eb5537f72119ce7d8a445d26ead0cf011b770",
+  "requires": "Existing original assets, V2 weights, upstream/runtime installations and V3 evidence",
+  "privacy": "Archive and snapshots are private, stored only on authorized server and local workspace",
+  "subsequent_commit_scope": "Delivery receipt and documentation status only; no experiment changes"
+}

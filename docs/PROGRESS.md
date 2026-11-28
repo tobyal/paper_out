@@ -6,6 +6,8 @@
 
 恢复入口：`scripts/v4_kinematics.py --suite optimization`、`--suite confirmation`、`scripts/v4_collision_queue.py`；分别使用冻结的 `code_20261129` 与 `code_collision_20261129`，完成项核对身份后跳过，不应重复训练/计算。表图由 `analyze_v4.py`、`verify_v4_outputs.py`、`v4_case_figures.py` 生成。新增视频及原始截图在 `results/v4/validation/*/isaac`，论文相机视图在 `paper_views_framed`，私有关节/TCP 图在 `results/v4/figures`。V3 以下记录保持历史原状。
 
+交付已校验：`deliveries/industrial_cppflow_v4_1_20261129.tgz` 基于实验提交 `7795959645a5f08a0f11e0eba6bad26f228fb28d`，85,449,087 字节，8,643 个文件在服务器及本机逐一通过 SHA256 核对；[公开校验回执](../results/aggregate/v4/delivery_verification.json)不含私有数据。本地独立解压快照为 `E:\codex_projects\paper_out\industrial_cppflow\deliveries\v4_snapshot_20261129`。这是依赖已有原始资产、V2 权重、上游/运行环境和 V3 证据的 V4 增量包；历史归档均保留。归档后的提交只补交付回执和状态说明。
+
 ## V3 已交付记录
 
 2026-11-28：当前以 V3 为准。四组新增训练、五组确认评价及 R12 模型/模块/阻尼实验已完成。冻结 CppFlow 全 162 条为 152/162（含两个短路径实现异常）；这两个异常已修复并单独复验成功，不回填冻结主表。R12 模块消融为 Flow 0/24、Flow+DP 0/24、Flow+LM 22/24、完整单轮 23/24。碰撞筛选 seed 0 为 21→22/24，seed 1 为 18→22/24。W005/W014 同一加密输入 q 的 FCL/Isaac 验证完成。23 项项目测试及实际短路径 LM 检查通过。
