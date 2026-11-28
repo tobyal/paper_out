@@ -1,0 +1,12 @@
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tests/test_upstream_adapter.py::test_physical_dp_and_patch_restoration
+  /mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/envs/planning/lib/python3.10/site-packages/meshcat/servers/zmqserver.py:18: DeprecationWarning: zmq.eventloop.ioloop is deprecated in pyzmq 17. pyzmq now works with default tornado and asyncio eventloops.
+    import zmq.eventloop.ioloop
+
+tests/test_upstream_adapter.py::test_physical_dp_and_patch_restoration
+  /mnt/sda/ubuntu/lkx/papers/paper_out/industrial_cppflow/external/cppflow/cppflow/utils.py:9: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+23 passed, 2 warnings in 7.03s

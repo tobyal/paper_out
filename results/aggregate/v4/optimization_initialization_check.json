@@ -1,0 +1,247 @@
+{
+  "runs": 48,
+  "all_initial_seed_metrics_equal": true,
+  "results": [
+    {
+      "task_id": "R12_W001",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W001",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W002",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W002",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W003",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W003",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W004",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W004",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W005",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W005",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W006",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W006",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W007",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W007",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W008",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W008",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W009",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W009",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W010",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W010",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W011",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W011",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W012",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W012",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W013",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W013",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W014",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W014",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W015",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W015",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W016",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W016",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W017",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W017",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W018",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W018",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W019",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W019",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W020",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W020",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W021",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W021",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W022",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W022",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W023",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W023",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W024",
+      "seed": 1,
+      "initial_seed_metrics_equal": true
+    },
+    {
+      "task_id": "R12_W024",
+      "seed": 3,
+      "initial_seed_metrics_equal": true
+    }
+  ],
+  "interpretation": "Same weights, task and RNG seed; equality checks first DP seed scalar metrics, not a separate full-candidate array comparison"
+}

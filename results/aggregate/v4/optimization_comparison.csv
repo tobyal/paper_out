@@ -1,0 +1,10 @@
+method,seed,complete,attempts,unique_tasks,success,success_only_median_seconds,solved_by_1s,solved_by_2.5s,solved_by_5s,solved_by_10s,solved_by_50s
+Flange LM,1,True,24,24,23,0.34462919272482395,17,18,20,21,23
+Flange LM,3,True,24,24,23,0.2820053994655609,17,19,20,21,23
+Flange LM,pooled_runs,True,48,24,46,0.2904241383075714,34,37,40,42,46
+TCP LM,1,True,24,24,22,0.343964958563447,15,18,21,21,22
+TCP LM,3,True,24,24,22,0.39219529274851084,14,18,19,20,22
+TCP LM,pooled_runs,True,48,24,44,0.36951676569879055,29,36,40,41,44
+TCP + bounded SO3 LM,1,True,24,24,24,0.8214064948260784,18,22,22,23,24
+TCP + bounded SO3 LM,3,True,24,24,24,0.5866402070969343,21,24,24,24,24
+TCP + bounded SO3 LM,pooled_runs,True,48,24,48,0.7405815199017525,39,46,46,47,48

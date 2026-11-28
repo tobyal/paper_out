@@ -1,0 +1,22 @@
+{
+  "generation": "V3 seed 1 reused",
+  "task": "R12_W005",
+  "same_reference_target_and_tool": true,
+  "different_joint_paths": true,
+  "inputs": {
+    "mesh_off": {
+      "path_sha256": "f17872c67fe0a40801e484993f8a9e20355bb0df922c1a38df93af01b3e938c1",
+      "metrics_sha256": "82e2e384e84b8a9f542a8cb97e58bbafc13c6c55c2c2660a2dfc33778365a0fe",
+      "independent_samples_sha256": "2e135948245f57c5324b30d2385711c3319bd201815a110e0ae2dec55285327f",
+      "environment_colliding_states": 174
+    },
+    "mesh_on": {
+      "path_sha256": "f7e10aab1df57e4df5d2711791afec4cad728a5fd58217658fdf4ca8ba68969b",
+      "metrics_sha256": "55381538690c599edfeb70c15f6c5c44daf581b3d34603199cd846ea2a1abeb7",
+      "independent_samples_sha256": "f8606cf89a40821bb81131e96b425874cbfa244635ca0dc92849fb90f6e7ab65",
+      "environment_colliding_states": 0
+    }
+  },
+  "target_sha256": "2d2b033e4ef68fbdb97ed74ad4c9387a77ce418aad32fe1b4f1e91d69fac049d",
+  "scope": "Same target path, different configurations; discrete main-chain/vehicle triangle intersections, no tool/rail or continuous-sweep claim"
+}

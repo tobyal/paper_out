@@ -1,4 +1,12 @@
-# 当前进度：V3 Industrial Nominal Simulation
+# 当前进度：V4.1 论文补充实验
+
+2026-11-29：V4.1 论文补充实验已完成。新增 R12 三种优化配置×两种子共 144 次（法兰/TCP/有界 LM：46/48、44/48、48/48）、统一修复后全 162 条复验（153/162）、51 份碰撞输出及两条 Isaac 回放。数值网格 R12 22/24；跨站位 Flow 网格和数值网格均 9/9，Flow 事后检查 8/9。R22_W024 网格反馈由 131/131 节点相交变为 0。全部 51 个输出的独立 FCL 计数一致；新增 R11_W002 418 点、R22_W024 153 点加密 FCL/Isaac 验证通过。没有新增训练。详见 [V4 论文报告](V4_paper_experiment_report.md)及 [执行记录](V4_experiment_notes.md)。新产物在 `results/v4`，汇总在 `results/aggregate/v4`。
+
+两个旧短路径异常在全量复验中均成功，但 R22_W006 从 V3 的 49.79 s 成功变为本轮 50 s 内失败，因此不能报告 154/162，也不回填旧主表。仅 TCP 残差并无单项优势，数值碰撞基准与生成式模式的最终覆盖率相同；这些边界已写入论文报告。23 项项目测试、21 个原始文件和三个上游树复核通过。
+
+恢复入口：`scripts/v4_kinematics.py --suite optimization`、`--suite confirmation`、`scripts/v4_collision_queue.py`；分别使用冻结的 `code_20261129` 与 `code_collision_20261129`，完成项核对身份后跳过，不应重复训练/计算。表图由 `analyze_v4.py`、`verify_v4_outputs.py`、`v4_case_figures.py` 生成。新增视频及原始截图在 `results/v4/validation/*/isaac`，论文相机视图在 `paper_views_framed`，私有关节/TCP 图在 `results/v4/figures`。V3 以下记录保持历史原状。
+
+## V3 已交付记录
 
 2026-11-28：当前以 V3 为准。四组新增训练、五组确认评价及 R12 模型/模块/阻尼实验已完成。冻结 CppFlow 全 162 条为 152/162（含两个短路径实现异常）；这两个异常已修复并单独复验成功，不回填冻结主表。R12 模块消融为 Flow 0/24、Flow+DP 0/24、Flow+LM 22/24、完整单轮 23/24。碰撞筛选 seed 0 为 21→22/24，seed 1 为 18→22/24。W005/W014 同一加密输入 q 的 FCL/Isaac 验证完成。23 项项目测试及实际短路径 LM 检查通过。
 

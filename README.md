@@ -2,9 +2,9 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
-研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V3](docs/Codex_CppFlow_Research_Prompt_V3.md)，Master 与 V2 保留为历史参考，主线为 Industrial Nominal Simulation。
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)，Master、V2、V3 保留为历史参考，主线为 Industrial Nominal Simulation。
 
-第三轮主要实验已完成：四组新增训练、五组权重评价、两种方法的全 162 条对照，以及 R12 全集的模型、模块、阻尼和两个种子的碰撞实验。冻结 CppFlow 152/162，数值连续 IK 159/162；两处短路径代码异常修复后单独复验成功。碰撞筛选 seed 1 为 18→22/24，全部 48 个输出的 FCL 复核一致；W005/W014 同一输入关节路径已完成 Isaac 验证。**这不是整站无碰撞或现场验收。** 最新结果见 [V3 实验报告](docs/V3_research_report.md)、[V3 实验协议](docs/V3_experiment_protocol.md)、[当前进度](docs/PROGRESS.md)。[V2 实验报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
+V4.1 补充实验已完成：R12 两种子对比中法兰/TCP/有界 SO(3) LM 分别为 46/48、44/48、48/48；统一实现全 162 条复验为 153/162，单列于 V3 冻结结果。数值碰撞基准 R12 为 22/24；跨站位 9 条 Flow 网格反馈及数值网格均为 9/9。R22_W024 新增反馈案例由 131 个相交节点变为 0；全部 51 个新增碰撞输出经独立 FCL 复核一致。新增 R11_W002/R22_W024 同源 Isaac 回放，与 V3 两例共四例。**这不是整站无碰撞或现场验收。** 最新结果见 [V4 论文实验报告](docs/V4_paper_experiment_report.md)、[V4 执行记录](docs/V4_experiment_notes.md)、[当前进度](docs/PROGRESS.md)。[V3 报告](docs/V3_research_report.md)、[V2 报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
 
 ## 执行位置
 
@@ -14,7 +14,7 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 先设置 `export CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`。Isaac 使用 GPU0；不要终止其他用户作业。下载走现有 SSH 反向代理：`export http_proxy=http://127.0.0.1:17891 https_proxy=http://127.0.0.1:17891`。后续连接使用 `ssh -o ClearAllForwardings=yes ubuntuA6000`，避免重复占用转发端口。
 
-V3 的批次恢复、冻结代码和模型身份见 [当前进度](docs/PROGRESS.md)。下面保留早期流水线和合成调试入口，历史训练规模与状态不代表 V3 结果；已经完成的 V3 实验不应重新执行。
+V4 的批次恢复、冻结代码和模型身份见 [当前进度](docs/PROGRESS.md)。下面保留早期流水线和合成调试入口，历史训练规模与状态不代表最新结果；已经完成的 V3/V4 实验不应重新执行。
 
 ## 数据与阶段恢复
 
