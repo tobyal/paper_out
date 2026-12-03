@@ -1,0 +1,170 @@
+{
+  "status": "PASSED",
+  "script_sha256": "c8578d495ae5318ab86fe2d7608e4134cb20f36c02f1dd0379ccffae601c5157",
+  "checked_hash_count": 63,
+  "checked_hashes": {
+    "results/paper_collision_audit_private/fcl/audit.json": "0e376b8284485d175aed76a6ebf1df2f5d2f8a58b916faf2b06d1599e84b74a3",
+    "results/paper_collision_audit_private/klampt_c/audit.json": "93a035db1756e72770e2d69c29a242f8ece823b53a459e3c192d45dddf102181",
+    "results/paper_collision_audit_private/geometry/audit.json": "bbaf1ec9c085bea4a26d8dce67f228a797cb6109bc640e23cda32c2b730609e9",
+    "results/paper_collision_audit_private/topology/audit.json": "106e2aa64b05209a5d8c07109f6f53a4487e55a3252cb94b3642185a503d7f8a",
+    "results/paper_collision_audit_private/containment_b/audit.json": "cbd4fe15ad7de5e113359c2873c13f2433630fde5ca21e6be0fdb678a8c5fdde",
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.svg": "c63ee9413c015a65036fe44159add86c391871095e3ce5d377e425dc4e92fcd2",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.svg": "629432171e2d7c4b4a93ae3f4114cddf7a307dd8f495b90c079585b7925152e7",
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.pdf": "e32cc9734558ed571ab9392dda701e64800762276fefd19c2a3ad3e7ee14e4b6",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.png": "71ee81d20fe93d6836ff53a462c37aeb299f61761e7071b60015ebcc422e75d1",
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.png": "004a19463abe373588bfb6384121d6a33cd09e8e2831c05d6ca1f75cfec01ceb",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.pdf": "c9aeb8476686dd6abc2687cf5e7a89350f0d288c47550d66a3ccdae5f1a3bc1e",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.pdf": "787a95a2b094d02d187544ea00f1ec5eb1ab024da150241fd2f969c6c599fbc2",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.svg": "d5cb17aa830fab53a7eb0e7b7594f2c635d592f57b41b873d882fb49deac3f39",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.png": "e099fae30693925f50e3cb4e6059ac83be8e52af6ac3b469f5173e1ea6668b94",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.png": "d5e34fd462d1bc5c3f40dd0112bcb9209308bc224606ddebc9d371590e868f7b",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.svg": "4f66f83fb96f7d0ae6ebabf5aead4bb7b01db9f9e27940b653a9a04b08d03100",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.png": "b85f865e1d95d619ac19fe466a763a7565002fe0474a1549d6ab26cebcc59cf3",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.pdf": "9d5494c6ba1961237ee8f6f6611aadef222b4abbf1300b06492f1d579320f66b",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.svg": "a3daa3eaad0ace051197520778e13798fb28fa637aadc8d1b6485315fcb593bd",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.pdf": "234396ffedfcc39fe1b807a4089d1308868a0def9f1ac0bae893af4420f52a56",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.pdf": "1f324927ae8d9f804d8b7d5d77af4a48daa411a108e6144355da3779a3bc9e39",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.svg": "6930fc4970f275f7ff0e5e029d0acda3032f532f53d28ce105977f9bb5c6122c",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.png": "865c0003e51bfefd0054c36f3a13db6e8362cda7ebf8d3c9e1a3e12668ae7e18",
+    "scripts/paper_collision_common.py": "092e11092858373ca4a6dc443456a97d83d2073ff32d53504eb814b8464a8c42",
+    "scripts/paper_collision_figures.py": "60354677bb7257d2e46fac3216a2a916dd0906be2114731fe9608a65acad1f96",
+    "scripts/paper_collision_report.py": "9857b23d3244b648759a11557e55e728bb403a7476fba064cfa49236b3cc778d",
+    "assets/assumption_robot/robot.urdf": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+    "assets/cad_audit/base.stl": "92375e1fcdf6acf6e5a9501f7b06b74ae3b366717e2388f1d5c830e265380a29",
+    "assets/cad_audit/link01.stl": "bdf4637218ab8fa7813d1e645abc858092144fc9d196b3e6c4bc2972eda46f03",
+    "assets/cad_audit/link02.stl": "2faba183fdf3086033d8c280698534ce65cfb7063317de5e4999fa9e41a9a458",
+    "assets/cad_audit/link03.stl": "e94216127125b443a61dfb14cad146e87f6a677ab1f1f17f30d8744721d747fe",
+    "assets/cad_audit/link04.stl": "d38f698f0ef17c37b593f13f6c462201b15e244ffc190da21df5de037312d791",
+    "assets/cad_audit/link05.stl": "5bde6872f9383ef2c78bbf92b6164819601acea69ae631f489d75ecbfc99be5e",
+    "assets/cad_audit/link06.stl": "a2b6d76bcba3d4aea451ad4d0759f141672ffd487a670ca129fd870171d5acc5",
+    "data/raw/涂装工站/车架数模下降70.obj": "487fdb20d7b211dc86a8503b9ff05beb1ae84c403de4d7ae0c8fb881e47a9f6f",
+    "assets/nominal_vehicle_cache/487fdb20d7b211dc86a8503b9ff05beb1ae84c403de4d7ae0c8fb881e47a9f6f_metres.npz": "e770e6a055cfac1b450b636dfecc32bb1c2be2239286e261356546964246fee7",
+    "assets/station_debug/frame/visual.usdc": "f16b6bdb854bcb820ac464505da15a3d892d942fff8ccacc068fb89d2e74fbfe",
+    "data/raw/涂装工站/底盘下降70.obj": "f6bba9332db9b2f3b4961c1b5965c46b546af5df4ea830e252c9287c2286a019",
+    "assets/nominal_vehicle_cache/f6bba9332db9b2f3b4961c1b5965c46b546af5df4ea830e252c9287c2286a019_metres.npz": "5d7a2ed5ad5ac7aaaf98bf6c53f770e4cc66cd565061d5246952ac8c1193325a",
+    "assets/station_debug/lower/visual.usdc": "ea183f0d01314374030acde8be854cf6dd22fe400543f587895845a67c2eab26",
+    "data/raw/涂装工站/车门数模下降70.obj": "6b848a19eb8b21d80a21f85bd958b1876256932fd0e20221bd7ebd27a715ab9c",
+    "assets/nominal_vehicle_cache/6b848a19eb8b21d80a21f85bd958b1876256932fd0e20221bd7ebd27a715ab9c_metres.npz": "fb46d1865b62eafe76c080a19caaca273e541586d471d67dedbf3cd17f575a5c",
+    "assets/station_debug/doors/visual.usdc": "16fcbe28b6ac46772369ea811d80189d728caf9ad39f6bd709931571b36a0a71",
+    "src/industrial_cppflow/preprocessing.py": "53d7bc2507ee8e36fa7d48f10d7ad1271a176434f0dd61426d48580073d36b1b",
+    "src/industrial_cppflow/geometry.py": "d82668a6177811b8b8887c3a6432aa61a19e01c9ca7a14935dbb3bd7f111e7aa",
+    "src/industrial_cppflow/nominal.py": "3bcaa65fad130b3cd297897631f89431a16dea2fbbc8fc24b08cdab9ba235e36",
+    "src/industrial_cppflow/upstream_adapter.py": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f",
+    "src/industrial_cppflow/stable_lm.py": "348246c01571eb2af5cf41c2d1ef3edbae9ce0edc8dc92407f36762caae420d4",
+    "src/industrial_cppflow/tcp_optimization.py": "93bc1a1b2bae063b09357286f237e8b48e358dc36d875ae6b57eedb552a3e0db",
+    "scripts/plan_cppflow.py": "23889eb597f81c00cb968272f17551bc24c3aa631295d92eae5da6bcdbd82dba",
+    "scripts/v4_collision_plan.py": "9d7f9c6e988c5abfa619e339a5139fd2ba0ff198a2c4cd18216b1c9d5c760642",
+    "scripts/prepare_dense_replay.py": "c913ddc05298c4a7f7b05d7120eab36f6e100a9a977e592c2f992e6d52faf539",
+    "scripts/isaac_validate_robot.py": "63c27a0805bee4ba6bd4e80590ea040611a7bf78e2bc6fc3f739c55cfe2f5c2b",
+    "results/v3/fast_r12_mesh_seed1/R12_W005/mesh_on/path.npz": "f7e10aab1df57e4df5d2711791afec4cad728a5fd58217658fdf4ca8ba68969b",
+    "results/v3/fast_r12_mesh_seed1/R12_W005/mesh_off/path.npz": "f17872c67fe0a40801e484993f8a9e20355bb0df922c1a38df93af01b3e938c1",
+    "results/v4/cross_station_flow/R22_W024/mesh_on/path.npz": "d39bb79c0fb0e37df717f84f1037f23fcd4d231391121a3c828efaf740b11ba3",
+    "results/v4/cross_station_flow/R22_W024/mesh_off/path.npz": "36be6ef7d0e1431e48fb081b031c1917edc557dcb3112fb7fffaf7fd80e266be",
+    "results/v4/validation/R11_W002/dense/reference.npz": "87b40f71719a8b0ed7456c68b1d584162c59d4cb3813594eac97e8f81972e547",
+    "results/v4/validation/R22_W024/dense/reference.npz": "e91b63b50c84acbc4cae752a964966244ee18552581ca6ec3126ded8dd5be454",
+    "results/v3/validation/R12_W005/isaac/scene.usda": "4178eda44633e0d0e8a8166272f96f694cc7c95935c20d50874e89975a0ea72a",
+    "results/v4/validation/R22_W024/isaac/scene.usda": "dbeb53cf0be48dcc62bc1e5cb5df67836b221d8f34729c390069f6b19a185c45",
+    "results/v4/validation/R11_W002/isaac/scene.usda": "cae260870526c7706ca58f34a50f0b1af57759b79237780f91afa81be599e186",
+    "scripts/paper_collision_render.py": "2ffb30d77cd75fd6135e4c718d0e05c1fa4cc8d648aff437ea99eba100f33b06"
+  },
+  "figure_groups": [
+    {
+      "name": "C4_saved_node_surface_clearance",
+      "png_pixels": [
+        4133,
+        2716
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "C1_E4_mesh_off_on_multiview",
+      "png_pixels": [
+        4370,
+        5338
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "C2_M1_E5_R11_multiview",
+      "png_pixels": [
+        4370,
+        4204
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "C3_E5_R22_multiview",
+      "png_pixels": [
+        4370,
+        4204
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "E4_02_mesh_configuration_cases",
+      "png_pixels": [
+        4133,
+        2929
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "E5_01_isaac_motion",
+      "png_pixels": [
+        4133,
+        2385
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    },
+    {
+      "name": "M1_station_single_robot_path",
+      "png_pixels": [
+        4133,
+        3897
+      ],
+      "formats": [
+        "pdf",
+        "svg",
+        "png"
+      ],
+      "pages": 1
+    }
+  ],
+  "all_600dpi_png": true,
+  "pdf_renders_directory": "results/paper_collision_audit_private/pdf_review",
+  "self_surface_intersection_pair_hits": 0,
+  "new_training_runs": 0,
+  "new_planning_runs": 0,
+  "source_geometry_and_original_results_preserved": true,
+  "limits": "Discrete source-triangle surface results for the current paper cases are reproduced. Neither globally closed CAD solids nor complete installed robot/tool/rail geometry nor continuous motion are certified."
+}

@@ -1,0 +1,11 @@
+name,source_triangles,removed_degenerate_faces,components,closed_components,open_or_nonmanifold_components,boundary_edges,nonmanifold_edges
+robot_base,3202,2,1,1,0,0,0
+link_1,4554,12,1,1,0,0,0
+link_2,2070,0,1,1,0,0,0
+link_3,3746,6,1,1,0,0,0
+link_4,50946,35,1,0,1,19,1
+link_5,11180,4,3,3,0,0,0
+link_6,3688,0,1,1,0,0,0
+frame,7759047,0,1803,1726,77,4321,1428
+lower,11082983,0,4125,3696,429,31895,2413
+doors,4307997,0,235,214,21,561,187

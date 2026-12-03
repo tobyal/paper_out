@@ -1,0 +1,7 @@
+path,nodes,source_intersecting_nodes,visual_intersecting_nodes,source_min_surface_distance_mm,minimum_node_1based,closest_link,closest_car_component,visual_min_surface_distance_mm,max_FCL_Klampt_distance_difference_mm
+R12_W005_mesh_on,174,0,0,93.52395781371354,131,link_4,frame,94.05660296051323,1.3322676295501878e-12
+R12_W005_mesh_off,174,174,174,0.0,1,link_4,frame,0.0,1.7763568394002505e-12
+R22_W024_mesh_on,131,0,0,10.102592492269237,1,link_4,frame,10.497855125450647,1.1102230246251565e-12
+R22_W024_mesh_off,131,131,131,0.0,1,link_4,frame,0.0,1.4432899320127035e-12
+R11_W002_dense_on,418,0,0,166.29226957676883,1,link_4,frame,166.81996857276894,1.3877787807814457e-12
+R22_W024_dense_on,153,0,0,10.102592492269237,1,link_4,frame,10.497855125450647,1.1102230246251565e-12

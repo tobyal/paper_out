@@ -1,0 +1,40 @@
+{
+  "status": "PASSED",
+  "script_sha256": "60354677bb7257d2e46fac3216a2a916dd0906be2114731fe9608a65acad1f96",
+  "source_manifests": {
+    "results/paper_final_v2_private/reused_nodes": "f087a560f0b27e9459d9aaa1ca57f4527d93f945aaaaa88f892422839016b2f3",
+    "results/paper_collision_audit_private/views_opposite": "2af3046bbcbeaa16bfd97038082a477b9ab9b715a87390371dfd740e0e868a2a",
+    "results/paper_collision_audit_private/views_top": "4bd4bb090deea7f23adb676edff4606d8eb9c02b318b4d297b26e3d2ee158210"
+  },
+  "new_views": 20,
+  "same_saved_q_verified": true,
+  "source_mesh_arrays_unchanged": true,
+  "modified_paper_figures": [
+    "M1",
+    "E4-2",
+    "E5-1"
+  ],
+  "other_paper_figures_modified": false,
+  "private_multiview_panels": 30,
+  "scope": "Camera and annotations only; no moved or hidden robot/car meshes.",
+  "files": {
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.svg": "c63ee9413c015a65036fe44159add86c391871095e3ce5d377e425dc4e92fcd2",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.svg": "629432171e2d7c4b4a93ae3f4114cddf7a307dd8f495b90c079585b7925152e7",
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.pdf": "e32cc9734558ed571ab9392dda701e64800762276fefd19c2a3ad3e7ee14e4b6",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.png": "71ee81d20fe93d6836ff53a462c37aeb299f61761e7071b60015ebcc422e75d1",
+    "results/paper_collision_audit_private/revised_figures/M1_station_single_robot_path.png": "004a19463abe373588bfb6384121d6a33cd09e8e2831c05d6ca1f75cfec01ceb",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.pdf": "c9aeb8476686dd6abc2687cf5e7a89350f0d288c47550d66a3ccdae5f1a3bc1e",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.pdf": "787a95a2b094d02d187544ea00f1ec5eb1ab024da150241fd2f969c6c599fbc2",
+    "results/paper_collision_audit_private/revised_figures/E4_02_mesh_configuration_cases.svg": "d5cb17aa830fab53a7eb0e7b7594f2c635d592f57b41b873d882fb49deac3f39",
+    "results/paper_collision_audit_private/revised_figures/E5_01_isaac_motion.png": "e099fae30693925f50e3cb4e6059ac83be8e52af6ac3b469f5173e1ea6668b94",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.png": "d5e34fd462d1bc5c3f40dd0112bcb9209308bc224606ddebc9d371590e868f7b",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.svg": "4f66f83fb96f7d0ae6ebabf5aead4bb7b01db9f9e27940b653a9a04b08d03100",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.png": "b85f865e1d95d619ac19fe466a763a7565002fe0474a1549d6ab26cebcc59cf3",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.pdf": "9d5494c6ba1961237ee8f6f6611aadef222b4abbf1300b06492f1d579320f66b",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.svg": "a3daa3eaad0ace051197520778e13798fb28fa637aadc8d1b6485315fcb593bd",
+    "results/paper_collision_audit_private/multiview/C2_M1_E5_R11_multiview.pdf": "234396ffedfcc39fe1b807a4089d1308868a0def9f1ac0bae893af4420f52a56",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.pdf": "1f324927ae8d9f804d8b7d5d77af4a48daa411a108e6144355da3779a3bc9e39",
+    "results/paper_collision_audit_private/multiview/C3_E5_R22_multiview.svg": "6930fc4970f275f7ff0e5e029d0acda3032f532f53d28ce105977f9bb5c6122c",
+    "results/paper_collision_audit_private/multiview/C1_E4_mesh_off_on_multiview.png": "865c0003e51bfefd0054c36f3a13db6e8362cda7ebf8d3c9e1a3e12668ae7e18"
+  }
+}

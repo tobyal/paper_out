@@ -1,0 +1,11 @@
+configuration,node_1based,source_surface_distance_mm,closest_link,closest_car_component,source_intersection,visual_intersection
+R12_W005_mesh_on,88,113.3286213722561,link_4,frame,False,False
+R12_W005_mesh_off,88,0.0,link_4,frame,True,True
+R22_W024_mesh_on,66,33.10896977549817,link_4,frame,False,False
+R22_W024_mesh_off,66,0.0,link_4,frame,True,True
+R11_W002_start,1,166.29226957676883,link_4,frame,False,False
+R11_W002_middle,210,241.17217395907568,link_4,frame,False,False
+R11_W002_end,418,246.69691484594424,link_4,frame,False,False
+R22_W024_start,1,10.102592492269237,link_4,frame,False,False
+R22_W024_middle,77,32.61971347383882,link_4,frame,False,False
+R22_W024_end,153,41.94767274133567,link_4,frame,False,False

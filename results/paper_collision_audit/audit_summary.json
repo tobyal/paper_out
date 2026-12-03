@@ -1,0 +1,325 @@
+{
+  "status": "PASSED_WITH_SCOPE_LIMITS",
+  "script_sha256": "9857b23d3244b648759a11557e55e728bb403a7476fba064cfa49236b3cc778d",
+  "saved_path_files": 6,
+  "saved_nodes": 1181,
+  "nodes_note": "Six saved files include original and dense versions of R22_W024; counts are not independent industrial tasks.",
+  "mesh_off_nodes": 305,
+  "mesh_off_intersecting_nodes": 305,
+  "mesh_on_nodes": 876,
+  "mesh_on_intersecting_nodes": 0,
+  "published_configurations": 10,
+  "environment_pair_queries_per_engine": 24801,
+  "FCL_Klampt_intersection_disagreements": 0,
+  "FCL_Klampt_max_distance_difference_mm": 1.7763568394002505e-12,
+  "source_visual_intersection_disagreements": 0,
+  "source_visual_max_pair_distance_difference_mm": 3.1560745441972515,
+  "robot_USD_source_triangle_sets_identical": true,
+  "car_USD_source_triangle_sets_identical": false,
+  "car_visual_triangles": 828296,
+  "car_collision_triangles": 23150027,
+  "raw_OBJ_cache_indices_identical": true,
+  "raw_OBJ_cache_max_coordinate_difference_m": 5.065917962898681e-10,
+  "USD_robot_max_vertex_difference_m": 9.203778588878041e-16,
+  "Klampt_SerialRobot_link_transform_max_difference": 8.881784197001252e-16,
+  "containment_configurations": 10,
+  "containment_candidate_component_pairs": 75,
+  "containment_closed_candidates": 75,
+  "containment_positive_closed_components": 0,
+  "containment_ambiguous_rays": 0,
+  "containment_open_inside_indications": 0,
+  "surface_only_containment_control": {
+    "contained": {
+      "surface_intersection": false,
+      "surface_distance_m": 0.9
+    },
+    "intersecting": {
+      "surface_intersection": true,
+      "surface_distance_m": 0.0
+    },
+    "separated": {
+      "surface_intersection": false,
+      "surface_distance_m": 0.8999999999999999
+    }
+  },
+  "path_summary": [
+    {
+      "path": "R12_W005_mesh_on",
+      "nodes": 174,
+      "source_intersecting_nodes": 0,
+      "visual_intersecting_nodes": 0,
+      "source_min_surface_distance_mm": 93.52395781371354,
+      "minimum_node_1based": 131,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 94.05660296051323,
+      "max_FCL_Klampt_distance_difference_mm": 1.3322676295501878e-12
+    },
+    {
+      "path": "R12_W005_mesh_off",
+      "nodes": 174,
+      "source_intersecting_nodes": 174,
+      "visual_intersecting_nodes": 174,
+      "source_min_surface_distance_mm": 0.0,
+      "minimum_node_1based": 1,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 0.0,
+      "max_FCL_Klampt_distance_difference_mm": 1.7763568394002505e-12
+    },
+    {
+      "path": "R22_W024_mesh_on",
+      "nodes": 131,
+      "source_intersecting_nodes": 0,
+      "visual_intersecting_nodes": 0,
+      "source_min_surface_distance_mm": 10.102592492269237,
+      "minimum_node_1based": 1,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 10.497855125450647,
+      "max_FCL_Klampt_distance_difference_mm": 1.1102230246251565e-12
+    },
+    {
+      "path": "R22_W024_mesh_off",
+      "nodes": 131,
+      "source_intersecting_nodes": 131,
+      "visual_intersecting_nodes": 131,
+      "source_min_surface_distance_mm": 0.0,
+      "minimum_node_1based": 1,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 0.0,
+      "max_FCL_Klampt_distance_difference_mm": 1.4432899320127035e-12
+    },
+    {
+      "path": "R11_W002_dense_on",
+      "nodes": 418,
+      "source_intersecting_nodes": 0,
+      "visual_intersecting_nodes": 0,
+      "source_min_surface_distance_mm": 166.29226957676883,
+      "minimum_node_1based": 1,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 166.81996857276894,
+      "max_FCL_Klampt_distance_difference_mm": 1.3877787807814457e-12
+    },
+    {
+      "path": "R22_W024_dense_on",
+      "nodes": 153,
+      "source_intersecting_nodes": 0,
+      "visual_intersecting_nodes": 0,
+      "source_min_surface_distance_mm": 10.102592492269237,
+      "minimum_node_1based": 1,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "visual_min_surface_distance_mm": 10.497855125450647,
+      "max_FCL_Klampt_distance_difference_mm": 1.1102230246251565e-12
+    }
+  ],
+  "published_configuration_summary": [
+    {
+      "configuration": "R12_W005_mesh_on",
+      "node_1based": 88,
+      "source_surface_distance_mm": 113.3286213722561,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R12_W005_mesh_off",
+      "node_1based": 88,
+      "source_surface_distance_mm": 0.0,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": true,
+      "visual_intersection": true
+    },
+    {
+      "configuration": "R22_W024_mesh_on",
+      "node_1based": 66,
+      "source_surface_distance_mm": 33.10896977549817,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R22_W024_mesh_off",
+      "node_1based": 66,
+      "source_surface_distance_mm": 0.0,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": true,
+      "visual_intersection": true
+    },
+    {
+      "configuration": "R11_W002_start",
+      "node_1based": 1,
+      "source_surface_distance_mm": 166.29226957676883,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R11_W002_middle",
+      "node_1based": 210,
+      "source_surface_distance_mm": 241.17217395907568,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R11_W002_end",
+      "node_1based": 418,
+      "source_surface_distance_mm": 246.69691484594424,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R22_W024_start",
+      "node_1based": 1,
+      "source_surface_distance_mm": 10.102592492269237,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R22_W024_middle",
+      "node_1based": 77,
+      "source_surface_distance_mm": 32.61971347383882,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    },
+    {
+      "configuration": "R22_W024_end",
+      "node_1based": 153,
+      "source_surface_distance_mm": 41.94767274133567,
+      "closest_link": "link_4",
+      "closest_car_component": "frame",
+      "source_intersection": false,
+      "visual_intersection": false
+    }
+  ],
+  "mesh_topology": [
+    {
+      "name": "robot_base",
+      "source_triangles": 3202,
+      "removed_degenerate_faces": 2,
+      "components": 1,
+      "closed_components": 1,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "link_1",
+      "source_triangles": 4554,
+      "removed_degenerate_faces": 12,
+      "components": 1,
+      "closed_components": 1,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "link_2",
+      "source_triangles": 2070,
+      "removed_degenerate_faces": 0,
+      "components": 1,
+      "closed_components": 1,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "link_3",
+      "source_triangles": 3746,
+      "removed_degenerate_faces": 6,
+      "components": 1,
+      "closed_components": 1,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "link_4",
+      "source_triangles": 50946,
+      "removed_degenerate_faces": 35,
+      "components": 1,
+      "closed_components": 0,
+      "open_or_nonmanifold_components": 1,
+      "boundary_edges": 19,
+      "nonmanifold_edges": 1
+    },
+    {
+      "name": "link_5",
+      "source_triangles": 11180,
+      "removed_degenerate_faces": 4,
+      "components": 3,
+      "closed_components": 3,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "link_6",
+      "source_triangles": 3688,
+      "removed_degenerate_faces": 0,
+      "components": 1,
+      "closed_components": 1,
+      "open_or_nonmanifold_components": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "frame",
+      "source_triangles": 7759047,
+      "removed_degenerate_faces": 0,
+      "components": 1803,
+      "closed_components": 1726,
+      "open_or_nonmanifold_components": 77,
+      "boundary_edges": 4321,
+      "nonmanifold_edges": 1428
+    },
+    {
+      "name": "lower",
+      "source_triangles": 11082983,
+      "removed_degenerate_faces": 0,
+      "components": 4125,
+      "closed_components": 3696,
+      "open_or_nonmanifold_components": 429,
+      "boundary_edges": 31895,
+      "nonmanifold_edges": 2413
+    },
+    {
+      "name": "doors",
+      "source_triangles": 4307997,
+      "removed_degenerate_faces": 0,
+      "components": 235,
+      "closed_components": 214,
+      "open_or_nonmanifold_components": 21,
+      "boundary_edges": 561,
+      "nonmanifold_edges": 187
+    }
+  ],
+  "scope": "Discrete source-triangle surface results for the current paper cases are reproduced. Neither globally closed CAD solids nor complete installed robot/tool/rail geometry nor continuous motion are certified.",
+  "physics_note": "Isaac car geometry is visual LOD; high-fidelity car collision conclusions come from the separate FCL/Klampt source-mesh checks, not PhysX visual replay.",
+  "new_training_runs": 0,
+  "new_planning_runs": 0,
+  "source_assets_modified": false,
+  "evidence_hashes": {
+    "results/paper_collision_audit_private/fcl/audit.json": "0e376b8284485d175aed76a6ebf1df2f5d2f8a58b916faf2b06d1599e84b74a3",
+    "results/paper_collision_audit_private/klampt_c/audit.json": "93a035db1756e72770e2d69c29a242f8ece823b53a459e3c192d45dddf102181",
+    "results/paper_collision_audit_private/geometry/audit.json": "bbaf1ec9c085bea4a26d8dce67f228a797cb6109bc640e23cda32c2b730609e9",
+    "results/paper_collision_audit_private/topology/audit.json": "106e2aa64b05209a5d8c07109f6f53a4487e55a3252cb94b3642185a503d7f8a",
+    "results/paper_collision_audit_private/containment_b/audit.json": "cbd4fe15ad7de5e113359c2873c13f2433630fde5ca21e6be0fdb678a8c5fdde"
+  }
+}
