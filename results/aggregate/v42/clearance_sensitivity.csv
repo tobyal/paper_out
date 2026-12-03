@@ -1,0 +1,9 @@
+method,nominal_margin_mm,attempts,accepted
+flow,0,33,31
+flow,5,33,31
+flow,10,33,31
+flow,20,33,27
+numeric,0,33,31
+numeric,5,33,31
+numeric,10,33,31
+numeric,20,33,31

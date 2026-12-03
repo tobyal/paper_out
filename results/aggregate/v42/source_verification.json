@@ -1,0 +1,32 @@
+{
+  "status": "PASSED",
+  "unchanged_original_files": 21,
+  "original_input_manifest_sha256": "011ccb2d8ed0dd1c75093cadc926a3493c7f5518caf6bd54e046c1317801af5e",
+  "upstream_clean_revisions": {
+    "cppflow": "ce366d1b2a72a91d1807f6c607cc23864e9afc7b",
+    "ikflow": "19634d436eb805f22578b4c5b6526f96d91d0323",
+    "jrl": "ef4c2f6eb1ba84395ff0bb01d5b7713854df6908"
+  },
+  "models": {
+    "abb_v3_capacity12_100k_steps100k_seed0": {
+      "weights_sha256": "bcd1000e1db4a6b82dea0c1540512cc30a43e9c510d8ecd9cd997599c1c60f77",
+      "implementation_sha256": "0299ff8fa8b1dc233e16da03d91c2196d826b3c917e7c6109277c615ea1573d6",
+      "status": "PASSED"
+    },
+    "abb_v3_fk_bounds100_10k_seed71": {
+      "weights_sha256": "91a209f2167438bd88a76cc96f1d1265047b3d894626c85de4eefe05963370b5",
+      "implementation_sha256": "6a31cbe352bb4b9dc40c6df0629648f7a0a768f57cb96202c77ae8eb37cd2fc0",
+      "status": "COMPLETED"
+    },
+    "abb_v3_fk_consistency_10k_seed71": {
+      "weights_sha256": "b8c61e9d9c76bd6ac686611e8b5b9c7493b5b562d000aaf484d0faf42ef9fe7b",
+      "implementation_sha256": "dd55604e52697c974586864af33cf8be27ba0a7e9d6e2f20b51a9834bf8bc589",
+      "status": "COMPLETED"
+    },
+    "abb_v3_nll_reset10k_seed71": {
+      "weights_sha256": "f6eecdf74d983963151c8fe0fa9226c7df0fa1bebca8b9ca1e71ceb2306f0599",
+      "implementation_sha256": "af56b0eb2653f35d0473538bd72909c01bdc315e1e7372b8ff6f845e93081b20",
+      "status": "COMPLETED"
+    }
+  }
+}

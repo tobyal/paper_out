@@ -1,0 +1,67 @@
+{
+  "status": "PASSED",
+  "script_sha256": "7078e9ab247e440e0c8676c38259bc6d6158f4ded59af844be483e2d680f840a",
+  "same_pose_pairs": [
+    {
+      "task": "R12_W002",
+      "same_camera": true,
+      "same_reference_node": true,
+      "old_new_q_different": true
+    },
+    {
+      "task": "R12_W018",
+      "same_camera": true,
+      "same_reference_node": true,
+      "old_new_q_different": true
+    },
+    {
+      "task": "R12_W019",
+      "same_camera": true,
+      "same_reference_node": true,
+      "old_new_q_different": true
+    },
+    {
+      "task": "R22_W024",
+      "same_camera": true,
+      "same_reference_node": true,
+      "old_new_q_different": true
+    }
+  ],
+  "videos": [
+    {
+      "key": "flow_R12_W002",
+      "frames": 4,
+      "sha256": "c8f1729af7af5d5b53677537eee49885808664f9d2ce954fa534cbb80e37352c",
+      "display_fps": 8,
+      "production_timing": false
+    },
+    {
+      "key": "flow_R12_W018",
+      "frames": 12,
+      "sha256": "64a3f32a21e39af3905bbb8e58196771acf65f3def4e35a3ffdef1cbd88355e4",
+      "display_fps": 8,
+      "production_timing": false
+    },
+    {
+      "key": "flow_R12_W019",
+      "frames": 6,
+      "sha256": "b1e4c1878712042682fcfebf0f104388598bb86183e88ec7f9d25b0bf3e05891",
+      "display_fps": 8,
+      "production_timing": false
+    },
+    {
+      "key": "flow_R22_W024",
+      "frames": 30,
+      "sha256": "bdbe4ec91c0190c4cca17d25923d72249c5a5cdfaf13b775cc15e9429cd07781",
+      "display_fps": 8,
+      "production_timing": false
+    }
+  ],
+  "source_render_manifest_sha256": "8308b1b9bcdd0ee969757d0f47437e63a1760590873844cc8de814581a8c1b13",
+  "mesh_arrays_unchanged": true,
+  "figures": {
+    "png": "38dba17c6512e61fa7a4af50d455b095801eaf2d24f3885db625717410638e14",
+    "pdf": "2b3617e29c9f16dedb2a2c678dba15761668868019174b9c787f28b43501c982",
+    "svg": "580d9cca5e8a6513a0fd5fa5a21d4e2d0c8e787e935c520c186e44db4fa0799f"
+  }
+}

@@ -1,0 +1,3 @@
+key,sample,link,car,component_vertices,separating_plane_min_gap_mm,resolved
+flow_R12_W002,13,link_4,frame,1435,206.88320033326076,True
+flow_R12_W003,23,link_4,lower,24,176.56229863520426,True

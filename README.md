@@ -4,6 +4,8 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)，Master、V2、V3 保留为历史参考，主线为 Industrial Nominal Simulation。
 
+2026-12-04 已按用户追加要求完成 [V4.2 碰撞研究](docs/V42_collision_report.md)：复查 33 条任务的 Flow/数值保存路径，新增源/显示间距、关节插值区间和包含复核；只重规划四条间距不足的 Flow 路径，四条均完成同源 Isaac 验证。20 mm 名义环境间距下，两方法最终均 31/33。采用 V4.2 碰撞接受流程，原 V4.1 研究结果保持历史原状；没有新训练或全 162 条重跑。公开结果在 `results/aggregate/v42`，私有 q/几何证据/截图和视频在 `results/v42`。
+
 V4.1 补充实验已完成：R12 两种子对比中法兰/TCP/有界 SO(3) LM 分别为 46/48、44/48、48/48；统一实现全 162 条复验为 153/162，单列于 V3 冻结结果。数值碰撞基准 R12 为 22/24；跨站位 9 条 Flow 网格反馈及数值网格均为 9/9。R22_W024 新增反馈案例由 131 个相交节点变为 0；全部 51 个新增碰撞输出经独立 FCL 复核一致。新增 R11_W002/R22_W024 同源 Isaac 回放，与 V3 两例共四例。**这不是整站无碰撞或现场验收。** 最新结果见 [V4 论文实验报告](docs/V4_paper_experiment_report.md)、[V4 执行记录](docs/V4_experiment_notes.md)、[当前进度](docs/PROGRESS.md)。[V3 报告](docs/V3_research_report.md)、[V2 报告](docs/v2_experiment_report.md)及 `docs/experiment_report.md` 保留历史结果。
 
 ## 执行位置

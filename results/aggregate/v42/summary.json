@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED_WITH_MODEL_SCOPE_LIMITS",
+  "old_paths": 66,
+  "unique_tasks": 33,
+  "replanned_paths": 4,
+  "simulations": 4,
+  "old_queries": {
+    "flow": 3178,
+    "numeric": 1697
+  },
+  "old_nodes": {
+    "flow": 1545,
+    "numeric": 1545
+  },
+  "final_success": {
+    "flow": 31,
+    "numeric": 31
+  },
+  "containment": {
+    "flow": {
+      "tested": 53117,
+      "closed_inside": 0,
+      "open_inside": 0,
+      "ambiguous": 2,
+      "unresolved_ambiguous": 0
+    },
+    "numeric": {
+      "tested": 17814,
+      "closed_inside": 0,
+      "open_inside": 0,
+      "ambiguous": 0,
+      "unresolved_ambiguous": 0
+    },
+    "repairs": {
+      "tested": 319,
+      "closed_inside": 0,
+      "open_inside": 0,
+      "ambiguous": 0,
+      "unresolved_ambiguous": 0
+    }
+  },
+  "old_success_surface_misses": [],
+  "inputs": {
+    "results/v42/containment_resolutions.json": "df695c8b2e7524516d114181a81dc6583e57b97075ebb694a4d861c8d4f862d7",
+    "results/v42/audit_flow/audit.json": "7f38cbe9e3c6d9c5dddb6cf80eff9f2996f8a18c1082e89cbc239ad5a142608d",
+    "results/v42/containment_flow/audit.json": "36b37f143645a2ba44f1dc546ad2a5de50dc3faee406e14205abb4236c33d428",
+    "results/v42/audit_numeric/audit.json": "5c4236948b7a35ef5b49509b92d7198cc5871f1aebf3ca642f3a046b5922e718",
+    "results/v42/containment_numeric_b/audit.json": "823c539bd2ffa4497a002a2a2af36bc61b9425e48210a76d348a288e11b3b2dd",
+    "results/v42/audit_repairs/audit.json": "bc70118068598304cf24a6b50b9ef9b7d7ed5cde6117bfd9679949a6c7733323",
+    "results/v42/containment_repairs/audit.json": "9355271dbb93f4a3500570949c0afd7f58f863ff7f6c8a552357e15794766f0c"
+  },
+  "scope": "Nominal main-chain and three vehicle surface meshes; open CAD semantics and absent hardware remain limitations; cached-pool repair times are incremental"
+}
