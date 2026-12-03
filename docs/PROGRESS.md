@@ -1,4 +1,12 @@
-# 当前进度：V4.1 论文补充实验
+# 当前进度：V3/V4.1 论文实验图
+
+2026-12-03：按用户明确采用的《CppFlow_论文实验图绘制任务》完成 8 组正文图、1 组私有 TCP 叠加备选图及 E1/配对质量等统计表；写作提纲只作参考。本次复用提交 `7b75048591ce1a9e2272ce4968f68d210a1e1d8a` 的既有证据，没有训练、规划重跑或修改实验结果。六组公开标量图在 `results/paper_figures`，两组正文私有仿真图及备选图在 `results/paper_figures_private`；均提供 PDF/SVG/600 dpi PNG。中文图注、筛选规则、真实权衡及来源见 [FIGURE_INDEX](../results/paper_figures/FIGURE_INDEX.md)。
+
+统计脚本核对失败分母、V3 同批 152 个共同成功任务、V4.1 三方法 44 个共同成功 task+seed、seed 1 网格 33/31 样本与四条仿真 891 个状态。10 个构型截图来自保存 q 的实际节点，独立 FCL 标注相交连杆；相同对照使用相同镜头。原 USD 文件及包含实例化机器人在内的 17 个网格顶点/拓扑保持不变。渲染 a 的截图超时日志和 b/c 调试预览保留，正式成品采用 d；不将重渲染描述为新增动力学验证。机器可读核验见 [数值与源身份](../results/paper_figures/figure_verification.json)和[交付格式核验](../results/paper_figures/delivery_verification.json)。
+
+复现入口：`scripts/paper_figures.py`（公开标量图/表）、`scripts/paper_render_saved_paths.py --output <新私有目录>`（Isaac 节点重渲染）、`scripts/paper_figures.py --compose <私有渲染目录>`（私有图排版）、`scripts/verify_paper_figure_delivery.py --render-dir <私有渲染目录>`（源哈希、相机、几何及格式核验）。CAD 派生截图与路径图不进入 Git。以下研究实验历史和 Verified Industrial 缺项保持原有边界。
+
+## V4.1 已交付实验记录
 
 2026-11-29：V4.1 论文补充实验已完成。新增 R12 三种优化配置×两种子共 144 次（法兰/TCP/有界 LM：46/48、44/48、48/48）、统一修复后全 162 条复验（153/162）、51 份碰撞输出及两条 Isaac 回放。数值网格 R12 22/24；跨站位 Flow 网格和数值网格均 9/9，Flow 事后检查 8/9。R22_W024 网格反馈由 131/131 节点相交变为 0。全部 51 个输出的独立 FCL 计数一致；新增 R11_W002 418 点、R22_W024 153 点加密 FCL/Isaac 验证通过。没有新增训练。详见 [V4 论文报告](V4_paper_experiment_report.md)及 [执行记录](V4_experiment_notes.md)。新产物在 `results/v4`，汇总在 `results/aggregate/v4`。
 

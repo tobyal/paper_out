@@ -1,0 +1,183 @@
+{
+  "status": "PASSED",
+  "required_figure_groups": 8,
+  "optional_figure_groups": 1,
+  "formats_per_figure": [
+    "PDF",
+    "SVG",
+    "PNG"
+  ],
+  "png_dpi": 600,
+  "source_commit": "7b75048591ce1a9e2272ce4968f68d210a1e1d8a",
+  "frozen_source_files_unchanged": 29,
+  "rendered_exact_nodes": 10,
+  "same_camera_within_each_comparison": true,
+  "mesh_arrays_unchanged": true,
+  "max_usd_vs_fk_position_difference_mm": 8.163159687020606e-13,
+  "max_usd_vs_fk_rotation_difference_deg": 3.425562227556845e-14,
+  "render_manifest_sha256": "1659aa536b26b5d991a917e7250b2d93e0a95f0b50310e8f2638e51caa34a44b",
+  "artifacts": [
+    {
+      "path": "results/paper_figures/E2_01_budget_success.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 247482,
+      "sha256": "58a5cf090ba5eda3b4824bff794b60f4298e0273a2116d2fce7286a9469383e8"
+    },
+    {
+      "path": "results/paper_figures/E2_01_budget_success.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 17518,
+      "sha256": "4732383d7c6daa606f28a943eeb56733b8273271471ee148e85cad020c8a5c6b"
+    },
+    {
+      "path": "results/paper_figures/E2_01_budget_success.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 35682,
+      "sha256": "5a268b0eb923e77eff6a96571931f33ee248b3786f9da55ffef777671a8dc32c"
+    },
+    {
+      "path": "results/paper_figures/E2_02_paired_runtime.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 241680,
+      "sha256": "2f5c705d7028303a7b5930677d2255fd398afa5eccf5131cc593de956a6c646f"
+    },
+    {
+      "path": "results/paper_figures/E2_02_paired_runtime.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 16402,
+      "sha256": "05e0cdfeed88f3aa7cb60f920485d888ce93d7ecb62c83046178ea58b97e6ef0"
+    },
+    {
+      "path": "results/paper_figures/E2_02_paired_runtime.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 46042,
+      "sha256": "5ee198a89adffd66ae04ae72bff418d838826539c0613ef08af3ef8363be308b"
+    },
+    {
+      "path": "results/paper_figures/E3_01_optimization_ablation.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 233560,
+      "sha256": "81fa681dc9e4762e8121b5f7d4f28c4239f87fdd20cef3bd08faa20db96b543c"
+    },
+    {
+      "path": "results/paper_figures/E3_01_optimization_ablation.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 25399,
+      "sha256": "0bedb40ce925dac70b1347ae4386944a899cb2af8652e9ba4df08d6f436d8ae0"
+    },
+    {
+      "path": "results/paper_figures/E3_01_optimization_ablation.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 85200,
+      "sha256": "6dcc786449aea10c28b8b36309d05557a84c7a4600d5378f94ac69c5e370ad70"
+    },
+    {
+      "path": "results/paper_figures/E3_02_W004_optimization_trace.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 1025214,
+      "sha256": "5d4df5f8c41e0c423204a5da2cb9d055321203e0ff5299273b51e625bc5fe750"
+    },
+    {
+      "path": "results/paper_figures/E3_02_W004_optimization_trace.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 177361,
+      "sha256": "2b9c86b16b49c44d9561a2a5273d713d806264175276cb30a3c14288f2aee82f"
+    },
+    {
+      "path": "results/paper_figures/E3_02_W004_optimization_trace.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 2359929,
+      "sha256": "916dc84cde133eed01d7e8ad43db4e91e31ae3aa527de2c441fd42032431a0f5"
+    },
+    {
+      "path": "results/paper_figures/E4_01_mesh_performance.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 311034,
+      "sha256": "644db371b2e3d5cdc2e2cd47069bfce5e2f3c2187ddce1d3016254155a26df98"
+    },
+    {
+      "path": "results/paper_figures/E4_01_mesh_performance.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 28484,
+      "sha256": "1031c2874d90e111edd59689ed3f5324209cf52d3b4d9cf20a5498d6a3d1864a"
+    },
+    {
+      "path": "results/paper_figures/E4_01_mesh_performance.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 97103,
+      "sha256": "cc5e561583ee41953a20aa3b60fc6aafa89c46e99e8b6bb4895f73e8783e8535"
+    },
+    {
+      "path": "results/paper_figures/E5_02_isaac_errors.png",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 764489,
+      "sha256": "2ca69be249bdcb13ae0f62b0ec1e1801a875ac599628e797d2a5c3a494ca41eb"
+    },
+    {
+      "path": "results/paper_figures/E5_02_isaac_errors.pdf",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 33021,
+      "sha256": "8480de8b4cb64af1e8046e4e74e63150fb3f56e2cfc30971fad870ebb6b844a8"
+    },
+    {
+      "path": "results/paper_figures/E5_02_isaac_errors.svg",
+      "privacy": "PUBLIC_SCALAR",
+      "bytes": 76560,
+      "sha256": "4fd6e73d380e1f29f2f9c0d43e4c5382554a783d87e8b58e20516ef70874ea93"
+    },
+    {
+      "path": "results/paper_figures_private/E4_02_mesh_configuration_cases.png",
+      "privacy": "PRIVATE",
+      "bytes": 2389865,
+      "sha256": "3c3a9dccfe1137d2e6af8a9fdbf380bba2892206595ddcd71b4d690873c5ce74"
+    },
+    {
+      "path": "results/paper_figures_private/E4_02_mesh_configuration_cases.pdf",
+      "privacy": "PRIVATE",
+      "bytes": 1917796,
+      "sha256": "328a4622e34a02f8ac6102e96f710f90408ffc5b0648a696c643057023820e22"
+    },
+    {
+      "path": "results/paper_figures_private/E4_02_mesh_configuration_cases.svg",
+      "privacy": "PRIVATE",
+      "bytes": 2807123,
+      "sha256": "ce8a6ab2859e16fda3984210b7ff69068c504850ede2df027d5856c93c46a2d4"
+    },
+    {
+      "path": "results/paper_figures_private/E5_01_isaac_motion.png",
+      "privacy": "PRIVATE",
+      "bytes": 2201088,
+      "sha256": "69a59608b0e9ae62a7bb3a66b1329848896738b83c0c4e045ae415e41a8f6081"
+    },
+    {
+      "path": "results/paper_figures_private/E5_01_isaac_motion.pdf",
+      "privacy": "PRIVATE",
+      "bytes": 1840380,
+      "sha256": "d558056a30077eaaf83ceaa78c54d680f4e8f9512e5a2e37b386370bacf077bc"
+    },
+    {
+      "path": "results/paper_figures_private/E5_01_isaac_motion.svg",
+      "privacy": "PRIVATE",
+      "bytes": 2759515,
+      "sha256": "8c6aa712167d455ddafa004cba8d551eeea8639d8f7be1371d9a7efbaed247ba"
+    },
+    {
+      "path": "results/paper_figures_private/E5_03_tcp_paths_optional.png",
+      "privacy": "PRIVATE",
+      "bytes": 696584,
+      "sha256": "d096a0ac5453192e6ca605dd03c9f45d05132c41ea83864212c9a109abdbaa8c"
+    },
+    {
+      "path": "results/paper_figures_private/E5_03_tcp_paths_optional.pdf",
+      "privacy": "PRIVATE",
+      "bytes": 17720,
+      "sha256": "503868a7699c43015f3f728687f26edd923e684c16e24d425b095670b1f802ab"
+    },
+    {
+      "path": "results/paper_figures_private/E5_03_tcp_paths_optional.svg",
+      "privacy": "PRIVATE",
+      "bytes": 25310,
+      "sha256": "71f23312bae1e0576e1cb4a9dd5d5e7150bb585a93b8b77d8ed7662237df7bc4"
+    }
+  ]
+}

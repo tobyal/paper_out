@@ -1,0 +1,156 @@
+{
+  "status": "PASSED",
+  "source_commit": "7b75048591ce1a9e2272ce4968f68d210a1e1d8a",
+  "scope": "Industrial Nominal Simulation",
+  "checks": {
+    "E2_denominators_and_budget_counts": "PASS: 162 each, failures retained",
+    "E3_pooled_counts_and_common_target_hashes": "PASS",
+    "E4_seed1_denominator_and_paired_counts": "PASS: 33/31; mesh-off times excluded",
+    "E5_same_inputs_hashes_recomputed_TCP_and_FCL": "PASS: 4 cases, 891 states"
+  },
+  "statistics": {
+    "E2_paired": {
+      "n": 152,
+      "flow_faster": 144,
+      "median_numeric_over_flow": 6.863644733927408
+    },
+    "E3_common44_quality": [
+      {
+        "method": "Flange LM",
+        "common_successes": 44,
+        "position_max_mm": 0.015322570949843132,
+        "rotation_max_deg": 0.0006954104310048094,
+        "revolute_step_deg": 0.347836348106185,
+        "rail_step_mm": 4.416286945343018,
+        "first_valid_seconds": 0.28422767110168934
+      },
+      {
+        "method": "TCP LM",
+        "common_successes": 44,
+        "position_max_mm": 0.007360108379445247,
+        "rotation_max_deg": 0.0020908942008119593,
+        "revolute_step_deg": 0.3707753249902612,
+        "rail_step_mm": 4.643082618713379,
+        "first_valid_seconds": 0.36951676569879055
+      },
+      {
+        "method": "TCP + bounded SO3 LM",
+        "common_successes": 44,
+        "position_max_mm": 0.005187935420704619,
+        "rotation_max_deg": 0.006049166502566225,
+        "revolute_step_deg": 0.2814834081970383,
+        "rail_step_mm": 2.5517940521240234,
+        "first_valid_seconds": 0.6730306325480342
+      }
+    ],
+    "E3_trace": [
+      {
+        "method": "Flange LM",
+        "raw_observations": 2784,
+        "shown_observations": 2784,
+        "first_success_s": null,
+        "final_observation_s": 50.01008595712483
+      },
+      {
+        "method": "TCP LM",
+        "raw_observations": 1805,
+        "shown_observations": 1805,
+        "first_success_s": null,
+        "final_observation_s": 50.005436515435576
+      },
+      {
+        "method": "TCP + bounded SO3 LM",
+        "raw_observations": 17,
+        "shown_observations": 16,
+        "first_success_s": 1.2762073911726475,
+        "final_observation_s": 1.277506873011589
+      }
+    ],
+    "E4_paired": {
+      "n": 31,
+      "flow_faster": 30,
+      "flow_median_s": 1.6962029878050089,
+      "numeric_median_s": 2.4024462196975946
+    },
+    "E5": [
+      {
+        "task_id": "R12_W005",
+        "generation": "V3 reused",
+        "seed": "0",
+        "dense_samples": 189,
+        "position_max_mm": 0.003201886730637415,
+        "rotation_max_deg": 0.0001680540293525393,
+        "position_zero_values": 0,
+        "rotation_zero_values": 0,
+        "collision_states": 0
+      },
+      {
+        "task_id": "R12_W014",
+        "generation": "V3 reused",
+        "seed": "0",
+        "dense_samples": 131,
+        "position_max_mm": 0.008233544123830011,
+        "rotation_max_deg": 0.008503706808651363,
+        "position_zero_values": 0,
+        "rotation_zero_values": 0,
+        "collision_states": 0
+      },
+      {
+        "task_id": "R11_W002",
+        "generation": "V4.1",
+        "seed": "1",
+        "dense_samples": 418,
+        "position_max_mm": 0.025698510803772202,
+        "rotation_max_deg": 0.002025908028493739,
+        "position_zero_values": 0,
+        "rotation_zero_values": 0,
+        "collision_states": 0
+      },
+      {
+        "task_id": "R22_W024",
+        "generation": "V4.1",
+        "seed": "1",
+        "dense_samples": 153,
+        "position_max_mm": 0.004672681522699389,
+        "rotation_max_deg": 0.0002014796298895031,
+        "position_zero_values": 0,
+        "rotation_zero_values": 0,
+        "collision_states": 0
+      }
+    ]
+  },
+  "sources": {
+    "results/aggregate/v3/task_metrics.csv": "d7ef52fa26660bc34cc2a15ba89ffd47e9dddfc06aa0031cacbdf993ae20f224",
+    "results/aggregate/v4/kinematic_tasks.csv": "f6fbfe129da4fe9ba55f7fbea0485329ab6b39c451bda616bcab4bfd496cb481",
+    "results/aggregate/v4/v3_paired_first_solution.csv": "70ffa022079f5d6dc6fadd77316a233726832db16142fdb0d37d4c2dabf997ca",
+    "results/aggregate/v3/fresh_models.csv": "d4bef6a15445f2efffa0b7ba05fe527834688cb342a68033d18ef4604928cb70",
+    "results/aggregate/v4/optimization_comparison.csv": "72e71acb598aaacb6fc5f4beb5690769d622feff6542e7370ac321eb43c44826",
+    "results/aggregate/v4/W004_optimization_trace.csv": "d1e4dc19d03e1e0ae863889c01b62af68fbd258f5c9c881982e6bc8ec61fd970",
+    "results/aggregate/v4/collision_tasks.csv": "70ca047f77d90ec23083f1fcc33cd5851418d04256bbab22bbf6ecf1a5967678",
+    "results/aggregate/v4/collision_comparison.csv": "c9961e1312c80185c5cbeec2fa14facd5b608bc097f1381fe252872d196dad7c",
+    "results/aggregate/v4/simulation_results.csv": "ee80b255eaad96ca78ae3f44322b9ddae087c6aae34eca92bacb1cec5514473d",
+    "results/v3/validation/R12_W005/dense/reference.npz": "79fdda155c169a14888deb262204f4833d25748cd5495fd510819e2d31400c53",
+    "results/v3/validation/R12_W005/isaac/measurements.npz": "29eabfeec03c86e0edb7a62b69bc0190f4af81833367195064b2d386efb45918",
+    "results/v3/validation/R12_W005/dense/dense_validation.json": "cb794caf7326b131c36b16f138f65e229b69e5da2b59742ab563c2526329e818",
+    "results/v3/r12_mesh_paired/R12_W005/mesh_on/path.npz": "d7234ec2d4b121f33e2d5e3d9e3e186ff1a4e58d51b9539954cd4ea37fae83d0",
+    "results/v3/validation/R12_W005/fcl/validation.json": "1adf6a48b3b4d6adc1d0e32cc8cf8136187ec8844fce20ef2dde4093f267c495",
+    "results/v3/validation/R12_W014/dense/reference.npz": "d29a5190887ae0f418bd968d0686680501022a5d7d60421ae4304f790ddc2b74",
+    "results/v3/validation/R12_W014/isaac/measurements.npz": "5aa63ec6ef561751996eb04b69db3ab39ff4c11cfc9a8a8294376f773fb6da62",
+    "results/v3/validation/R12_W014/dense/dense_validation.json": "6940cc415475bd59fdcd7b4ab4f5964fca953f049b76569d9ecaac64db842228",
+    "results/v3/r12_mesh_paired/R12_W014/mesh_on/path.npz": "d050e66cf91056300ff21a800e76d5292141c0861405b039287166f8237a97a8",
+    "results/v3/validation/R12_W014/fcl/validation.json": "2d6a64a389f1faf6a94425137e5b74d18086419caf1815a2ba470b50ac666630",
+    "results/v4/validation/R11_W002/dense/reference.npz": "87b40f71719a8b0ed7456c68b1d584162c59d4cb3813594eac97e8f81972e547",
+    "results/v4/validation/R11_W002/isaac/measurements.npz": "87dbb07804ec978eb7488f0ec59b9d2f0e91eb8f59f2ef3d3d945ea5b2d9d53f",
+    "results/v4/validation/R11_W002/dense/dense_validation.json": "0c963fa2c99da80e58260a1fe1656dab859dde3871b088ce5f3a914f013f9f6c",
+    "results/v4/cross_station_flow/R11_W002/mesh_on/path.npz": "21a52e092582fa2104ce28da1d09b617014731872cb1de400b25ba79534c89cf",
+    "results/v4/validation/R11_W002/fcl/validation.json": "853fe45ca57e0f9bdea8b9d90fcbb5da0cac149bc2e2c6c72d0dd6a820d3cb0c",
+    "results/v4/validation/R22_W024/dense/reference.npz": "e91b63b50c84acbc4cae752a964966244ee18552581ca6ec3126ded8dd5be454",
+    "results/v4/validation/R22_W024/isaac/measurements.npz": "2ddd084262dbad449e60def103206bedc0352f99949d810bc100af99a3f5ade6",
+    "results/v4/validation/R22_W024/dense/dense_validation.json": "e79b17eb07c7043b183e8a51fd3252e1e424bf685c14a773c9829ca7362a0a4f",
+    "results/v4/cross_station_flow/R22_W024/mesh_on/path.npz": "d39bb79c0fb0e37df717f84f1037f23fcd4d231391121a3c828efaf740b11ba3",
+    "results/v4/validation/R22_W024/fcl/validation.json": "04a5256f304cd9aca92a155291394febb4c2752ee58b4679af781db6985ae9e9"
+  },
+  "script_sha256": "902966860042b59499eb32a38de75c9f5b8d59e62f00008ad3ee56fab46965ed",
+  "rendering": "Scalar figures: true vector PDF/SVG; 600 dpi PNG; private image compositions are separate.",
+  "limitations": "Discrete modeled main-chain / three-car-mesh intersections only; commanded q; kinematic playback, not dynamic tracking."
+}
