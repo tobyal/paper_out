@@ -1,0 +1,22 @@
+{
+  "status": "VERIFIED",
+  "date": "2026-12-04",
+  "experimental_commit": "886ab1af65c591beeda5c69400b54aa3dd4f33c3",
+  "base_commit": "bba86cfb5fa750e476b000abbe8b2fb3e4168bd7",
+  "archive": "industrial_cppflow_v4_2_20261204.tgz",
+  "archive_sha256": "bba4f3ff463b4fd68094ece217bc15919a72f2d4244fc07d493f042a9530bd6e",
+  "archive_bytes": 121251135,
+  "manifest_sha256": "e69220b2d4e0777b446ae9980bd69ea334dd41b5162b9ea11eeec11856cce00e",
+  "server_verified_files": 877,
+  "local_verified_files": 877,
+  "local_mirrored_new_files": 494,
+  "scope": "Private V4.2 incremental evidence archive, retained on authorized server and local workspace; not published",
+  "requires": [
+    "Existing original assets and V2 weights",
+    "Pinned upstream and runtime installations",
+    "V3/V4.1 saved paths and candidate pools",
+    "Previous collision-audit topology cache"
+  ],
+  "tests": "25 passed, 2 deprecation warnings; official integration enabled",
+  "privacy": "Public Git contains source, scalar statistics and reports; CAD, joint paths, scenes, screenshots and videos remain private"
+}

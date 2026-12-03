@@ -6,6 +6,8 @@
 
 新证据在 `results/v42`，公开表/图在 `results/aggregate/v42`；最终路径使用 `final_selection.csv` 中的路径和 SHA256，勿覆盖旧 q。恢复时直接复用完成的 `audit_flow`、`audit_numeric`、`containment_flow`、`containment_numeric_b`、`containment_resolutions.json`、`replan20_fast`、`replan20_remaining`、`audit_repairs`、`containment_repairs` 和 `validation`。首次精确距离超时、包含脚本拼写错误及代码副本已保留。`analyze_v42.py` 可重建标量汇总；Isaac 队列已实际验证跳过已完成项，账本哈希不变。
 
+交付已校验：实验提交 `886ab1af65c591beeda5c69400b54aa3dd4f33c3` 的私有增量包 `deliveries/industrial_cppflow_v4_2_20261204.tgz` 为 121,251,135 字节，877 个文件在服务器及本机逐一通过 SHA256 核对，494 份本轮源码/报告/私有产物已核对并镜像到本地工作目录。独立解压快照为 `deliveries/v42_snapshot_20261204`；依赖原始资产、V2 权重、上游环境、V3/V4.1 候选及前次专项拓扑缓存。详见 [交付回执](../results/aggregate/v42/delivery_verification.json)。归档后的提交只补回执和状态说明，历史归档不变。
+
 ## 前版：M1、E4-2、E5-1 碰撞专项核查
 
 2026-12-04：完成用户指定的原图构型专项复查，没有训练、重新规划或改变模型位置。6 份原保存文件共 1,181 节点（原始/加密版本并非独立任务），每节点 7 个机器人网格 × 3 个车身部分，FCL/Klampt 共用源几何各查询 24,801 对；相交计数完全一致，距离最大差 1.78e-12 mm。mesh-on 的 876 节点未见源表面相交；mesh-off 的 305 节点全部与 link_4/frame 相交，保留为明确失败对照。R11 加密路径最小距离 166.29 mm，M1(c) 中间节点 241.17 mm；R22 最小距离 10.10 mm。

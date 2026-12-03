@@ -88,6 +88,8 @@ Isaac 采用关闭重力/驱动的运动学回放；PhysX 凸 overlap 的调试�
 
 公开证据：`results/aggregate/v42/` 中的逐路径审计、相交定位、间距敏感性、四次修正、最终选择、仿真表及标量图；私有原始数组、完整日志、失败和截图在 `results/v42/`。最终选择清单按源路径 SHA256 定位，没有替换或改写 V4.1 文件。
 
+实验代码及证据固定在提交 `886ab1af65c591beeda5c69400b54aa3dd4f33c3`。私有增量包 `deliveries/industrial_cppflow_v4_2_20261204.tgz` 的 877 个文件已在服务器和本机独立核验；包大小 121,251,135 字节，SHA256 为 `bba4f3ff463b4fd68094ece217bc15919a72f2d4244fc07d493f042a9530bd6e`。该包依赖已有原始资产、权重、上游环境和历史实验缓存，详见 [交付回执](../results/aggregate/v42/delivery_verification.json)。仅公开代码、标量统计及报告，工业几何、路径、场景、截图和视频留在授权本机/服务器。
+
 主要入口：`v42_audit.py`、`v42_containment.py`、`v42_resolve_containment.py`、`v42_replan.py`、`v42_validate_repairs.py`、`v42_isaac_queue.py`、`v42_render_comparison.py`、`analyze_v42.py`；碰撞约束实现在 `src/industrial_cppflow/clearance_scene.py`。审计用 `envs/geometry/bin/python`，规划和统计用 `envs/planning/bin/python`，Isaac 使用现有 `python.sh`。已完成项应核对身份后复用，改变参数/代码则使用新输出目录，保留旧结果。
 
 25 项测试全部通过（含官方 DP、Jacobian/LM 集成和新增运动上界/区间回归）；21 个原始输入、三个上游工作树、历史训练产物复核通过。另按专项核查及 V4.1 保存哈希核对 84 份几何、URDF、旧路径和 V2 权重文件，全部不变。没有新的网络训练、采样数据扩展或全 162 条实验。
