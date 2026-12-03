@@ -1,0 +1,10 @@
+﻿method,variant,subset,attempts,passed
+Flow,mesh_off,All 33,33,26
+Flow,mesh_off,R12 all 24,24,18
+Flow,mesh_off,Other representative 9,9,8
+Flow,mesh_on,All 33,33,31
+Flow,mesh_on,R12 all 24,24,22
+Flow,mesh_on,Other representative 9,9,9
+NumericPose-DP,mesh_on,All 33,33,31
+NumericPose-DP,mesh_on,R12 all 24,24,22
+NumericPose-DP,mesh_on,Other representative 9,9,9

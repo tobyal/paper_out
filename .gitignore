@@ -24,6 +24,8 @@ __pycache__/
 # Publish the experiment report evidence, not raw trajectories or machine logs.
 /results/*
 !/results/aggregate/
+!/results/paper_final/
+/results/paper_final/review_*
 !/results/paper_figures/
 /results/paper_figures/review_*
 !/results/environment/

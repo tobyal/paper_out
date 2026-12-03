@@ -1,4 +1,14 @@
-# 当前进度：V3/V4.1 论文实验图
+# 当前进度：论文完整图表最终整理
+
+2026-12-03：按用户“停止新算法实验、直接完成最后图表整理”的要求，在既有证据上新增 M1 工站/单机器人/工艺路径、M2 七自由度运动学与坐标关系、M3 两模式方法框架，统一既有图的名称、配色及版式，并从相同保存 q 改善私有截图的取景、遮挡和标注。共 11 组正文图＋1 组备选图，36 个 PDF/SVG/600 dpi PNG，13 份既有 CSV 原样保留。完整中文图注、参数来源分层、样本口径、方法名称映射及复现命令见 [最终图表索引](../results/paper_final/FIGURE_INDEX.md)。
+
+本次未训练、未重新规划、未增加算法实验。明确单台 1P+6R 机器人独立规划；工站原图中的其余机器人仅为编号背景。框架图将快速运动学与网格约束模式作为分别评价的配置：TCP 有界尺度优化不被错误合并到已报告的网格流程；网格反馈不被画为碰撞梯度。重建运动学和名义工具/外轴参数不称为现场标定。Industrial Nominal Simulation / Verified Industrial 边界不变。
+
+[最终核验](../results/paper_final/delivery_verification.json)通过：29 份数值输入及 5 份算法源码身份、13 份 CSV 与前版字节一致、11 张保存命令节点身份、同任务/配对相机一致、17 个源网格顶点/拓扑与原 USD 不变。公开 7 组位于 `results/paper_final`，私有 5 组位于 `results/paper_final_private`；私有资料不进入 Git。正式渲染为 `render_b`，`render_a` 为保留的视觉调试预览。旧 `paper_figures`、旧交付及研究实验全部保留。
+
+复现代码：`final_paper_experiments.py`、`render_final_paper.py`、`final_paper_diagrams.py`、`verify_final_paper.py`；备选 TCP 图原样复用上一版。文件哈希与各格式可编辑性/尺寸校验已保存。以下为前版图表及研究历史。
+
+## 前版：V3/V4.1 论文实验图
 
 2026-12-03：按用户明确采用的《CppFlow_论文实验图绘制任务》完成 8 组正文图、1 组私有 TCP 叠加备选图及 E1/配对质量等统计表；写作提纲只作参考。本次复用提交 `7b75048591ce1a9e2272ce4968f68d210a1e1d8a` 的既有证据，没有训练、规划重跑或修改实验结果。六组公开标量图在 `results/paper_figures`，两组正文私有仿真图及备选图在 `results/paper_figures_private`；均提供 PDF/SVG/600 dpi PNG。中文图注、筛选规则、真实权衡及来源见 [FIGURE_INDEX](../results/paper_figures/FIGURE_INDEX.md)。
 
