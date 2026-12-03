@@ -1,0 +1,31 @@
+{
+  "status": "PASSED",
+  "script_sha256": "6a40a8d6fa051fb2afc6bbe565106032130f3db343aec87b0b98b0da0d2dc6f4",
+  "data_reader_sha256": "3a7e572b59dd64efe3feb237a759013a39db66ca87eb1d2d807f7ba27922e094",
+  "source_hashes": {
+    "src/industrial_cppflow/preprocessing.py": "53d7bc2507ee8e36fa7d48f10d7ad1271a176434f0dd61426d48580073d36b1b",
+    "src/industrial_cppflow/geometry.py": "d82668a6177811b8b8887c3a6432aa61a19e01c9ca7a14935dbb3bd7f111e7aa",
+    "src/industrial_cppflow/nominal.py": "3bcaa65fad130b3cd297897631f89431a16dea2fbbc8fc24b08cdab9ba235e36",
+    "src/industrial_cppflow/upstream_adapter.py": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f",
+    "src/industrial_cppflow/stable_lm.py": "348246c01571eb2af5cf41c2d1ef3edbae9ce0edc8dc92407f36762caae420d4",
+    "src/industrial_cppflow/tcp_optimization.py": "93bc1a1b2bae063b09357286f237e8b48e358dc36d875ae6b57eedb552a3e0db",
+    "scripts/plan_cppflow.py": "23889eb597f81c00cb968272f17551bc24c3aa631295d92eae5da6bcdbd82dba",
+    "scripts/v4_collision_plan.py": "9d7f9c6e988c5abfa619e339a5139fd2ba0ff198a2c4cd18216b1c9d5c760642",
+    "scripts/prepare_dense_replay.py": "c913ddc05298c4a7f7b05d7120eab36f6e100a9a977e592c2f992e6d52faf539",
+    "scripts/isaac_validate_robot.py": "63c27a0805bee4ba6bd4e80590ea040611a7bf78e2bc6fc3f739c55cfe2f5c2b"
+  },
+  "counts": {
+    "R11": 57,
+    "R12": 24,
+    "R21": 57,
+    "R22": 24
+  },
+  "total_assigned_paths": 162,
+  "scope": "Existing assignment; one independently planned 1P+6R robot per task; Industrial Nominal Simulation",
+  "modified_figures": [
+    "M1_station_single_robot_path",
+    "M3_planning_framework"
+  ],
+  "new_optional_figure": "E5_04_joint_path_optional",
+  "framework_validation": "Representative saved mesh-on paths only; existing densification/FCL/Isaac evidence, not validation of every task or fast-mode output"
+}

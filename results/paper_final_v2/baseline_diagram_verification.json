@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "scope": "One independently planned 1P+6R robot",
+  "source_hashes": {
+    "src/industrial_cppflow/stable_lm.py": "348246c01571eb2af5cf41c2d1ef3edbae9ce0edc8dc92407f36762caae420d4",
+    "src/industrial_cppflow/tcp_optimization.py": "93bc1a1b2bae063b09357286f237e8b48e358dc36d875ae6b57eedb552a3e0db",
+    "src/industrial_cppflow/upstream_adapter.py": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f",
+    "scripts/plan_cppflow.py": "23889eb597f81c00cb968272f17551bc24c3aa631295d92eae5da6bcdbd82dba",
+    "scripts/v4_collision_plan.py": "9d7f9c6e988c5abfa619e339a5139fd2ba0ff198a2c4cd18216b1c9d5c760642"
+  },
+  "script_sha256": "b89ca2c2bfd4189a4592443d6fca3df5040f99007210d3718255687cdd3d6ad6",
+  "framework": "Two separate evaluated modes; no mesh gradient or merged bounded-mesh algorithm asserted",
+  "context": {
+    "numbering_image": "data/raw/涂装工站/机器人编号位置示意图.png",
+    "numbering_image_sha256": "9f9f891baaa5140d7ec6d58f5cb181c22ffd3edd6ac99dba111bef3ce9c44de8",
+    "selected_render": "R11_W002_middle"
+  },
+  "private_diagrams_verified": true
+}
