@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "archives": [
+    {
+      "file": "deliveries/industrial_cppflow_collision_audit_20261204_public.zip",
+      "sha256": "c3bf386067e616914a62c478a9f6a5d0f5f7fba4d719f84b9eea8885c3df34c5",
+      "members": 47,
+      "source_commit": "ee5976a50233bfc49aa953202b8eb578e7ef1d83"
+    },
+    {
+      "file": "deliveries/industrial_cppflow_collision_audit_20261204_private.zip",
+      "sha256": "c260b8e1124a6b472d7e127f16c21769424ae2d1c633f2a18c9a375b91e232d7",
+      "members": 185,
+      "source_commit": "ee5976a50233bfc49aa953202b8eb578e7ef1d83"
+    }
+  ],
+  "local_audit_code_hashes_matched": 12,
+  "all_result_members_extracted_and_verified": true
+}
