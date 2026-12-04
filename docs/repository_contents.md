@@ -4,6 +4,8 @@
 
 仓库包含项目源码、脚本、测试、配置、开发任务书、实验报告、进度/限制说明、汇总 CSV/JSON、论文图表，以及环境冻结和代表性测试记录。官方 CppFlow、IKFlow、JRL 的当前复现版与论文版通过六个固定 commit 的 Git 子模块引用，保留各上游许可证。
 
+最新 V4.2 对应图表位于 `results/paper_final_v3`（公开 8 组、图注、标量表及核验）；另外 8 组工业派生图、16 页合订本及 TCP/关节数值在 `results/paper_final_v3_private`，受 Git 忽略规则保护。前版图表保持原状。
+
 ```bash
 git clone --recurse-submodules https://github.com/tobyal/paper_out.git
 cd paper_out

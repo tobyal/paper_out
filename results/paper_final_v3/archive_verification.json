@@ -1,0 +1,28 @@
+{
+  "status": "PASSED",
+  "source_commit": "a9d344f801dd77c0ec205eafa80ecdfc8bff36d4",
+  "archives": [
+    {
+      "file": "CppFlow_paper_final_v3_public_20261204.zip",
+      "bytes": 4582044,
+      "sha256": "e27610b8b02dd94daeeea1e1ebddf67db6dcb52f8e4d9e87865b587daaef4700",
+      "verified_files": 53,
+      "scope": "PUBLIC: 8 figure groups, scalar tables, captions and plotting code"
+    },
+    {
+      "file": "CppFlow_paper_final_v3_private_20261204.zip",
+      "bytes": 87396024,
+      "sha256": "7e8595d1f67e0737c9284b2507b547d17ab59b388407f75664dad714129f9f87",
+      "verified_files": 139,
+      "scope": "PRIVATE: all 16 figure groups, source render frames, captions, code and derived TCP/joint tables; authorized local/server only"
+    }
+  ],
+  "local_verified_file_counts": [
+    53,
+    139
+  ],
+  "local_mirror": "PASSED",
+  "figure_formats": 48,
+  "combined_pdf_pages": 16,
+  "privacy": "Only public scalar/framework figures, captions and source are pushed; full industrial figure ZIP is local/server only"
+}

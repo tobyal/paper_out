@@ -2,6 +2,8 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
+最新论文图表：[paper_final_v3 图注与索引](results/paper_final_v3/FIGURE_INDEX.md)，对应 V4.2，保留前版风格与不受影响的图。共 13 组正文＋3 组备选，PDF/SVG/600 dpi PNG；公开 8 组标量/框架图，工业场景、构型及路径图在私有镜像交付。没有新增规划、训练或物理实验。
+
 研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)，Master、V2、V3 保留为历史参考，主线为 Industrial Nominal Simulation。
 
 2026-12-04 已按用户追加要求完成 [V4.2 碰撞研究](docs/V42_collision_report.md)：复查 33 条任务的 Flow/数值保存路径，新增源/显示间距、关节插值区间和包含复核；只重规划四条间距不足的 Flow 路径，四条均完成同源 Isaac 验证。20 mm 名义环境间距下，两方法最终均 31/33。采用 V4.2 碰撞接受流程，原 V4.1 研究结果保持历史原状；没有新训练或全 162 条重跑。公开结果在 `results/aggregate/v42`，私有 q/几何证据/截图和视频在 `results/v42`。

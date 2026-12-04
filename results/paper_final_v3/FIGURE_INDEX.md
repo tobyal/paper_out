@@ -31,6 +31,8 @@
 
 [全部 16 页图形合订本](../paper_final_v3_private/PAPER_FINAL_V3_FIGURES.pdf)含私有工业图，不进入公开 Git。逐页顺序及 PDF 哈希见私有 `combined_pdf_manifest.json`。独立验证结果见 [delivery_verification.json](delivery_verification.json)，全部源文件身份及同节点对照清单见私有 `figure_sources.json`。
 
+完整图表提交为 `a9d344f801dd77c0ec205eafa80ecdfc8bff36d4`。公开/私有完整版 ZIP 在授权本机与服务器 `deliveries/CppFlow_paper_final_v3_{public,private}_20261204.zip`，分别 53 / 139 个成员通过双端逐文件 SHA256 核验；见 [归档回执](archive_verification.json)。归档后的提交仅补交付说明和入口，图片与数值不变。
+
 风格沿用原版 DejaVu Sans、蓝 `#426C96`、橙 `#B67A49`、绿 `#668C7D`、灰 `#70757A`，保持原坐标轴与双子图设计。E4-4 原样复用 V4.2 暖色机器人截图，不为统一配色重做全部渲染。红色仅标识 E4-2 确实相交的 link_4。PDF 嵌入字体，SVG 保留文字；标量、框架、TCP/关节曲线为矢量，CAD 渲染为嵌入位图。600 dpi 指成品画布；实际 Isaac 原帧为 1800×1200，不夸称原帧原生 600 dpi。
 
 ## 2. 更新后的中文图注
