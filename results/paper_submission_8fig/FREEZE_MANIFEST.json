@@ -1,0 +1,227 @@
+{
+  "status": "FROZEN",
+  "date": "2026-12-04",
+  "figure_groups": 8,
+  "figure_format_files": 24,
+  "main_tables": 5,
+  "public_figure_groups": 5,
+  "private_figure_groups": 3,
+  "byte_identical_reused_formats": 6,
+  "visual_PDF_pages_reviewed": 8,
+  "original_v3_formats_preserved": 48,
+  "source_files_unchanged": 261,
+  "new_training": 0,
+  "new_planning": 0,
+  "new_experiments": 0,
+  "new_CAD_renders": 0,
+  "source_script_sha256": "98f560d4c121e0ef6ff1518f0bb4a0a922d9550150186e676ae35acd5fefcc1c",
+  "caption_sha256": "bdd09fbc1cc0eff647ca25f990ed19b238a338cf203ab6ad7b9d961528d6a073",
+  "next_stage": "Manuscript drafting under the five-chapter framework",
+  "artifacts": [
+    {
+      "path": "results/paper_submission_8fig_private/Fig01_industrial_scene_robot.pdf",
+      "sha256": "6687775408baba6926d88dcc9c968d8c08073551473288e71231e2bf1b6fb8cd",
+      "bytes": 2005933,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig01_industrial_scene_robot.svg",
+      "sha256": "93a8f48b38762678ff4a1a0cdea001461973b33ad118da5f0a060df8b61db980",
+      "bytes": 3439636,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig01_industrial_scene_robot.png",
+      "sha256": "7c2167698ea9db64d2c681266670eb37edc237152208dfda74f6febe9dacb200",
+      "bytes": 2605183,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig02_planning_framework.pdf",
+      "sha256": "ed9a6c4650fe3200b0f1a94656a706ed7f603ae876b21d8cbcab2f52bb29cfdc",
+      "bytes": 28061,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig02_planning_framework.svg",
+      "sha256": "a75b1827ea587ed7f8699af8ac74d15966406c0ad950648912629a38c3d74f93",
+      "bytes": 25753,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig02_planning_framework.png",
+      "sha256": "2510d3bf04cfae18065778dada6076e483be0700ac697373cebbf40d79d994d5",
+      "bytes": 995035,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig03_budget_success.pdf",
+      "sha256": "abfbff9ca9d868e8ecffd75d0816e01a4e515c886ea07376806b0db21b374e87",
+      "bytes": 17826,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig03_budget_success.svg",
+      "sha256": "dbce59b484902e3d84affdc85d99c03461883c2895883c594aa7a48116900f16",
+      "bytes": 35986,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig03_budget_success.png",
+      "sha256": "1b3cdab2709b69bb324b5d8a54877564e54471a7be81b0e4ab402215af94ac88",
+      "bytes": 252281,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig04_optimization_ablation.pdf",
+      "sha256": "b6f147903913199b78a461b47a90b9442a97c88366d0a3600edfc2e719036978",
+      "bytes": 25330,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig04_optimization_ablation.svg",
+      "sha256": "4e435178dea591edb51d645efb80a360510069c7141aa0f7f708f8a2a9bec848",
+      "bytes": 85198,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig04_optimization_ablation.png",
+      "sha256": "0dd2ed2a3457210814cfed84dc4cddca13c7b3d10b70776f212ce8382a9cdf17",
+      "bytes": 227843,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig05_difficult_path_optimization.pdf",
+      "sha256": "08933729ebff9adceecc4cb1d210f7ca99bef7fb69165d1f3e98477ad90a250e",
+      "bytes": 31518,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig05_difficult_path_optimization.svg",
+      "sha256": "18989411d175bca5f79b1296c3ba7862efdd7aa22e6b34b9b238270cd1a5f161",
+      "bytes": 167562,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig05_difficult_path_optimization.png",
+      "sha256": "c6b541f8838c07a93fd612e386c38026aecafe24985c82520d6705b41a614980",
+      "bytes": 433704,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig06_clearance_sensitivity_repair.pdf",
+      "sha256": "139b7c2f4da0668c902fa7d7d257f159b86704c3059d027cf469de5e8d59f794",
+      "bytes": 18115,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig06_clearance_sensitivity_repair.svg",
+      "sha256": "a1bbad333e105a179ed1148e82d2b73aaf60272ce16912607b861ac70cf184eb",
+      "bytes": 27295,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Fig06_clearance_sensitivity_repair.png",
+      "sha256": "dd4e0c7ffe5ba38a373d2d3c1c6f58e89672d21ad3fca8be6032fd4272a83a57",
+      "bytes": 395157,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.pdf",
+      "sha256": "50664aa584999a8c5a796624ba2413373a605c5e239e803d7a39d1bbd50b1bba",
+      "bytes": 2049578,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.svg",
+      "sha256": "a29b51a70e440c1506bdc56474448e050d36c0e75f956618f76916825a36bf7a",
+      "bytes": 3074516,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.png",
+      "sha256": "cde92ca1f355b7a52aae57cf7172b8e2d6384ecd9744281ab9ef49ac5316f5e6",
+      "bytes": 2622089,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig08_isaac_motion.pdf",
+      "sha256": "3bd5f8b0ce68d50824ef8c1297f2e01004d64d4fdbad0331b3388c96c76a47cc",
+      "bytes": 2323135,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig08_isaac_motion.svg",
+      "sha256": "3ce34aeea8d18d7967201651d2d972c29de2b4e65a604d1be6565748955edb0f",
+      "bytes": 3439552,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig_private/Fig08_isaac_motion.png",
+      "sha256": "947e0bae6c60a929e61d6f4e71b9c9d0ea900f9d2dce4d8a7c2a63b1ffb09990",
+      "bytes": 2818977,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table01_dataset.csv",
+      "sha256": "7aebf1fdf30ab638d53ab4e321d4653252acf871ce6e1f94ce873b8442338b8f",
+      "bytes": 172,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table01_dataset.md",
+      "sha256": "978dd910ec4852ab3958c0d3788f403e4d3850a3e6d36163c311658f45465991",
+      "bytes": 371,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table02_planning_performance.csv",
+      "sha256": "36e24362347968b86d16101619682a1e38d878c10d6f11a8953866baeaac8db9",
+      "bytes": 231,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table02_planning_performance.md",
+      "sha256": "e6f3e5429296039742fe1a39928eeb3d91283cedf8c34aeac51f714509c44108",
+      "bytes": 466,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table03_optimization_quality.csv",
+      "sha256": "f883303235c7ea4a38dc597661f23922880da4004c3d960af1e998a19c54eded",
+      "bytes": 424,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table03_optimization_quality.md",
+      "sha256": "b1303f64b3cf8a8116595423ff9637164c43ab9cf4e66fcc7f4d8d889f487aae",
+      "bytes": 588,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table04_original_mesh_performance.csv",
+      "sha256": "a367fff9ddb6aa7da84aba6fdef4a9911d61cfca045e6bcf78362d1605694fe0",
+      "bytes": 217,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table04_original_mesh_performance.md",
+      "sha256": "af496a6e1395e6cc28c6d598280c6b1a7b36c9ab8da9f99224ea50e37986e5b6",
+      "bytes": 482,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table05_v42_simulation.csv",
+      "sha256": "527dce1090f79f51b57bcf2288178a600f38ecdec7bf3f78f74a44cbd17388ad",
+      "bytes": 379,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_submission_8fig/Table05_v42_simulation.md",
+      "sha256": "6a97e4030999f11dd1615f83030031906481d94e7518baef979cd5282e7e235c",
+      "bytes": 577,
+      "privacy": "PUBLIC"
+    }
+  ],
+  "combined_private_pdf_sha256": "2fd5f660e9c4bff4ec83478fd1a07a83d6ff7d8baafadb3666cb861f67c2cdea"
+}

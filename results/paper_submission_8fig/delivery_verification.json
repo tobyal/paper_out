@@ -1,0 +1,11 @@
+{
+  "status": "PASSED",
+  "date": "2026-12-04",
+  "mirrored_files": 152,
+  "local_and_server_sha256_equal": true,
+  "main_figures": 8,
+  "main_tables": 5,
+  "chapters": 5,
+  "historical_figures_preserved": 16,
+  "manifest_sha256": "0ed2c16108e0a3896d69400c1bd5d3356dc554ad116e64be30b47e7627e07d6f"
+}

@@ -2,7 +2,9 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
-最新论文图表：[paper_final_v3 图注与索引](results/paper_final_v3/FIGURE_INDEX.md)，对应 V4.2，保留前版风格与不受影响的图。共 13 组正文＋3 组备选，PDF/SVG/600 dpi PNG；公开 8 组标量/框架图，工业场景、构型及路径图在私有镜像交付。没有新增规划、训练或物理实验。
+最新投稿图表已冻结为 **8 张正文图＋5 张表**：[图号与中文图注](results/paper_submission_8fig/FIGURE_INDEX.md)、[正文表及数据来源](results/paper_submission_8fig/TABLE_INDEX.md)、[冻结记录](docs/PAPER_SUBMISSION_FREEZE.md)。按新版五章结构进入论文撰写，突出 TCP 有界尺度优化和网格间距/区间验证。PDF/SVG/600 dpi PNG 共24个格式文件，5组公开图、3组私有工业图；没有新增训练、规划、实验或CAD渲染。授权本机写作入口为 `../paper/ori/main.md`。
+
+原 [paper_final_v3 的16组完整图](results/paper_final_v3/FIGURE_INDEX.md)继续作为历史及补充证据保留，[补充资料索引](results/paper_submission_8fig/SUPPLEMENTARY_INDEX.md)提供原文件入口。
 
 研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)，Master、V2、V3 保留为历史参考，主线为 Industrial Nominal Simulation。
 

@@ -1,0 +1,47 @@
+{
+  "1": {
+    "name": "Table01_dataset",
+    "caption": "工业路径数据集统计",
+    "markdown": "| 机器人 | 程序目标点 | 常规工艺路径 | 工艺目标点 | 离散采样点 |\n| --- | --- | --- | --- | --- |\n| R11 | 452 | 57 | 184 | 1954 |\n| R12 | 191 | 24 | 84 | 1001 |\n| R21 | 437 | 57 | 184 | 1884 |\n| R22 | 192 | 24 | 83 | 957 |\n| 合计 | 1272 | 162 | 535 | 5796 |",
+    "sources": [
+      "data/processed/manifest.json"
+    ]
+  },
+  "2": {
+    "name": "Table02_planning_performance",
+    "caption": "全量运动学规划性能（V3 同批，152 条共同成功任务）",
+    "markdown": "| 方法 | 1 s | 2.5 s | 5 s | 10 s | 50 s | 共同成功 TTV 中位数/s |\n| --- | --- | --- | --- | --- | --- | --- |\n| 数值连续 IK | 0/162 | 15/162 | 91/162 | 124/162 | 159/162 | 4.422 |\n| 生成式规划 | 123/162 | 141/162 | 141/162 | 145/162 | 152/162 | 0.743 |",
+    "sources": [
+      "results/aggregate/v3/task_metrics.csv",
+      "results/aggregate/v4/v3_paired_first_solution.csv"
+    ]
+  },
+  "3": {
+    "name": "Table03_optimization_quality",
+    "caption": "优化路径质量（三方法共同成功的 44 次运行，任务级中位数）",
+    "markdown": "| 指标 | 基础法兰 LM | 常规 TCP LM | 有界 TCP LM |\n| --- | --- | --- | --- |\n| 最大 TCP 位置误差/mm | 0.01532 | 0.00736 | 0.00519 |\n| 最大 TCP 姿态误差/° | 0.00070 | 0.00209 | 0.00605 |\n| 最大相邻转轴变化/° | 0.3478 | 0.3708 | 0.2815 |\n| 最大相邻外轴变化/mm | 4.4163 | 4.6431 | 2.5518 |\n| 首次有效解时间/s | 0.2842 | 0.3695 | 0.6730 |",
+    "sources": [
+      "results/paper_final_v3/E3_common44_quality.csv",
+      "results/aggregate/v4/kinematic_tasks.csv"
+    ]
+  },
+  "4": {
+    "name": "Table04_original_mesh_performance",
+    "caption": "原网格配置性能（seed 1，计时不含新增间距修正及独立审计）",
+    "markdown": "| 原网格方法 | 通过数/33 | 共同成功 TTV 中位数/s |\n| --- | --- | --- |\n| 生成式规划＋事后检查 | 26/33 | — |\n| 生成式规划＋网格反馈 | 31/33 | 1.696 |\n| 数值候选＋网格反馈 | 31/33 | 2.402 |",
+    "sources": [
+      "results/paper_final_v3/E4_pass_rates.csv",
+      "results/paper_final_v3/E4_paired_runtime.csv",
+      "results/aggregate/v4/collision_tasks.csv"
+    ]
+  },
+  "5": {
+    "name": "Table05_v42_simulation",
+    "caption": "四条 V4.2 修正路径的 Isaac Sim 仿真验证",
+    "markdown": "| 工艺路径 | 加密命令状态数 | 最大位置误差/mm | 最大姿态误差/° | 加密路径源区间下界/mm |\n| --- | --- | --- | --- | --- |\n| R12_W002 | 12 | 0.002665 | 0.00005644 | 268.068 |\n| R12_W018 | 56 | 0.002837 | 0.00012196 | 104.585 |\n| R12_W019 | 26 | 0.002641 | 0.00011119 | 153.201 |\n| R22_W024 | 144 | 0.003726 | 0.00013209 | 110.374 |\n| 合计 | 238 | — | — | — |",
+    "sources": [
+      "results/aggregate/v42/simulation_results.csv",
+      "results/paper_final_v3/E5_simulation_checks.csv"
+    ]
+  }
+}

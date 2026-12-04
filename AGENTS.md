@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-04 submission freeze: the user adopted `docs/CppFlow_论文写作框架_V3_投稿精简版.md` and `docs/Codex_8张正文图最终修改Prompt.md`. The current paper is five chapters, exactly eight main figures and five tables, frozen under `results/paper_submission_8fig` and its private counterpart. Preserve the 16-group V3 set as supplementary evidence. Continue with manuscript writing; no new training, planning, experiments, geometry changes or automatic figure regeneration. See `docs/PAPER_SUBMISSION_FREEZE.md`. Private CAD derivatives and the local manuscript stay on authorized machines.
+
 2026-12-04 final-figure update: publish V4.2-compatible `paper_final_v3` / private counterpart using saved evidence only. Preserve V2 style and unaffected figures, distinguish original timing from cached-pool repairs, and keep actual collision controls. No new training, planning, algorithm experiments or physics replay; only exact saved-node rendering and figure verification are authorized by this latest figure request.
 
 2026-12-04 user update: conduct the focused V4.2 collision study described in `docs/V42_experiment_notes.md`, reusing V4.1 and the latest collision audit. Inspect the existing 33-task saved paths for source/display intersections, containment, interval motion and clearance; only replan necessary cases. No neural training or full 162-task rerun. Preserve V4.1 and decide the final collision version from actual evidence.
