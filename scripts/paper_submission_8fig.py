@@ -3,6 +3,7 @@
 Run in the existing planning environment. No training, planning, rendering of
 new robot states, or physics replay. All CAD panels use existing saved images.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -32,9 +33,9 @@ NAMES = ['industrial_scene_robot', 'planning_framework', 'budget_success',
          'clearance_sensitivity_repair', 'mesh_clearance_configuration', 'isaac_motion']
 TITLES = ['工业场景与七自由度机器人模型','融合工业约束的生成式路径规划框架',
           '计算预算与累计规划成功率','TCP 有界尺度优化消融','困难工艺路径的优化过程',
-          '几何间距敏感性及必要修正','网格反馈与间距修正的构型对照','Isaac Sim 工业机器人运动序列']
+          '几何间距敏感性及必要修正','几何间距约束下的机器人构型优化对比','Isaac Sim 工业机器人运动序列']
 SECTIONS = ['2.1–2.2','3.1','4.2','4.3','4.3','4.4','4.4','4.5']
-ORIGINS = ['M1(a,b) + M2(a)','M3','E2-1','E3-1','E3-2','E4-3','E4-2 + E4-4','E5-1']
+ORIGINS = ['M1(a,b) + M2(a)','M3','E2-1','E3-1','E3-2','E4-3','E4-4','E5-1']
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def source(p):
@@ -208,12 +209,12 @@ def clearance():
     SOURCES.update(v3.SOURCES);save(fig,6,action='annotation correction only')
 
 def configs():
-    original_dir=BASE_PRIVATE/'reused_frames/original';repair_dir=BASE_PRIVATE/'reused_frames/v42_comparison'
-    orig=frames(original_dir);repair=frames(repair_dir)
-    gaps={x['configuration']:x for x in read('results/paper_collision_audit/audit_summary.json')['published_configuration_summary']}
+    repair_dir=BASE_PRIVATE/'reused_frames/v42_comparison';repair=frames(repair_dir)
+    manifest=read(repair_dir/'render_manifest.json')
+    for scene in manifest['scenes']:
+        assert scene['mesh_arrays_before']==scene['mesh_arrays_after'] and scene['source_file_unchanged']
     fig,axes=plt.subplots(2,2,figsize=(175/25.4,129/25.4))
-    pairs=[([orig['R12_W005_'+v] for v in ['mesh_off','mesh_on']],original_dir),
-           ([repair['R12_W002_'+v] for v in ['V41','V42']],repair_dir)]
+    pairs=[([repair[task+'_'+v] for v in ['V41','V42']],repair_dir) for task in ['R12_W002','R22_W024']]
     checks=[]
     for row,(pair,directory) in enumerate(pairs):
         for field in ['camera_eye','camera_center','sample_index']:assert pair[0][field]==pair[1][field]
@@ -221,12 +222,21 @@ def configs():
             for field in ['target','T_C_B0','T_C_O','T_F_TCP']:assert np.array_equal(a[field],b[field])
         for col,f in enumerate(pair):
             check_frame(f,directory)
-            gap=gaps[f['key']]['source_surface_distance_mm'] if row==0 else f['source_surface_distance_mm']
-            title=(f'({chr(97+row*2+col)}) R12_W005: '+('mesh-off' if col==0 else 'mesh-on')+'\n'+f'Intersecting nodes: {174 if col==0 else 0}/174') if row==0 else (f'({chr(97+row*2+col)}) R12_W002: '+('original low-gap' if col==0 else 'clearance repair')+'\nSurface-separated reference node 1/12')
+            task=['R12_W002','R22_W024'][row];gap=f['source_surface_distance_mm']
+            assert f['sample_index']==0 and f['sample_count']==[12,131][row]
+            assert not f['highlighted_links'] and f['environment_colliding_states']==0
+            audit=ROOT/'results/v42'/('audit_flow' if col==0 else 'audit_repairs')/('flow_'+task)
+            assert sha(source(audit/'summary.json'))==f['fcl_audit_sha256']
+            with np.load(source(audit/'queries.npz')) as query,np.load(ROOT/f['source_npz']) as saved:
+                matches=np.flatnonzero(np.all(query['q']==saved['q'][f['sample_index']],axis=1));assert len(matches)>0
+                distance=float(query['distance_m'][matches[0],:21].min()*1000)
+                assert np.isclose(gap,distance,rtol=0,atol=1e-9)
+                assert not query['intersection'][matches[0],:21].any()
+            title=f'({chr(97+row*2+col)}) {task}: '+('before reselection' if col==0 else 'after reselection')+f'\n'+('V4.1 saved' if col==0 else 'V4.2 repaired')+f' | node 1/{f["sample_count"]}'
             v3.image_panel(axes[row,col],f,directory,title,gap)
             checks.append(dict(key=f['key'],node=f['sample_index']+1,total=f['sample_count'],node_gap_mm=gap,q_sha256=f['q_sha256'],source_npz=f['source_npz'],same_camera_and_reference=True))
-    fig.text(.025,.046,'Top: surface-intersection correction at node 88/174. Bottom: nominal clearance improvement.',fontsize=7.1)
-    fig.text(.025,.021,'Same car, target node and camera within each pair. Gaps use source meshes; gray TCP guides are annotations.',fontsize=6.9,color=GRAY)
+    fig.text(.025,.046,'20 mm nominal clearance: saved-pool candidate reselection at the same reference nodes.',fontsize=7.1)
+    fig.text(.025,.021,'Same car, target and camera per row. Source-mesh node gaps; all four configurations are surface-separated.',fontsize=6.9,color=GRAY)
     fig.subplots_adjust(left=.015,right=.985,bottom=.095,top=.92,wspace=.04,hspace=.28)
     CHECKS['configuration_pairs']=checks;SOURCES.update(v3.SOURCES);save(fig,7,True)
 
@@ -304,4 +314,28 @@ def main():
         subprocess.run(['pdftoppm','-scale-to','1600','-png','-singlefile',str(p),str(review/f'Fig{i:02d}')],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     print(json.dumps(dict(status='BUILT',figures=8,tables=5,source_files=len(SOURCES)),ensure_ascii=False))
 
-if __name__=='__main__':main()
+def update_figure7_only():
+    """Explicit focused revision; retain all other seven figures byte for byte."""
+    history=PRIVATE/'history/fig07_intersection_20261204'
+    baseline=json.loads((history/'FREEZE_MANIFEST.json').read_text(encoding='utf-8'))
+    record=json.loads((PRIVATE/'figure_sources.json').read_text(encoding='utf-8'))
+    assert baseline['status']=='FROZEN'
+    keep=[a for a in baseline['artifacts'] if '/Fig07_' not in a['path']]
+    for a in keep:assert sha(ROOT/a['path'])==a['sha256']
+    FIGURES.update(record['figures']);SOURCES.update(record['sources']);CHECKS.update(record['checks'])
+    configs()
+    for a in keep:assert sha(ROOT/a['path'])==a['sha256']
+    record.update(script_sha256=sha(__file__),figures=FIGURES,sources=SOURCES,checks=CHECKS,
+                  revision='Figure 7 clearance-only comparison',other_seven_figure_formats_unchanged=21)
+    write(PRIVATE/'figure_sources.json',record)
+    pdfs=[(PRIVATE if FIGURES[str(i)]['private'] else OUT)/(name(i)+'.pdf') for i in range(1,9)]
+    combined=PRIVATE/'PAPER_SUBMISSION_8_FIGURES_clearance_rev.pdf'
+    if combined.exists():combined.unlink()
+    subprocess.run(['pdfunite',*map(str,pdfs),str(combined)],check=True)
+    subprocess.run(['pdftoppm','-scale-to','1600','-png','-singlefile',str(pdfs[6]),str(PRIVATE/'review/Fig07')],check=True)
+    print(json.dumps(dict(status='BUILT',updated_figures=[7],unchanged_figure_formats=21,unchanged_tables=5),ensure_ascii=False))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--figure7-only',action='store_true')
+    args=parser.parse_args()
+    update_figure7_only() if args.figure7_only else main()

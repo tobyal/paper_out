@@ -22,3 +22,6 @@
 | 16 | E5_04b_R22_joint_comparison_optional（私有） | [PDF](../paper_final_v3_private/E5_04b_R22_joint_comparison_optional.pdf) · [SVG](../paper_final_v3_private/E5_04b_R22_joint_comparison_optional.svg) · [PNG](../paper_final_v3_private/E5_04b_R22_joint_comparison_optional.png) |
 
 [历史中文图注与来源](../paper_final_v3/FIGURE_INDEX.md)
+
+
+[历史图7：R12_W005 intersection与R12_W002间距修正对照](../paper_submission_8fig_private/history/fig07_intersection_20261204/Fig07_mesh_clearance_configuration.pdf)。本轮正文图7已改为R12_W002/R22_W024的间距约束构型重选，原相交实验数据和该旧图完整保留。

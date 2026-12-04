@@ -56,6 +56,8 @@ def main():
         index=['# 8 张正文图：图号、中文图注与数据来源','',
                '状态：FROZEN，2026-12-04。五章结构，8 张正文图、5 张正文表。图表身份以 FREEZE_MANIFEST.json 为准；后续进入论文文字撰写，不自动更换数据或路径版本。', '',
                '| 图号 | 图名 | 所属节 | 原图 | 处理 | 格式 |','|---|---|---|---|---|---|']
+        if freeze.get('combined_private_pdf_path'):
+            index[4:4]=[f'[当前8图合订本（私有）]({relative(ROOT/freeze["combined_private_pdf_path"],base)})','']
         for i in range(1,9):
             f=record['figures'][str(i)];folder=PAPER/'figures' if local else (PRIVATE if f['private'] else OUT)
             formats=' · '.join(f'[{ext.upper()}]({relative(folder/(f["name"]+"."+ext),base)})' for ext in ['pdf','svg','png'])
@@ -89,6 +91,9 @@ def main():
         contents += ['',f'[历史中文图注与来源]({relative(ROOT/"results/paper_final_v3/FIGURE_INDEX.md",folder)})','']
         if backup and folder!=OUT:contents.append(f'[原正文备份]({relative(backup,folder)})')
         if folder!=OUT and (PAPER/'main_GPT.pdf').exists():contents.append(f'[原47页 main_GPT.pdf]({relative(PAPER/"main_GPT.pdf",folder)})（历史参考；不作为新版正文PDF）。')
+        previous=PRIVATE/'history/fig07_intersection_20261204/Fig07_mesh_clearance_configuration.pdf'
+        if previous.exists():
+            contents += ['',f'[历史图7：R12_W005 intersection与R12_W002间距修正对照]({relative(previous,folder)})。本轮正文图7已改为R12_W002/R22_W024的间距约束构型重选，原相交实验数据和该旧图完整保留。']
         (folder/filename).write_text('\n'.join(contents)+'\n',encoding='utf-8')
     shutil.copy2(PAPER/'FIGURE_INDEX.md',PAPER/'figures/figure_mapping.md')
     # Rewrite copied mapping links relative to its nested location.

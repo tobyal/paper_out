@@ -2,6 +2,8 @@
 
 状态：FROZEN，2026-12-04。五章结构，8 张正文图、5 张正文表。图表身份以 FREEZE_MANIFEST.json 为准；后续进入论文文字撰写，不自动更换数据或路径版本。
 
+[当前8图合订本（私有）](../paper_submission_8fig_private/PAPER_SUBMISSION_8_FIGURES_clearance_rev.pdf)
+
 | 图号 | 图名 | 所属节 | 原图 | 处理 | 格式 |
 |---|---|---|---|---|---|
 | 图1 | 工业场景与七自由度机器人模型 | 2.1–2.2 | M1(a,b) + M2(a) | 复用素材合并/精简 | [PDF](../paper_submission_8fig_private/Fig01_industrial_scene_robot.pdf) · [SVG](../paper_submission_8fig_private/Fig01_industrial_scene_robot.svg) · [PNG](../paper_submission_8fig_private/Fig01_industrial_scene_robot.png) |
@@ -10,7 +12,7 @@
 | 图4 | TCP 有界尺度优化消融 | 4.3 | E3-1 | 原样复用 | [PDF](Fig04_optimization_ablation.pdf) · [SVG](Fig04_optimization_ablation.svg) · [PNG](Fig04_optimization_ablation.png) |
 | 图5 | 困难工艺路径的优化过程 | 4.3 | E3-2 | 复用素材合并/精简 | [PDF](Fig05_difficult_path_optimization.pdf) · [SVG](Fig05_difficult_path_optimization.svg) · [PNG](Fig05_difficult_path_optimization.png) |
 | 图6 | 几何间距敏感性及必要修正 | 4.4 | E4-3 | 仅修正标注 | [PDF](Fig06_clearance_sensitivity_repair.pdf) · [SVG](Fig06_clearance_sensitivity_repair.svg) · [PNG](Fig06_clearance_sensitivity_repair.png) |
-| 图7 | 网格反馈与间距修正的构型对照 | 4.4 | E4-2 + E4-4 | 复用素材合并/精简 | [PDF](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.pdf) · [SVG](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.svg) · [PNG](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.png) |
+| 图7 | 几何间距约束下的机器人构型优化对比 | 4.4 | E4-4 | 复用素材合并/精简 | [PDF](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.pdf) · [SVG](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.svg) · [PNG](../paper_submission_8fig_private/Fig07_mesh_clearance_configuration.png) |
 | 图8 | Isaac Sim 工业机器人运动序列 | 4.5 | E5-1 | 原样复用 | [PDF](../paper_submission_8fig_private/Fig08_isaac_motion.pdf) · [SVG](../paper_submission_8fig_private/Fig08_isaac_motion.svg) · [PNG](../paper_submission_8fig_private/Fig08_isaac_motion.png) |
 
 图1、图7、图8含私有工业派生图；仅留在授权本机与服务器。所有 PNG 为 600 dpi 成品画布，CAD 原帧分辨率保持原样。
@@ -72,15 +74,17 @@
 - [results/aggregate/v42/necessary_repairs.csv](../aggregate/v42/necessary_repairs.csv)
 - [results/aggregate/v42/final_selection.csv](../aggregate/v42/final_selection.csv)
 
-## 图7：网格反馈与间距修正的构型对照
+## 图7：几何间距约束下的机器人构型优化对比
 
-**中文图注：** 网格反馈与间距修正的实际构型对照。第一行展示 R12_W005 原 mesh-off/on 的第 88/174 个参考节点；红色 link_4 为真实相交连杆，原路径相交节点数由 174/174 降为 0/174，右图节点源表面距离为 113.33 mm。第二行展示 R12_W002 原低间距路径及修正路径的第 1/12 个参考节点，两者均未检出表面相交，节点源表面距离由 15.33 mm 提高至 279.63 mm。每行使用相同车身、目标、名义模型、参考节点与相机，构型均来自实际保存关节路径。图内间距来自源网格查询，不是二维图像测距；灰色 TCP 偏移线为注释。
+**中文图注：** 几何间距约束下的机器人构型优化对比。左列为原保存构型，右列为 V4.2 在 20 mm 名义几何间距约束下复用候选池重选后的构型。（a、b）R12_W002 的第 1/12 个参考节点，源表面距离由 15.33 mm 提高至 279.63 mm；（c、d）R22_W024 的第 1/131 个参考节点，由 10.10 mm 提高至 130.06 mm。每行保持相同参考路径、TCP 目标、节点、车身模型及相机，构型来自实际保存关节路径。四个构型均未检出源表面相交，旧构型属于间距不足。标注为展示节点的源网格距离；R22 修正后全路径最小采样距离 120.818 mm 与该节点距离不同。灰色 TCP 偏移线为注释，不代表实体喷枪。
 
 **数据及素材来源：**
-- [results/paper_final_v3_private/reused_frames/original/render_manifest.json](../paper_final_v3_private/reused_frames/original/render_manifest.json)
 - [results/paper_final_v3_private/reused_frames/v42_comparison/render_manifest.json](../paper_final_v3_private/reused_frames/v42_comparison/render_manifest.json)
-- [results/paper_collision_audit/audit_summary.json](../paper_collision_audit/audit_summary.json)
 - [results/v42/render_compare/render_manifest.json](../v42/render_compare/render_manifest.json)
+- [results/v42/audit_flow/flow_R12_W002/queries.npz](../v42/audit_flow/flow_R12_W002/queries.npz)
+- [results/v42/audit_flow/flow_R22_W024/queries.npz](../v42/audit_flow/flow_R22_W024/queries.npz)
+- [results/v42/audit_repairs/flow_R12_W002/queries.npz](../v42/audit_repairs/flow_R12_W002/queries.npz)
+- [results/v42/audit_repairs/flow_R22_W024/queries.npz](../v42/audit_repairs/flow_R22_W024/queries.npz)
 
 ## 图8：Isaac Sim 工业机器人运动序列
 

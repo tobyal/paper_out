@@ -24,8 +24,8 @@
     "sources": ["results/aggregate/v42/clearance_sensitivity.csv", "results/aggregate/v42/necessary_repairs.csv", "results/aggregate/v42/final_selection.csv"]
   },
   "7": {
-    "caption": "网格反馈与间距修正的实际构型对照。第一行展示 R12_W005 原 mesh-off/on 的第 88/174 个参考节点；红色 link_4 为真实相交连杆，原路径相交节点数由 174/174 降为 0/174，右图节点源表面距离为 113.33 mm。第二行展示 R12_W002 原低间距路径及修正路径的第 1/12 个参考节点，两者均未检出表面相交，节点源表面距离由 15.33 mm 提高至 279.63 mm。每行使用相同车身、目标、名义模型、参考节点与相机，构型均来自实际保存关节路径。图内间距来自源网格查询，不是二维图像测距；灰色 TCP 偏移线为注释。",
-    "sources": ["results/paper_final_v3_private/reused_frames/original/render_manifest.json", "results/paper_final_v3_private/reused_frames/v42_comparison/render_manifest.json", "results/paper_collision_audit/audit_summary.json", "results/v42/render_compare/render_manifest.json"]
+    "caption": "几何间距约束下的机器人构型优化对比。左列为原保存构型，右列为 V4.2 在 20 mm 名义几何间距约束下复用候选池重选后的构型。（a、b）R12_W002 的第 1/12 个参考节点，源表面距离由 15.33 mm 提高至 279.63 mm；（c、d）R22_W024 的第 1/131 个参考节点，由 10.10 mm 提高至 130.06 mm。每行保持相同参考路径、TCP 目标、节点、车身模型及相机，构型来自实际保存关节路径。四个构型均未检出源表面相交，旧构型属于间距不足。标注为展示节点的源网格距离；R22 修正后全路径最小采样距离 120.818 mm 与该节点距离不同。灰色 TCP 偏移线为注释，不代表实体喷枪。",
+    "sources": ["results/paper_final_v3_private/reused_frames/v42_comparison/render_manifest.json", "results/v42/render_compare/render_manifest.json", "results/v42/audit_flow/flow_R12_W002/queries.npz", "results/v42/audit_flow/flow_R22_W024/queries.npz", "results/v42/audit_repairs/flow_R12_W002/queries.npz", "results/v42/audit_repairs/flow_R22_W024/queries.npz"]
   },
   "8": {
     "caption": "Isaac Sim 中的代表性运动学构型序列。上行保留 R11_W002 历史有效路径的 418 个加密命令状态，展示第 1、210、418 个状态；下行使用 R22_W024 的 V4.2 修正路径，共 144 个状态，展示第 1、73、144 个状态。每行固定相机，节点索引不表示生产时间。R22 三个展示节点的源表面距离分别为 130.06、121.30、128.73 mm；车身截图为显示 LOD，间距证据来自独立源网格。R11 属于历史回放，不混算为四条 V4.2 新路径的统一验证批次。",

@@ -9,13 +9,13 @@
   "byte_identical_reused_formats": 6,
   "visual_PDF_pages_reviewed": 8,
   "original_v3_formats_preserved": 48,
-  "source_files_unchanged": 261,
+  "source_files_unchanged": 274,
   "new_training": 0,
   "new_planning": 0,
   "new_experiments": 0,
   "new_CAD_renders": 0,
-  "source_script_sha256": "98f560d4c121e0ef6ff1518f0bb4a0a922d9550150186e676ae35acd5fefcc1c",
-  "caption_sha256": "bdd09fbc1cc0eff647ca25f990ed19b238a338cf203ab6ad7b9d961528d6a073",
+  "source_script_sha256": "c93b440841efcb1c86e2c69d4e772b4ab2181474d9ec03218d94023002cd0596",
+  "caption_sha256": "95b4629016536cb180ff7e3f3236773e80c66f47d887bda45b09bf0a7a42f97e",
   "next_stage": "Manuscript drafting under the five-chapter framework",
   "artifacts": [
     {
@@ -128,20 +128,20 @@
     },
     {
       "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.pdf",
-      "sha256": "50664aa584999a8c5a796624ba2413373a605c5e239e803d7a39d1bbd50b1bba",
-      "bytes": 2049578,
+      "sha256": "264fbebbd693b65fd49cb8bd71f7e262c065abd83d9b82d39a5f8908291c7b29",
+      "bytes": 1697336,
       "privacy": "PRIVATE"
     },
     {
       "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.svg",
-      "sha256": "a29b51a70e440c1506bdc56474448e050d36c0e75f956618f76916825a36bf7a",
-      "bytes": 3074516,
+      "sha256": "c5867dc472586fc8360f3c00589b2b809983406e4422abe727ce45989235e184",
+      "bytes": 2488403,
       "privacy": "PRIVATE"
     },
     {
       "path": "results/paper_submission_8fig_private/Fig07_mesh_clearance_configuration.png",
-      "sha256": "cde92ca1f355b7a52aae57cf7172b8e2d6384ecd9744281ab9ef49ac5316f5e6",
-      "bytes": 2622089,
+      "sha256": "4d0ebaeed90b86e6734fdc5081b74df83ef2f624c7adf71a24d0bc712b8e8a3f",
+      "bytes": 2222733,
       "privacy": "PRIVATE"
     },
     {
@@ -223,5 +223,10 @@
       "privacy": "PUBLIC"
     }
   ],
-  "combined_private_pdf_sha256": "2fd5f660e9c4bff4ec83478fd1a07a83d6ff7d8baafadb3666cb861f67c2cdea"
+  "combined_private_pdf_sha256": "4e5db2bdd37cd2de14b7811213cfd9e3baa72633062eef58f990d47dc4789c77",
+  "combined_private_pdf_path": "results/paper_submission_8fig_private/PAPER_SUBMISSION_8_FIGURES_clearance_rev.pdf",
+  "revision": "Figure 7 clearance-only comparison",
+  "other_seven_formats_unchanged": 21,
+  "previous_figure7_preserved": true,
+  "previous_freeze_sha256": "de678356b0039b758744dd4ddd35d078e63a86c1dff460048aedbb1665e815b4"
 }

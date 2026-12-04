@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-04 Figure 7 refinement: current main Figure 7 is a 2x2 clearance-only comparison of R12_W002 and R22_W024 before/after saved-pool reselection (reference node 1/12 and 1/131). Source node distances are 15.33→279.63 mm and 10.10→130.06 mm. Keep the other seven figures unchanged. Focus manuscript discussion on clearance constraints, candidate reselection and interval validation; preserve basic mesh-feedback/intersection evidence in history. No new experiments/planning/rendering.
+
 2026-12-04 submission freeze: the user adopted `docs/CppFlow_论文写作框架_V3_投稿精简版.md` and `docs/Codex_8张正文图最终修改Prompt.md`. The current paper is five chapters, exactly eight main figures and five tables, frozen under `results/paper_submission_8fig` and its private counterpart. Preserve the 16-group V3 set as supplementary evidence. Continue with manuscript writing; no new training, planning, experiments, geometry changes or automatic figure regeneration. See `docs/PAPER_SUBMISSION_FREEZE.md`. Private CAD derivatives and the local manuscript stay on authorized machines.
 
 2026-12-04 final-figure update: publish V4.2-compatible `paper_final_v3` / private counterpart using saved evidence only. Preserve V2 style and unaffected figures, distinguish original timing from cached-pool repairs, and keep actual collision controls. No new training, planning, algorithm experiments or physics replay; only exact saved-node rendering and figure verification are authorized by this latest figure request.
