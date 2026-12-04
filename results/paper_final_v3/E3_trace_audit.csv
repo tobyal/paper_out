@@ -1,0 +1,4 @@
+﻿method,raw_observations,shown_observations,first_success_s,final_observation_s
+Flange LM,2784,2784,,50.01008595712483
+TCP LM,1805,1805,,50.005436515435576
+TCP + bounded SO3 LM,17,16,1.2762073911726475,1.277506873011589

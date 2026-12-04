@@ -1,0 +1,342 @@
+{
+  "status": "PASSED",
+  "figure_groups": 16,
+  "main_groups": 13,
+  "optional_groups": 3,
+  "figure_format_files": 48,
+  "public_groups": 8,
+  "private_groups": 8,
+  "png_dpi": 600,
+  "byte_identical_reused_formats": 24,
+  "unchanged_v2_formats": 21,
+  "reused_collision_audit_M1_formats": 3,
+  "unchanged_old_scalar_tables": 8,
+  "frozen_source_files": 287,
+  "frozen_algorithm_and_baseline_plotting_scripts": [
+    "scripts/paper_final_v2.py",
+    "scripts/paper_final_v2_data.py",
+    "scripts/final_paper_diagrams.py",
+    "scripts/final_paper_experiments.py",
+    "scripts/v42_replan.py",
+    "scripts/v42_common.py",
+    "scripts/v42_audit.py",
+    "scripts/v42_containment.py",
+    "scripts/v42_resolve_containment.py",
+    "scripts/prepare_dense_replay.py",
+    "scripts/isaac_validate_robot.py",
+    "src/industrial_cppflow/clearance_scene.py",
+    "src/industrial_cppflow/upstream_adapter.py",
+    "src/industrial_cppflow/stable_lm.py",
+    "src/industrial_cppflow/tcp_optimization.py"
+  ],
+  "checked_saved_node_frames": 32,
+  "new_rendered_saved_nodes": 3,
+  "new_render_indices": [
+    0,
+    72,
+    143
+  ],
+  "sequence_dense_states": {
+    "R11_W002_reused": 418,
+    "R22_W024_V42": 144
+  },
+  "E5_2_new_replay_curves": 4,
+  "E5_2_new_replay_states": 238,
+  "source_mesh_arrays_unchanged": true,
+  "source_USD_files_unchanged": true,
+  "new_planning_runs": 0,
+  "new_training_runs": 0,
+  "new_algorithm_experiments": 0,
+  "new_physics_replays": 0,
+  "scope": "Frozen V3/V4.1 experiments and V4.2 geometry repairs; nominal geometry only; source/LOD, saved-node/whole-path distances and incremental/original times kept separate",
+  "artifacts": [
+    {
+      "path": "results/paper_final_v3_private/M2_seven_dof_frames.pdf",
+      "sha256": "f2796e2cb3a40a90c78820d0db9e1442580c16cb9360b95bf012c244bc4a5bec",
+      "bytes": 489466,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/M2_seven_dof_frames.svg",
+      "sha256": "f3625ba511d5cc425f0f2805399885a84b2a5ac4c820c110c95350737124833f",
+      "bytes": 716966,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/M2_seven_dof_frames.png",
+      "sha256": "f2e235c3f6eb5eb107c97a578dc5a6ea53b99a3d53e8374f94b70572473c3378",
+      "bytes": 859700,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3/E2_01_budget_success.pdf",
+      "sha256": "dd378c3387c2cac1e097623292f0b28ae4099e6b248c590dd104fa19c934e041",
+      "bytes": 17708,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E2_01_budget_success.svg",
+      "sha256": "7b45f211f1b86b05aad511e6fd8542dcf9a779d6787dc922ef95e16a0508f5fd",
+      "bytes": 35684,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E2_01_budget_success.png",
+      "sha256": "ab421ae82ff35eed3f19e32234c9663d82a21225021d9c74fa17c4833c4e5104",
+      "bytes": 247297,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E2_02_paired_runtime.pdf",
+      "sha256": "e46bc4a5fdaed5842e883bc10d62670d35d135ef0c5e9a16d0defc77ebdc5b4e",
+      "bytes": 16356,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E2_02_paired_runtime.svg",
+      "sha256": "729fbdad8c7cfa994e23bfac323eb80fdf5515646a21417265304ca5d4c12791",
+      "bytes": 46048,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E2_02_paired_runtime.png",
+      "sha256": "b154b5a194f8c6203337afc28861f3c7767f4b5e5195fd0b05efd73ca54837b4",
+      "bytes": 245954,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_01_optimization_ablation.pdf",
+      "sha256": "b6f147903913199b78a461b47a90b9442a97c88366d0a3600edfc2e719036978",
+      "bytes": 25330,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_01_optimization_ablation.svg",
+      "sha256": "4e435178dea591edb51d645efb80a360510069c7141aa0f7f708f8a2a9bec848",
+      "bytes": 85198,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_01_optimization_ablation.png",
+      "sha256": "0dd2ed2a3457210814cfed84dc4cddca13c7b3d10b70776f212ce8382a9cdf17",
+      "bytes": 227843,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_02_W004_optimization_trace.pdf",
+      "sha256": "a96846625089a04f6b87c7a0d6356afe48ed0c57d33d40466b42057caf261315",
+      "bytes": 177313,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_02_W004_optimization_trace.svg",
+      "sha256": "aed33b2318f8ff073e50f53f571c00bebe7e888cfab90fe7df0614d47fb13305",
+      "bytes": 2359933,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E3_02_W004_optimization_trace.png",
+      "sha256": "1441714b40587b8ce3592ef19bc7e3797af17ed207feca9ccbd4889fb4dc1f8a",
+      "bytes": 1019438,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_01_mesh_performance.pdf",
+      "sha256": "8f8ce5fdf973a6c1418c472ea16091d58309f87786c4d94330e193185b8b9615",
+      "bytes": 27906,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_01_mesh_performance.svg",
+      "sha256": "3aab0284d6dabcef4667ea726ec01d3eb95866380c1848ee70a9862c7adfde31",
+      "bytes": 97087,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_01_mesh_performance.png",
+      "sha256": "1dec2bbffde2c3a3e7d1af4cf3a54386078b5823088dc312e87f47292a14efbc",
+      "bytes": 298907,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04_joint_path_optional.pdf",
+      "sha256": "586b024a33a61f5e398ce5a491858dd23f3be9d553ac8fe2e48e8a32becee3d3",
+      "bytes": 27880,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04_joint_path_optional.svg",
+      "sha256": "3058e86683023edc020d58736ae7c7e12a5782728397f3d299a1f818053ede98",
+      "bytes": 51494,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04_joint_path_optional.png",
+      "sha256": "ea3730a5d6dcababeed675304068848a6da7453b36119b01e69cecb15768495d",
+      "bytes": 561808,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/M1_station_single_robot_path.pdf",
+      "sha256": "e32cc9734558ed571ab9392dda701e64800762276fefd19c2a3ad3e7ee14e4b6",
+      "bytes": 2544659,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/M1_station_single_robot_path.svg",
+      "sha256": "c63ee9413c015a65036fe44159add86c391871095e3ce5d377e425dc4e92fcd2",
+      "bytes": 4257279,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/M1_station_single_robot_path.png",
+      "sha256": "004a19463abe373588bfb6384121d6a33cd09e8e2831c05d6ca1f75cfec01ceb",
+      "bytes": 3292563,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3/M3_planning_framework.pdf",
+      "sha256": "92c371838fcc3598085291d66554a963c1b32fbbd4e18f18fc920a0113d56fc7",
+      "bytes": 30314,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/M3_planning_framework.svg",
+      "sha256": "8b3de13f74b41c0660134e78cf64fade625e31f06e53f4566c727ca7b5bb6994",
+      "bytes": 27474,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/M3_planning_framework.png",
+      "sha256": "ae9be9649b613a81da690bc4f76b64c8dfe633417fcfdf3e5c3e9ac27805daab",
+      "bytes": 1421314,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_03_clearance_sensitivity.pdf",
+      "sha256": "c72c40efa7ea766ae641bc9219a06b4b33b4b91becdd17bcfb7cb1e67c18ab38",
+      "bytes": 18208,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_03_clearance_sensitivity.svg",
+      "sha256": "446da167527b67c74f4d2e5674004f76ecd248762d992dee03434f618f670547",
+      "bytes": 26943,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E4_03_clearance_sensitivity.png",
+      "sha256": "50fb103f3b93f374a65c7170d52695b4391a88831260d9bf7d7b0fba893054ae",
+      "bytes": 398736,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_02_mesh_configuration_cases.pdf",
+      "sha256": "3b3c94d02ed8480d031a77c87d584440b637a96ca3be581bb2cd586183b97bb0",
+      "bytes": 3012433,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_02_mesh_configuration_cases.svg",
+      "sha256": "3b204d811f00a87940992efbe3b765be81fa7a2e80ab9061a223f4795efbc5d2",
+      "bytes": 4471124,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_02_mesh_configuration_cases.png",
+      "sha256": "a2d019f0f23cd0130543b08fbb836c4ef1e135e4425cb56683eafe3ade55bd83",
+      "bytes": 3876179,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_04_clearance_configuration_cases.pdf",
+      "sha256": "36b39cd3dd8657e166c992a0590f1bce9a4e8307c7cecd08c8699d718e300cf9",
+      "bytes": 2187147,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_04_clearance_configuration_cases.svg",
+      "sha256": "7624c196bcd3d46a16737309c707b56d332151204a3b2b77f01a93e2606e3914",
+      "bytes": 3187121,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E4_04_clearance_configuration_cases.png",
+      "sha256": "d858c13d103f691433cd3c470226370b1a686ad5483d77e4be3f5873d731cc6c",
+      "bytes": 2872012,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_01_isaac_motion.pdf",
+      "sha256": "3bd5f8b0ce68d50824ef8c1297f2e01004d64d4fdbad0331b3388c96c76a47cc",
+      "bytes": 2323135,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_01_isaac_motion.svg",
+      "sha256": "3ce34aeea8d18d7967201651d2d972c29de2b4e65a604d1be6565748955edb0f",
+      "bytes": 3439552,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_01_isaac_motion.png",
+      "sha256": "947e0bae6c60a929e61d6f4e71b9c9d0ea900f9d2dce4d8a7c2a63b1ffb09990",
+      "bytes": 2818977,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3/E5_02_isaac_errors.pdf",
+      "sha256": "e9f72aed4f5127d5ced363f7f3381bc541e0868329d060b3ef5327f6cdc28bf6",
+      "bytes": 19155,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E5_02_isaac_errors.svg",
+      "sha256": "7418cace45bd6afffd285b040dfe2265d8d5134918853aa41ada2d4f9cf99f47",
+      "bytes": 44407,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3/E5_02_isaac_errors.png",
+      "sha256": "67ed928981fd0fd0a25748c57fe15657da193149e4eaa1e8257e6c2f2d00dc15",
+      "bytes": 534137,
+      "privacy": "PUBLIC"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_03_tcp_paths_optional.pdf",
+      "sha256": "6a23ef116296ab2e67692ed757a3fd9247a763f3c52b9f3ffd808f3172045d96",
+      "bytes": 18035,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_03_tcp_paths_optional.svg",
+      "sha256": "bdcb4444438043e7738c45dc591bb4af8e16941d86f0e6a3ef66bfa343b8a2a7",
+      "bytes": 25301,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_03_tcp_paths_optional.png",
+      "sha256": "e41d1b0a803b81e05d590df0c63dddb5e52b7455abf2c1fb87dd438da1cf1b22",
+      "bytes": 706128,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04b_R22_joint_comparison_optional.pdf",
+      "sha256": "86c00a6e9dd818033bceeaf08eeb0511c501d85d8467ec29fd77a9d2511f4330",
+      "bytes": 25556,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04b_R22_joint_comparison_optional.svg",
+      "sha256": "21c892e2a77b18bc26d70bf4943e9622d911d13a283555cd3dda47cc42b6aedd",
+      "bytes": 46285,
+      "privacy": "PRIVATE"
+    },
+    {
+      "path": "results/paper_final_v3_private/E5_04b_R22_joint_comparison_optional.png",
+      "sha256": "1f2e6c3e9c6822b737f423c27fbcf2f5c2c4b321fd5c3e360aadcc9566b37f88",
+      "bytes": 513320,
+      "privacy": "PRIVATE"
+    }
+  ]
+}
