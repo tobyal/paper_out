@@ -25,7 +25,7 @@ from industrial_cppflow.geometry import angular_distance,tool_poses
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--output',type=Path,required=True)
 p.add_argument('--gpu',type=int,default=0)
-p.add_argument('--view',choices=['opposite','top'],required=True)
+p.add_argument('--view',choices=['opposite','top','robot-side'],required=True)
 args=p.parse_args();out=args.output.resolve()
 if out.exists():raise FileExistsError('Preserve previous attempts: '+str(out))
 out.mkdir(parents=True)
@@ -158,7 +158,8 @@ try:
         direction=np.array([1.2,1.8,1.4]) if group['task'].startswith('R1') else np.array([1.2,-1.8,1.4])
         if group['kind']=='kinematics':direction=np.array([1.6,1.8,1.1])
         if args.view=='opposite':direction[:2]*=-1;direction[2]=1.2
-        else:direction=np.array([.001,0.,1.])
+        elif args.view=='top':direction=np.array([.001,0.,1.])
+        else:direction=np.array([-1.65,-1.25,2.25])
         direction/=np.linalg.norm(direction)
         right=np.cross(-direction,np.array([0,0,1.]));right/=np.linalg.norm(right)
         up=np.cross(direction,right)
