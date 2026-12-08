@@ -28,12 +28,15 @@ def verify_reference(reference,path,task):
     data=verify_path(path,task);ref=load(reference);report=read(reference.parent/'dense_validation.json')
     assert report['source_sha256']==sha(path)
     target=tool_poses(data['target'],data['T_F_TCP']);expected=[];expected_q=[]
+    source_q=data['q'].astype(np.float64) if report.get('interpolation_precision')=='float64' else data['q']
     for i,t in ref['sample_mapping']:
         i=int(i)
         expected.append(np.r_[target[i,:3]*(1-t)+target[i+1,:3]*t,slerp(target[i,3:],target[i+1,3:],t)])
-        expected_q.append(data['q'][i]*(1-t)+data['q'][i+1]*t)
+        expected_q.append(source_q[i]*(1-t)+source_q[i+1]*t)
     same_pose(ref['nominal_tcp_target'],np.array(expected))
-    assert np.array_equal(ref['q'],np.array(expected_q))
+    expected_q=np.array(expected_q)
+    if report.get('command_precision')=='float32':expected_q=expected_q.astype(np.float32)
+    assert np.array_equal(ref['q'],expected_q)
     return ref
 
 for row in manifest['selection']:

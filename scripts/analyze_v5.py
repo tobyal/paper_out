@@ -47,6 +47,11 @@ def main():
         for run in all_runs:
             s=run['sim'];ss=run['selection'];assert sha(ROOT/ss['path'])==ss['sha256']
             m=maybe((ROOT/ss['path']).parent/'metrics.json')
+            run['command_step_passed']=False;rail_step=None;joint_step=None
+            if run['validation'].get('dense_reference'):
+                commands=load(ROOT/run['validation']['dense_reference'])['q'].astype(np.float64)
+                delta=np.abs(np.diff(commands,axis=0));rail_step=float(delta[:,0].max()*1000);joint_step=float(np.rad2deg(delta[:,1:]).max())
+                run['command_step_passed']=rail_step<=2+1e-9 and joint_step<=.5+1e-10
             flags=[]
             if m.get('timesteps_without_pose_candidate',0):flags.append('pose_candidate_shortage')
             if m.get('timesteps_without_clear_candidate',0):flags.append('clear_candidate_shortage')
@@ -57,6 +62,7 @@ def main():
             if ss['surface_online_passed'] and not run['geometry']:flags.append(run['validation'].get('status','independent_geometry_pending'))
             if run['validation'].get('dense_pose_status')=='FAILED':flags.append('dense_reference_TCP')
             if s and s.get('status')!='PASSED':flags.append('Isaac_TCP')
+            if rail_step is not None and not run['command_step_passed']:flags.append('command_step_quantization')
             diagnostics.append(dict(task=task,version=run['version'],selection_kind=ss['kind'],failure_flags=';'.join(flags),
                 reason=m.get('reason',''),missing_pose_nodes=m.get('timesteps_without_pose_candidate'),missing_clear_nodes=m.get('timesteps_without_clear_candidate'),
                 position_max_mm=m.get('pos_err_mm',{}).get('max'),rotation_max_deg=m.get('rot_err_deg',{}).get('max'),
@@ -67,13 +73,15 @@ def main():
                 independent_geometry_passed=run['geometry'],dense_target_passed=run['validation'].get('dense_pose_status')=='PASSED',initial_seconds=ss['initial_seconds'],
                 cached_reselection_seconds=0 if ss['kind']=='dense_target_TCP_refinement' else ss['reselection_new_seconds'],
                 dense_refinement_seconds=ss['reselection_new_seconds'] if ss['kind']=='dense_target_TCP_refinement' else 0,
+                command_step_passed=run['command_step_passed'],command_rail_step_mm=rail_step,command_joint_step_deg=joint_step,
+                command_resampling_seconds=ss.get('command_resampling_seconds',0),
                 simulated=bool(s),simulation_passed=s.get('status')=='PASSED',
                 dense_states=s.get('sample_count'),tcp_position_max_mm=s.get('position_max_mm'),tcp_rotation_max_deg=s.get('rotation_max_deg'),path_sha256=ss['sha256']))
             if s:
                 assert sha(run['simfile'].parent/'measurements.npz')==s['measurement_sha256']
                 simulations.append(dict(task=task,version=run['version'],states=s['sample_count'],passed=s['status']=='PASSED',position_max_mm=s['position_max_mm'],rotation_max_deg=s['rotation_max_deg'],
                     fk_position_max_mm=s['fk_position_max_mm'],fk_rotation_max_deg=s['fk_rotation_max_deg'],reference_sha256=s['reference_sha256'],measurement_sha256=s['measurement_sha256']))
-        chosen=next((run for run in all_runs if run['geometry'] and run['validation'].get('dense_pose_status')=='PASSED' and run['sim'].get('status')=='PASSED'),None)
+        chosen=next((run for run in all_runs if run['geometry'] and run['command_step_passed'] and run['validation'].get('dense_pose_status')=='PASSED' and run['sim'].get('status')=='PASSED'),None)
         family=None
         if chosen:
             cfg={} if chosen['version']=='primary' else read(OUT/'supplements'/chosen['version']/'config.json')
@@ -88,8 +96,9 @@ def main():
             ref=ROOT/chosen['validation']['dense_reference'];measure=chosen['simfile'].parent/'measurements.npz';d=load(ref);meas=load(measure)
             assert sha(ref)==chosen['sim']['reference_sha256'] and np.array_equal(d['q'],meas['q'])
             assert sha(ROOT/chosen['selection']['path'])==chosen['selection']['sha256']
-            assert np.max(np.abs(np.diff(d['q'][:,0])))*1000<=2+1e-5
-            assert np.max(np.abs(np.diff(d['q'][:,1:],axis=0)))*180/np.pi<=.5+1e-5
+            commands=d['q'].astype(np.float64)
+            assert np.max(np.abs(np.diff(commands[:,0])))*1000<=2+1e-9
+            assert np.max(np.abs(np.diff(commands[:,1:],axis=0)))*180/np.pi<=.5+1e-10
             final_manifest.append(dict(task=task,version=chosen['version'],candidate_source=family,path=chosen['selection']['path'],path_sha256=chosen['selection']['sha256'],
                 dense_reference=str(ref.relative_to(ROOT)),reference_sha256=sha(ref),measurements=str(measure.relative_to(ROOT)),measurement_sha256=sha(measure),
                 final_audit=chosen['final_audit'],dense_audit=chosen['dense_audit'],states=len(d['q']),original_target=row['target'],original_target_sha256=row['target_sha256']))
@@ -141,7 +150,7 @@ def main():
         rr=[r for r in attempts if r['version']==version]
         timing(version+'_initial_new',[r['initial_seconds'] for r in rr if r['initial_seconds'] and not r['initial_historical_reuse']])
         timing(version+'_initial_historical',[r['initial_seconds'] for r in rr if r['initial_seconds'] and r['initial_historical_reuse']])
-        for field in ['cached_reselection_seconds','dense_refinement_seconds']:timing(version+'_'+field,[r[field] for r in rr if r[field]])
+        for field in ['cached_reselection_seconds','dense_refinement_seconds','command_resampling_seconds']:timing(version+'_'+field,[r[field] for r in rr if r[field]])
     table('planning_timing',timings)
     stages=[]
     for name,path in [('primary_initial',OUT/'initial_execution.json')]+[(p.parent.name+'_'+p.stem,p) for p in sorted((OUT/'supplements').glob('*/*_completed.json'))]:

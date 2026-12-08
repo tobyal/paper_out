@@ -9,6 +9,7 @@ def mdtable(data,columns):
     header='| '+' | '.join(title for key,title in columns)+' |\n| '+' | '.join('---' for _ in columns)+' |\n'
     return header+'\n'.join('| '+' | '.join(str(row[key]) for key,title in columns)+' |' for row in data)
 s=read(P/'summary.json');assert s['status']=='COMPLETED_WITH_MODEL_SCOPE_LIMITS'
+precision=read(OUT/'supplements/command_precision_a/validation/R21_W002/dense/dense_validation.json')
 tasks=rows('task_results');attempts=rows('all_attempts');diagnostics=rows('attempt_diagnostics');timings=rows('planning_timing')
 failed=[r for r in tasks if r['final_status']!='PASSED'];flags=Counter()
 for task in failed:
@@ -69,6 +70,10 @@ R11_W030 原失败输出的最小源距离约 0.960 mm，且关节突变显著�
 关闭重力和驱动用于运动学回放；不验证碰撞响应力、速度/加速度、控制跟踪、窗口间过渡或多机器人协调。代表视频按每台机器人最终通过路径中命令状态最多者选择，保留完整几何，视频播放帧率只用于展示，不代表工艺节拍。视频和几何素材仅存授权服务器/本机。
 
 R11_W058、R21_W055 初次独立加密 TCP 位置误差分别约 0.100866、0.257004 mm；R21_W055 初次 Isaac 实测约 0.256767 mm。原失败不覆盖。使用已有路径对加密原目标做额外 80 次官方姿态 LM 后，两条分别以 454、62 个命令通过，实测约 0.003757、0.003899 mm。完整多次测量见 [simulation_attempts.csv](../results/aggregate/v5/simulation_attempts.csv)。
+
+补充 Flow 的 R11_W020、R21_W030 初次回放分别约 0.160437、0.192586 mm；同样保持原目标并额外细化后，以 51、641 个命令通过，实测约 0.002012、0.006187 mm。
+
+最终指令检查另发现数值救援 R21_W002 的 float32 加密舍入使外轴步长达到 2.000093460 mm。该次虽通过 TCP/几何检查，仍不作为最终路径。保留原规划 q 和目标，仅按量化后的实际 float32 指令检查步长并自适应增加细分，将 496 个状态改为 {precision['dense_samples']} 个；新最大步长 {precision['measured_external_step_mm']:.9f} mm、{precision['measured_joint_step_deg']:.9f}°。新命令重新做完整独立几何和实际回放；没有放宽 2 mm/0.5°，没有额外规划或神经训练。该修正独立存为 `command_precision_a`，候选来源仍为数值救援。
 
 本轮共保存 {s['all_simulation_attempts']} 次规划版本回放、{s['all_attempted_command_states']:,} 个版本命令状态；这一数字包含失败/修正前尝试，与最终独立窗口及最终命令状态数分开。额外代表视频复演另存，不计入此表。
 

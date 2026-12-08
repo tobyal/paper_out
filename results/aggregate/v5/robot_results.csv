@@ -1,0 +1,5 @@
+robot,population,initial_success,primary_geometry_passed,final_simulation_passed,final_flow_passed,final_numeric_rescue_passed,final_command_states
+R11,57,47,44,48,47,1,3909
+R12,24,22,22,22,22,0,1478
+R21,57,45,45,49,46,3,3964
+R22,24,22,22,22,22,0,1271

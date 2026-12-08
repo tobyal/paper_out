@@ -16,9 +16,9 @@
 
 新结果在 `results/v5/`，公开标量在 `results/aggregate/v5/`。完整来源与任务清单由 `v5_prepare.py` 固定。已有完成项通过输入/源码/产物哈希检查后复用，部分失败目录保留，新尝试使用新目录。源 CAD、历史路径、冻结论文图、训练权重均只读。
 
-当前：已核查远程环境、GPU 和历史成果，开始全量任务登记及新增初始规划。共享服务器已有其他 GPU 工作，不中止他人进程；使用可用显存并记录运行环境。没有下载需求，未新建代理隧道。
+启动时已核查远程环境、GPU 和历史成果，开始全量任务登记及新增初始规划。共享服务器已有其他 GPU 工作，不中止他人进程；使用 GPU0 并记录运行环境。没有下载需求，未新建代理隧道。全量实验现已完成，以下按实际发生顺序保留中间记录，最终口径见末节及研究报告。
 
-## 实际运行记录（持续更新，非最终统计）
+## 实际运行记录（保留中间状态）
 
 新增 129 条初始规划已全部保存，105 条满足原离散 mesh-on 接受条件；合并复用的 33 条后，初始结果为 136/162（R11 47/57、R12 22/24、R21 45/57、R22 22/24）。这不是最终 20 mm 或仿真通过率。25 项项目测试通过；481 份输入/历史图表/目标/复用结果及 21 个原始文件、三个上游树、历史训练产物复核通过。
 
@@ -45,3 +45,32 @@ K175/80 的 29 条 Flow 补充任务完成在线阶段：首批 23 条得到四�
 25 条补充 Flow 在线失败进入 `numeric175_seed1`。其中 R12_W023/W024 原有配置经核对也是 K175/80、seed 1、50 s，因此复用其初始失败和候选池；另 23 条实际新算，25 条仍全部进入本轮重选/验证。25 条数值初始输出中六条离散成功，尚不能等同最终接受。数值任务的独立验证以四个互不重叠的任务进程包裹原 `v5_supplement.validate`，只隔离索引/队列写入，不更改几何、FCL、包含或阈值；公开阶段时间区分并行墙钟和在线耗时。
 
 新的 `v5_dense_refine_inherited.py` 明确保留父路径的 Flow/数值候选来源；旧两条 Flow 修正仍保留原实现和哈希。所有额外加密目标细化均属于原路径的姿态 LM 修正，不是神经网络训练，也不把数值路径称为 Flow。`verify_v5_geometry.py` 额外核对最终命令节点与保存查询完全一致，并检查全部区间连续覆盖、源/LOD 的严格 20 mm 下界和自碰撞对正下界。
+
+数值救援的 25 条完成重选，四条在线接受：R11_W044、R21_W002、R21_W016、R21_W036；其他 21 条失败保留。四条均通过几何及实际 TCP 回放后，最终逐命令检查发现 R21_W002 的原 float32 加密步长为 2.000093460 mm。该版本仍不进入最终清单，分析器的断言失败和调度停止日志保存在 `*_before_step_fix.log`。其他已验证路径未出现此问题。
+
+`v5_resample_commands.py` 只修正这一条的命令加密：原选中 q 与原工艺 TCP 不变，使用 float64 插值后量化为实际提交的 float32 数组，再检查量化后步长。第 14 段由 10 个子段增为 11 个，总状态由 496 增至 497；新最大外轴/旋转步长为 1.994371414 mm / 0.497082385°，准备耗时约 0.281 s。新参考链独立核对通过，随后重新运行相同命令的 FCL、包含及 Isaac 回放。没有放宽步长阈值，也没有重算候选池或训练模型；候选来源继续标记 numeric，独立版本为 `command_precision_a`。
+
+## 最终核对与恢复入口
+
+2026-12-09：最终 141/162 通过（Flow 137、numeric 4），21 条失败保留；最终命令 10,622 个。按机器人为 R11 48/57、R12 22/24、R21 49/57、R22 22/24。实际仿真最大位置/姿态误差 0.092303488 mm / 0.020133271°；独立参考链核验 141 条、几何证据核验 282 份均通过。全部 150 个 Isaac 队列项已结束，含 146 个规划版本和 4 次代表视频复演，退出码 0。保留原有 native teardown 死锁规避措施，其显式跳过清理不替代逐任务同步保存或测量检查。
+
+代表视频为 R11_W050、R12_W005、R21_W030、R22_W008，分别 98、51、129、36 帧；1280×720 H.264，10 fps 仅为显示速度。实际编码视频首/中/末帧目视核对，完整解码计数与原帧数相符，不声称逐帧人工审阅。三幅公开统计图已检查可读性、数值、单位及阈值；141 个逐任务误差曲线保存于私有结果，R21_W002 曲线另作样例目视核对。
+
+断点续跑以结果身份文件为准。基础队列完成后由 v5_rescue_coordinator.py 管理 K175/80 和数值救援，v5_finish_dense_rescues.py 管理 TCP 加密细化。R21_W002 的量化步长修正为独立显式阶段，恢复时不要省略：
+
+```bash
+PYTHONPATH=src envs/planning/bin/python scripts/v5_resample_commands.py --name command_precision_a --source-root results/v5/supplements/numeric175_seed1 --tasks R21_W002
+PYTHONPATH=src envs/geometry/bin/python scripts/v5_supplement.py --name command_precision_a --stage validate
+```
+
+该阶段验证完成后由 v5_combined_simulation_queue.py 汇入 Isaac 队列，按 v5_isaac_batch.py 保存测量。重复启动前检查完成账本，避免重复运行已完成 Isaac 队列。汇总命令：
+
+```bash
+PYTHONPATH=src envs/planning/bin/python scripts/analyze_v5.py --final
+PYTHONPATH=src envs/planning/bin/python scripts/verify_v5_references.py
+PYTHONPATH=src envs/planning/bin/python scripts/verify_v5_geometry.py
+PYTHONPATH=src envs/planning/bin/python scripts/v5_figures.py
+PYTHONPATH=src envs/planning/bin/python scripts/v5_write_report.py
+```
+
+重新生成图表会将目视核对状态恢复为待检查，应核对新文件后再封装。包脚本 package_v5.py 要求已提交源码及最终完成状态，逐文件核验私有增量归档；本机 scripts/verify_v5_local.ps1 复核归档、清单及所有解包文件 SHA256。归档依赖既有原始 CAD、模型权重、官方库、运行环境和拓扑缓存，不宣称是不依赖私有资产的独立复现实验包。最终报告及公开结果不包含工业 CAD、q、USD、视频或归档本体。

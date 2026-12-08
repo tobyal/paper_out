@@ -16,6 +16,9 @@ def process(root):
     name='dense_finish_'+('primary' if root==OUT else root.name);out=OUT/'supplements'/name
     if (out/'config.json').exists():tasks=read(out/'config.json')['tasks']
     if not tasks:return
+    if (out/'validated.json').exists():
+        accepted=[t for t,v in read(out/'validation_index.json').items() if v['status']=='DENSE_READY']
+        if all((out/'validation'/t/'isaac/validation.json').exists() for t in accepted):return
     out.mkdir(parents=True,exist_ok=True)
     run(['envs/planning/bin/python','-u','scripts/v5_dense_refine_inherited.py','--name',name,'--source-root',str(root.relative_to(ROOT)),'--tasks',*tasks],out/'refine_queue.log')
     run(['envs/geometry/bin/python','-u','scripts/v5_supplement.py','--name',name,'--stage','validate'],out/'validate_queue.log')

@@ -2,7 +2,9 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
-2026-12-09 当前工作为 **V5 全部 162 条工业几何规划与运动学仿真验证**，已实际启动。复用 V4.2 的 33 条，新增 129 条，保持权重、名义模型、590 mm TCP、20 mm 最终环境间距及 0.1 mm/0.1° 验收阈值。详细协议与恢复入口见 [V5 实验记录](docs/V5_experiment_notes.md)和[进度](docs/PROGRESS.md)。新实验使用独立 `results/v5`，旧图表及历史结果继续冻结；以下图表整理阶段的“没有新增实验”是历史记录，最终 V5 统计尚待队列完成。
+2026-12-09 **V5 全部 162 条工业几何规划与运动学仿真验证已完成**。复用 V4.2 的 33 条，新增 129 条；最终 **141/162（87.04%）**通过，其中 Flow 137 条、数值救援 4 条，21 条失败完整保留。R11/R12/R21/R22 分别通过 48/57、22/24、49/57、22/24，共 **10,622 个最终加密命令状态**。同一命令通过源/显示网格、20 mm 环境间距、指定自碰撞、插值区间、包含诊断及实际 Isaac TCP 验收；最大实测误差为 0.092303488 mm / 0.020133271°。这仅是已建模范围的名义运动学验证。
+
+[V5 研究报告](docs/V5_research_report.md)、[实验记录与恢复](docs/V5_experiment_notes.md)、[162 条结果清单](results/aggregate/v5/task_results.csv)、[图表索引](results/aggregate/v5/FIGURE_INDEX.md)提供完整口径和失败分析。权重、590 mm TCP、原工艺目标及 0.1 mm/0.1° 阈值保持不变，没有新网络训练。私有路径、CAD、USD 和四台机器人的代表视频保存在授权服务器/本机 `results/v5`；公开仓库只包含代码、报告、标量和无 CAD 的统计图。以下投稿图表为前版冻结历史。
 
 最新投稿图表已冻结为 **8 张正文图＋5 张表**：[图号与中文图注](results/paper_submission_8fig/FIGURE_INDEX.md)、[正文表及数据来源](results/paper_submission_8fig/TABLE_INDEX.md)、[冻结记录](docs/PAPER_SUBMISSION_FREEZE.md)。按新版五章结构进入论文撰写，突出 TCP 有界尺度优化和网格间距/区间验证。PDF/SVG/600 dpi PNG 共24个格式文件，5组公开图、3组私有工业图；没有新增训练、规划、实验或CAD渲染。授权本机写作入口为 `../paper/ori/main.md`。
 
@@ -22,7 +24,7 @@ V4.1 补充实验已完成：R12 两种子对比中法兰/TCP/有界 SO(3) LM �
 
 以下命令在远程项目根目录执行。规划/训练用 `envs/planning/bin/python`（Python 3.10/PyTorch 2.7.0+cu126），论文提交版本用 `envs/paper/bin/python`（Python 3.8.19/PyTorch 2.3.0），CAD 用 `envs/geometry/bin/python`。Isaac Sim 入口是 `/mnt/sda/ubuntu/isaac-sim-development/isaac-sim/python.sh`，实际版本 6.0.1-rc.7。
 
-先设置 `export CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`。Isaac 使用 GPU0；不要终止其他用户作业。下载走现有 SSH 反向代理：`export http_proxy=http://127.0.0.1:17891 https_proxy=http://127.0.0.1:17891`。后续连接使用 `ssh -o ClearAllForwardings=yes ubuntuA6000`，避免重复占用转发端口。
+V5 本轮使用 GPU0；恢复前先检查共享 GPU 状态，再设置 `export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`。不要终止其他用户作业。下载走现有 SSH 反向代理：`export http_proxy=http://127.0.0.1:17891 https_proxy=http://127.0.0.1:17891`。后续连接使用 `ssh -o ClearAllForwardings=yes ubuntuA6000`，避免重复占用转发端口。
 
 V4 的批次恢复、冻结代码和模型身份见 [当前进度](docs/PROGRESS.md)。下面保留早期流水线和合成调试入口，历史训练规模与状态不代表最新结果；已经完成的 V3/V4 实验不应重新执行。
 

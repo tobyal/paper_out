@@ -1,0 +1,87 @@
+{
+  "status": "COMPLETED_WITH_MODEL_SCOPE_LIMITS",
+  "tasks": 162,
+  "new_initial": 129,
+  "reused_initial": 33,
+  "initial_success": 136,
+  "initial_audits": 162,
+  "initial_inclusion": 162,
+  "primary_selections": {
+    "direct": 125,
+    "reused_v42_reselection": 4,
+    "failed_reselection": 29,
+    "DP_reselection": 3,
+    "extra_optimization": 1
+  },
+  "primary_geometry_accepted": 133,
+  "final_simulation_passed": 141,
+  "final_command_states": 10622,
+  "all_simulation_attempts": 146,
+  "all_attempted_command_states": 12287,
+  "per_robot": [
+    {
+      "robot": "R11",
+      "population": 57,
+      "initial_success": 47,
+      "primary_geometry_passed": 44,
+      "final_simulation_passed": 48,
+      "final_flow_passed": 47,
+      "final_numeric_rescue_passed": 1,
+      "final_command_states": 3909
+    },
+    {
+      "robot": "R12",
+      "population": 24,
+      "initial_success": 22,
+      "primary_geometry_passed": 22,
+      "final_simulation_passed": 22,
+      "final_flow_passed": 22,
+      "final_numeric_rescue_passed": 0,
+      "final_command_states": 1478
+    },
+    {
+      "robot": "R21",
+      "population": 57,
+      "initial_success": 45,
+      "primary_geometry_passed": 45,
+      "final_simulation_passed": 49,
+      "final_flow_passed": 46,
+      "final_numeric_rescue_passed": 3,
+      "final_command_states": 3964
+    },
+    {
+      "robot": "R22",
+      "population": 24,
+      "initial_success": 22,
+      "primary_geometry_passed": 22,
+      "final_simulation_passed": 22,
+      "final_flow_passed": 22,
+      "final_numeric_rescue_passed": 0,
+      "final_command_states": 1271
+    }
+  ],
+  "scope": "Industrial Nominal Simulation; independent single windows, fixed nominal model; no physical safety or dynamics claim",
+  "final_failures": 21,
+  "currently_not_accepted": 21,
+  "final_version_counts": {
+    "flow175_seed1_a": 2,
+    "primary": 131,
+    "dense_finish_flow175_seed1_a": 2,
+    "numeric175_seed1": 3,
+    "dense_primary_a": 1,
+    "command_precision_a": 1,
+    "dense_primary_b": 1
+  },
+  "final_candidate_source_counts": {
+    "flow": 137,
+    "numeric": 4
+  },
+  "final_position_max_mm": 0.09230348807573228,
+  "final_rotation_max_deg": 0.02013327132252721,
+  "dense_source_sampled_min_mm": 20.021488066627093,
+  "dense_source_interval_lower_mm": 20.000013611099657,
+  "dense_lod_sampled_min_mm": 20.066176630725657,
+  "dense_lod_interval_lower_mm": 20.028318223930036,
+  "dense_self_sampled_min_mm": 1.1182708720842087,
+  "dense_self_interval_lower_mm": 0.5297314989809269
+}

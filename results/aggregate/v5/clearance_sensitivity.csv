@@ -1,0 +1,5 @@
+nominal_environment_margin_mm,population,audited,inclusion_checked,accepted,geometry_only_certified,observed_surface_or_margin_violation,interval_not_certified_without_observed_violation,containment_rejected
+0,162,162,162,136,140,21,1,0
+5,162,162,162,135,138,24,0,0
+10,162,162,162,134,137,25,0,0
+20,162,162,162,125,127,35,0,0

@@ -1,0 +1,18 @@
+stage,wall_seconds,status,includes,evidence
+primary_initial,995.1707162857056,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/initial_execution.json
+command_precision_a_validate_completed,295.2973036766052,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/command_precision_a/validate_completed.json
+dense_finish_flow175_seed1_a_validate_completed,482.63651394844055,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/dense_finish_flow175_seed1_a/validate_completed.json
+dense_primary_a_validate_completed,497.8899416923523,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/dense_primary_a/validate_completed.json
+dense_primary_b_validate_completed,258.5479028224945,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/dense_primary_b/validate_completed.json
+flow175_seed1_a_audit_completed,981.6867628097534,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_a/audit_completed.json
+flow175_seed1_a_plan_completed,672.2954370975494,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_a/plan_completed.json
+flow175_seed1_a_select_completed,257.6199748516083,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_a/select_completed.json
+flow175_seed1_a_validate_completed,1265.9075791835785,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_a/validate_completed.json
+flow175_seed1_b_audit_completed,314.9545998573303,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_b/audit_completed.json
+flow175_seed1_b_plan_completed,379.87625432014465,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_b/plan_completed.json
+flow175_seed1_b_select_completed,210.7388355731964,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_b/select_completed.json
+flow175_seed1_b_validate_completed,0.834465503692627,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/flow175_seed1_b/validate_completed.json
+numeric175_seed1_audit_completed,1451.0638074874878,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/numeric175_seed1/audit_completed.json
+numeric175_seed1_plan_completed,491.4838421344757,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/numeric175_seed1/plan_completed.json
+numeric175_seed1_select_completed,205.98404836654663,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/numeric175_seed1/select_completed.json
+numeric175_seed1_validate_completed,294.45794773101807,COMPLETED,Stage initialization and IO; independent stages may overlap; not an online planning budget,results/v5/supplements/numeric175_seed1/validate_completed.json

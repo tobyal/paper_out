@@ -1,0 +1,92 @@
+{
+  "status": "PASSED",
+  "date": "2026-12-09 Asia/Shanghai",
+  "scope": "Industrial Nominal Simulation only",
+  "checks": {
+    "source_verification": {
+      "status": "PASSED",
+      "checked_files": 481,
+      "protected_history_files": 282,
+      "target_count": 162,
+      "frozen_initial_code_files": 21,
+      "receipt_sha256": "40bca87db34d592594cb855502df91a409d7aaec93a73808ccec1fc4b1959e4d"
+    },
+    "original_source_verification": {
+      "status": "PASSED",
+      "unchanged_original_files": 21,
+      "original_input_manifest_sha256": "011ccb2d8ed0dd1c75093cadc926a3493c7f5518caf6bd54e046c1317801af5e",
+      "receipt_sha256": "331094ce48300bffed8521f3edcf1f3c11492362a7cc6b5d630cc8324353c56f"
+    },
+    "reference_chain_verification": {
+      "status": "PASSED",
+      "finalized": true,
+      "tasks": 141,
+      "states": 10622,
+      "source_sha256": "07416f200f58d8711c390114fcd773bc9d1bcfd67681b74608885022cc3081df",
+      "checks": "Original process TCP, unchanged tool/base, recursive source target interpolation, exact dense commanded q, exact simulator TCP reference, measured errors",
+      "receipt_sha256": "6381fc032c5c7310fe459ff22e408a28249489a4216327ed01c650f43885a8ec"
+    },
+    "geometry_evidence_verification": {
+      "status": "PASSED",
+      "finalized": true,
+      "tasks": 141,
+      "audit_records": 282,
+      "source_sha256": "255bd0ec85297565181e6e98b03ba6803635c4b92c2d60dc83c24094de9e7b5e",
+      "checks": "Exact command-node identity, same robot-to-CAD base transform, zero saved FCL intersections, 20 mm source and LOD, positive self distance, complete nonoverlapping linear-q interval coverage",
+      "receipt_sha256": "1b991713c838292151b62109cd07360ee8f2d3a319c6937127b4cfc36663d490"
+    }
+  },
+  "public_figure_sha256": {
+    "V5_clearance_sensitivity.pdf": "7f69672cb08127d4acde52b501bb4100cd489cde8f440dce4f4d3102946d3ea5",
+    "V5_clearance_sensitivity.png": "5c40c53394fc6fe8495a4cd8dd490f927d9649eb7d349c3b985e5d0719b7e847",
+    "V5_clearance_sensitivity.svg": "a908f9b4f963a005418318bfb6fd11e8396ae02cccf324a73df7e413eb4c544e",
+    "V5_coverage.pdf": "4ef9fce58400335d073f3cba3d87086bf77898b10055ccbf2e880abfc902322d",
+    "V5_coverage.png": "b9a72ecc900ecfaac85dc866cedc381c3c323600c789c279125a4dae753d206d",
+    "V5_coverage.svg": "18350f6fd9164518ea0ef4b297525fc0f45743b37190a751aa5ea17638582145",
+    "V5_tcp_validation.pdf": "2fea2e7c9ba6fb0cfba1d9c14438cdc48f2f8e713b3c05898ccf3795d31ad2a8",
+    "V5_tcp_validation.png": "36957fca860c010e574390e04b4cc01403406370044e3b45feec2d96c7e7ed18",
+    "V5_tcp_validation.svg": "2d7f1ff5872aa8edd33641a9f69bb398e2c8291aa64be6d3f69f5811822f9cdd"
+  },
+  "figures_review": "All three public figure PNGs: labels, counts, units, threshold, no clipping; private R21_W002 error curve reviewed as a sample. Remaining per-task curves generated and hash recorded, not individually visually inspected.",
+  "video_review": "First, middle, final decoded frames of all four encoded videos; full-resolution R21_W030 middle frame. Complete decoded frame counts via ffprobe agree. No claim of human inspection of every frame.",
+  "representative_videos": [
+    {
+      "task": "R11_W050",
+      "final_version": "primary",
+      "states": 482,
+      "frames": 98,
+      "sha256": "d9cca000c98b4090bf8fe273c1070d498a69ca7763be65eeb4ed05ad09b69a64"
+    },
+    {
+      "task": "R12_W005",
+      "final_version": "primary",
+      "states": 247,
+      "frames": 51,
+      "sha256": "f9258e5a7d5343e6be56aa85c7357c48e34eb19fcc06b8334353ccaabc4af0dc"
+    },
+    {
+      "task": "R21_W030",
+      "final_version": "dense_finish_flow175_seed1_a",
+      "states": 641,
+      "frames": 129,
+      "sha256": "135ef2092d2301d21778b8ad47b16968fc1a99b8889ed10c7c4ff94a3b022bea"
+    },
+    {
+      "task": "R22_W008",
+      "final_version": "primary",
+      "states": 176,
+      "frames": 36,
+      "sha256": "d8922a20d6781992affc854f67e667c126593bd9b2e16e4b36f3d584a6053b1c"
+    }
+  ],
+  "isaac_session": {
+    "status": "COMPLETED",
+    "tasks": 150,
+    "source_sha256": "3966db406b7c157f01a06e079e57f2a98e06ef869b5fa1b991007d8b5dedd9b6"
+  },
+  "isaac_execution": {
+    "exit_code": 0,
+    "native_cleanup": "SKIPPED_EXPLICIT_WORKAROUND",
+    "reason": "Existing Isaac native teardown deadlock workaround; task outputs committed synchronously"
+  }
+}
