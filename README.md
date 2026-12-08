@@ -6,6 +6,8 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 [V5 研究报告](docs/V5_research_report.md)、[实验记录与恢复](docs/V5_experiment_notes.md)、[162 条结果清单](results/aggregate/v5/task_results.csv)、[图表索引](results/aggregate/v5/FIGURE_INDEX.md)提供完整口径和失败分析。权重、590 mm TCP、原工艺目标及 0.1 mm/0.1° 阈值保持不变，没有新网络训练。私有路径、CAD、USD 和四台机器人的代表视频保存在授权服务器/本机 `results/v5`；公开仓库只包含代码、报告、标量和无 CAD 的统计图。以下投稿图表为前版冻结历史。
 
+私有交付归档 `deliveries/industrial_cppflow_v5_20261209.tgz` 已在服务器和本机逐文件核验（6,791 文件，归档约 2.14 GB）；本机工作目录同步 5,676 个 V5 产物/源码文件，其他复用证据存于已核验快照。见[交付回执](results/aggregate/v5/delivery_verification.json)。归档固定于实验提交 `f28c3a8`；当前仓库另外提供修正中文文件名兼容性的 `scripts/verify_v5_delivery.py`，由 `scripts/verify_v5_local.ps1` 调用。
+
 最新投稿图表已冻结为 **8 张正文图＋5 张表**：[图号与中文图注](results/paper_submission_8fig/FIGURE_INDEX.md)、[正文表及数据来源](results/paper_submission_8fig/TABLE_INDEX.md)、[冻结记录](docs/PAPER_SUBMISSION_FREEZE.md)。按新版五章结构进入论文撰写，突出 TCP 有界尺度优化和网格间距/区间验证。PDF/SVG/600 dpi PNG 共24个格式文件，5组公开图、3组私有工业图；没有新增训练、规划、实验或CAD渲染。授权本机写作入口为 `../paper/ori/main.md`。
 
 原 [paper_final_v3 的16组完整图](results/paper_final_v3/FIGURE_INDEX.md)继续作为历史及补充证据保留，[补充资料索引](results/paper_submission_8fig/SUPPLEMENTARY_INDEX.md)提供原文件入口。

@@ -74,3 +74,12 @@ PYTHONPATH=src envs/planning/bin/python scripts/v5_write_report.py
 ```
 
 重新生成图表会将目视核对状态恢复为待检查，应核对新文件后再封装。包脚本 package_v5.py 要求已提交源码及最终完成状态，逐文件核验私有增量归档；本机 scripts/verify_v5_local.ps1 复核归档、清单及所有解包文件 SHA256。归档依赖既有原始 CAD、模型权重、官方库、运行环境和拓扑缓存，不宣称是不依赖私有资产的独立复现实验包。最终报告及公开结果不包含工业 CAD、q、USD、视频或归档本体。
+
+
+## 私有交付完成
+
+实验提交 `f28c3a8` 固定全部科学结果。归档 `deliveries/industrial_cppflow_v5_20261209.tgz` 为 2,137,877,613 字节，SHA256 为 `7ac8aa290f2e37d9079a9952f0917c8685a364dbaf5fdeb4297f26fde03f847c`；服务器和本机均核验 6,791 文件、6,821,990,048 原始字节。它是依赖既有私有资产的证据增量包，不公开上传。
+
+Windows 原生 tar 列表曾将中文路径解码成乱码，白名单在解包之前拒绝；归档与清单哈希当时已经通过，没有修改实验数据。改用 Python 标准库读取 UTF-8 tar 头，仅提取白名单内普通文件，并核对每个落盘文件后完成本机验收。当前 `verify_v5_local.ps1` 调用 `verify_v5_delivery.py`，须使用仓库当前脚本；不可变旧归档中的脚本保留原版本。失败说明和本机/服务器回执均保存在 deliveries。
+
+本机 `deliveries/v5_snapshot_20261209` 保存完整核验快照；工作目录镜像 5,676 个文件、6,778,282,266 字节。两份内容不同的旧本机文件先存入 `deliveries/local_pre_final_mirror_20261209`，历史私有依赖未覆盖。镜像脚本和校验回执留在 deliveries。修正后的归档读取工具不改变实验或冻结图表。

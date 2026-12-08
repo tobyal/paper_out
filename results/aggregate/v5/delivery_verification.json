@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED",
+  "date": "2026-12-09 Asia/Shanghai",
+  "archive_basename": "industrial_cppflow_v5_20261209.tgz",
+  "archive_sha256": "7ac8aa290f2e37d9079a9952f0917c8685a364dbaf5fdeb4297f26fde03f847c",
+  "archive_bytes": 2137877613,
+  "manifest_sha256": "7b3f6ae4d7e63b2b7d9ed0737dacb1088f392d3d185938b631ed409415e90436",
+  "evidence_git_commit": "f28c3a8f15e10611f41c526da608592dfc3db6af",
+  "server_verified_files": 6791,
+  "local_verified_files": 6791,
+  "local_verified_bytes": 6821990048,
+  "working_mirror_verified_files": 5676,
+  "working_mirror_verified_bytes": 6778282266,
+  "preserved_different_local_files": 2,
+  "verifier_sha256": "7a198fbb7bb2bd126bfbbfc3e420e16bcb9db63c206b686b983d6947ce4b3abf",
+  "project_tests": {
+    "passed": 25,
+    "warnings": 2,
+    "log_sha256": "236c9b5c5dfe0e5cd6ea23aef4376b33540313c3197e6eea4fc86c5975e8b701"
+  },
+  "private_delivery_scope": "V5 evidence overlay with original targets and reused evidence; CAD, weights, runtime and topology dependencies remain in authorized installation. Archive and geometry not published.",
+  "post_archive_changes": "Native Windows tar list locale decoding failed before extraction. Current verifier uses Python UTF-8 tar headers and per-file SHA256. Immutable archive stays at f28c3a8; later commit contains only delivery tools, receipts and documentation.",
+  "mirror_scope": "V5 private results and public/source changes mirrored; reused historical dependencies also present in verified snapshot. Updated verifier kept outside immutable archive."
+}
