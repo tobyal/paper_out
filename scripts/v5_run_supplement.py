@@ -7,6 +7,8 @@ for stage in ['prepare','plan','audit','select','validate']:
     if (stage=='prepare' and (out/'config.json').exists()) or (stage!='prepare' and (out/(stage+'_completed.json')).exists()):continue
     python='envs/geometry/bin/python' if stage in ['audit','validate'] else 'envs/planning/bin/python'
     command=[python,'scripts/v5_supplement.py','--name',a.name,'--stage',stage]
+    if stage=='validate' and (out/'parallel_validation.json').exists():
+        command=['envs/planning/bin/python','-u','scripts/v5_supplement_validate_parallel.py','--name',a.name,'--workers',str(read(out/'parallel_validation.json')['workers'])]
     if stage=='prepare':
         command+=['--method',a.method]
         if a.tasks:command+=['--tasks',*a.tasks]

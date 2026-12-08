@@ -27,9 +27,10 @@ def main():
     result = read_json(root / 'results/aggregate/v5/summary.json')
     assert result['status'] == 'COMPLETED_WITH_MODEL_SCOPE_LIMITS'
     assert result['tasks']==162 and result['initial_audits']==162
-    for name in ['source_verification', 'original_source_verification','reference_chain_verification']:
+    for name in ['source_verification', 'original_source_verification','reference_chain_verification','geometry_evidence_verification']:
         assert read_json(root / f'results/v5/{name}.json')['status'] == 'PASSED'
     assert read_json(root / 'results/v5/figures_verification.json')['status'] == 'PASSED'
+    assert read_json(root / 'results/v5/videos_verification.json')['status'] == 'PASSED'
     assert read_json(root / 'results/v5/isaac_session_a/completed.json')['status'] == 'COMPLETED'
     tracked = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().split('\0')
     files = {root / name for name in tracked if name and (root / name).is_file()}
@@ -44,6 +45,10 @@ def main():
     for stage in ['initial','final','dense']:
         for row in read_json(root/f'results/v5/audit_{stage}/index.json').values():
             files.update(p for p in (root/row['directory']).rglob('*') if p.is_file())
+            identity=read_json(root/row['directory']/'summary.json')['identity']
+            files.add(root/identity['path'])
+    for row in read_json(root/'results/v5/final_selection.json')['selection']:
+        files.update(p for p in (root/row['path']).parent.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
     entries = []
     for path in sorted(files):
         if path.is_symlink() or not path.resolve().is_relative_to(root):

@@ -18,7 +18,7 @@ failed_table=[dict(task=r['task'],flags='; '.join(sorted({flag for d in diagnost
 versions=[]
 for version in sorted({r['version'] for r in attempts}):
     rr=[r for r in attempts if r['version']==version]
-    versions.append(dict(version=version,attempts=len(rr),geometry=sum(r['independent_geometry_passed']=='True' for r in rr),
+    versions.append(dict(version=version,attempts=len(rr),reused_initial=sum(r['initial_historical_reuse']=='True' for r in rr),geometry=sum(r['independent_geometry_passed']=='True' for r in rr),
         simulated=sum(r['simulated']=='True' for r in rr),isaac_pass=sum(r['simulation_passed']=='True' for r in rr),final=s['final_version_counts'].get(version,0)))
 report=f'''# V5 全量工业涂胶路径规划与仿真验证
 
@@ -28,19 +28,25 @@ report=f'''# V5 全量工业涂胶路径规划与仿真验证
 
 全部 **162 条**原始 RAPID 窗口均进入实验；核验复用 33 条，新增 129 条，没有按原运动学成功记录筛选。主配置初始离散 mesh-on 成功 **{s['initial_success']}/162**。经 20 mm 候选重选、补充求解、独立几何核验及实际 Isaac 回放，最终 **{s['final_simulation_passed']}/162（{s['final_simulation_passed']/162:.2%}）**通过，**{s['final_failures']} 条**未通过。最终路径共 **{s['final_command_states']:,} 个加密命令状态**。
 
+按最终候选来源分开统计：Flow 路径 **{s['final_candidate_source_counts'].get('flow',0)} 条**，数值救援路径 **{s['final_candidate_source_counts'].get('numeric',0)} 条**。总通过数是完整求解/救援流程的结果，不等同于单一 CppFlow 方法的成功数；后续加密目标细化继承并保留候选来源标签。
+
 最终最大实测 TCP 位置误差 **{s['final_position_max_mm']:.9f} mm**、姿态误差 **{s['final_rotation_max_deg']:.9f}°**。均以原工艺 TCP 的插值目标为参考，独立 FK 预检和 Isaac 测量均须通过 0.1 mm / 0.1°；不以拟合后的实际 FK 轨迹作为目标。失败及修正前测量保留，重复尝试不增加独立任务分母。
 
-{mdtable(s['per_robot'],[('robot','机器人'),('population','全部窗口'),('initial_success','初始离散成功'),('primary_geometry_passed','主配置最终几何通过'),('final_simulation_passed','最终通过'),('final_command_states','最终命令状态')])}
+最终加密路径的源表面采样最小距离为 **{s['dense_source_sampled_min_mm']:.6f} mm**，保守区间下界最低为 **{s['dense_source_interval_lower_mm']:.6f} mm**；显示 LOD 对应为 **{s['dense_lod_sampled_min_mm']:.6f} / {s['dense_lod_interval_lower_mm']:.6f} mm**。指定自碰撞对的采样最小距离/区间下界为 **{s['dense_self_sampled_min_mm']:.6f} / {s['dense_self_interval_lower_mm']:.6f} mm**。
+
+{mdtable(s['per_robot'],[('robot','机器人'),('population','全部窗口'),('initial_success','初始离散成功'),('primary_geometry_passed','主配置几何通过'),('final_simulation_passed','最终通过'),('final_flow_passed','Flow'),('final_numeric_rescue_passed','数值救援'),('final_command_states','最终命令状态')])}
 
 ## 2. 配置、模型与计时
 
 复用 V2 IKFlow 权重、官方 CppFlow 的生成候选/DP/LM、JRL、1P+6R 名义模型、590 mm TCP 变换及原工业 CAD。主配置 K64、TCP 细化 40 次、seed 1、初始接受预算 50 s。初始失败或 20 mm 不满足的路径使用原候选池，另给 50 s 筛选/DP/必要 TCP 优化预算。初始、缓存重选、补充生成与加密目标修正分别计时。
 
-50 s 是接受截止；原实现的不可中断候选生成或一次查询可能造成实际耗时超过截止，超时结果不作为预算内成功。几何加载、离线审计、包含诊断、渲染和仿真不混入在线求解耗时。共享服务器上运行，耗时是该运行环境的观测值，不代表专用硬件性能。旧 33 条初始及旧四条重选耗时是历史测量，未伪装为本轮新计时。
+50 s 是接受截止；原实现的不可中断候选生成或一次查询可能造成实际耗时超过截止，超时结果不作为预算内成功。几何加载、离线审计、包含诊断、渲染和仿真不混入在线求解耗时；包含初始化与 IO 的实际阶段墙钟时间另见 [stage_runtime.csv](../results/aggregate/v5/stage_runtime.csv)，并行阶段不可直接相加当作总历时。共享服务器上运行，耗时是该运行环境的观测值，不代表专用硬件性能。旧 33 条初始及旧四条重选耗时是历史测量，未伪装为本轮新计时。
 
 困难任务按单列配置 K175/80、seed 1、初始/缓存各 50 s 运行；仍未通过时才采用已有数值候选网格规划救援。数值救援属于失败子集，不能据此宣称全量数值方法的公平优劣。无新网络训练、无新随机种子搜索、无改动工艺目标或放宽阈值。
 
-{mdtable(versions,[('version','尝试组'),('attempts','任务数'),('geometry','独立几何通过'),('simulated','实际回放'),('isaac_pass','该次 Isaac 通过'),('final','最终采用')])}
+{mdtable(versions,[('version','尝试组'),('attempts','任务数'),('reused_initial','复用历史初始'),('geometry','独立几何通过'),('simulated','实际回放'),('isaac_pass','该次 Isaac 通过'),('final','最终采用')])}
+
+数值救援复用 R12_W023/W024 的已有 K175/80、seed 1、50 s 输出与候选池，并继续按本轮 20 mm 流程检查；不重复计算已保存初始失败，其历史初始耗时在时间表中单列。
 
 主配置选择分类：`{json.dumps(s['primary_selections'],ensure_ascii=False)}`。其中 V4.2 四条修正直接复用其已验证结果；其原小间距路径仍进入初始敏感性统计。各任务全部耗时见 [planning_timing.csv](../results/aggregate/v5/planning_timing.csv) 和 [all_attempts.csv](../results/aggregate/v5/all_attempts.csv)。
 
@@ -68,7 +74,7 @@ R11_W058、R21_W055 初次独立加密 TCP 位置误差分别约 0.100866、0.25
 
 ## 5. 未通过任务与结论
 
-下面列出每个最终未通过窗口在实际尝试中出现的诊断标记；同一任务可能同时存在候选不足、位姿、连续性或几何问题，标记是运行证据，不是“无解”的数学证明。完整逐次字段、缺候选节点数、误差和步长见 [attempt_diagnostics.csv](../results/aggregate/v5/attempt_diagnostics.csv)。
+下面列出每个最终未通过窗口在实际尝试中出现的诊断标记；同一任务可能同时存在候选不足、位姿、连续性或几何问题，标记是运行证据，不是“无解”的数学证明。全部 162 条初始诊断见 [initial_diagnostics.csv](../results/aggregate/v5/initial_diagnostics.csv)；完整逐次字段、缺候选节点数、误差和步长见 [attempt_diagnostics.csv](../results/aggregate/v5/attempt_diagnostics.csv)。
 
 {mdtable(failed_table,[('task','未通过窗口'),('flags','实际诊断')]) if failed_table else '本轮没有最终未通过窗口。'}
 
@@ -82,7 +88,9 @@ V5 证据支持当前名义机器人及已建模车身范围内、更广任务�
 
 恢复入口：`v5_initial_queue.py`、`v5_collect.py`、`v5_reselect_ready.py`、`v5_validate_worker.py`、`v5_containment.py`、`v5_rescue_coordinator.py`、`v5_finish_dense_rescues.py`、`v5_combined_simulation_queue.py` 和 `v5_isaac_batch.py`。进度由 `v5_status.py` 查看；完成项输入/产物 SHA256 一致才复用。日志保留实际参数、PID、退出码与中断记录，运行顺序见 [V5_experiment_notes.md](V5_experiment_notes.md)。原始资产、既有环境、权重和拓扑缓存是授权本机/服务器的私有依赖。
 
-最终重建：`PYTHONPATH=src envs/planning/bin/python scripts/analyze_v5.py --final`，再运行 `verify_v5_references.py`、`v5_figures.py` 和 `v5_write_report.py`。私人增量归档由 `package_v5.py` 生成并逐文件 SHA256 核验；不得将归档、CAD、路径、USD、视频公开上传。
+25 项项目测试通过；另保存四组保护/预算控制和五组反例复用控制。来源核验覆盖 481 份固定输入/历史产物、21 个原始文件、三个干净官方代码树及既有模型。`verify_v5_references.py` 核对原始目标到仿真测量的链条，`verify_v5_geometry.py` 逐项核对同一关节命令、查询哈希、零相交和全部区间的无缝覆盖。
+
+最终重建：`PYTHONPATH=src envs/planning/bin/python scripts/analyze_v5.py --final`，再运行 `verify_v5_references.py`、`verify_v5_geometry.py`、`v5_figures.py` 和 `v5_write_report.py`。私人增量归档由 `package_v5.py` 生成并逐文件 SHA256 核验；不得将归档、CAD、路径、USD、视频公开上传。
 
 ![V5 全量覆盖](../results/aggregate/v5/V5_coverage.png)
 ![V5 间距敏感性](../results/aggregate/v5/V5_clearance_sensitivity.png)
