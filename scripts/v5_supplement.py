@@ -57,7 +57,13 @@ def select(a,out,cfg):
             if robot is None:robot=jrl_robot(ROOT/'assets/assumption_robot/robot.urdf')
             data=load(ROOT/row['target'])
             if base is None or not np.array_equal(base,data['T_C_B0']):
-                base=data['T_C_B0'];scene=ClearanceScene(robot,base,.020);scene.state(np.mean(robot.actuated_joints_limits,axis=1));scene.distances(np.mean(robot.actuated_joints_limits,axis=1))
+                base=data['T_C_B0']
+                if scene is None:
+                    scene=ClearanceScene(robot,base,.020);scene.state(np.mean(robot.actuated_joints_limits,axis=1));scene.distances(np.mean(robot.actuated_joints_limits,axis=1))
+                else:
+                    # Same meshes and BVHs; only the documented station-to-base transform changes.
+                    transform=np.linalg.inv(base)
+                    for geometry in scene.geometries+scene.lod:geometry.setCurrentTransform(transform[:3,:3].T.ravel().tolist(),transform[:3,3].tolist())
             dest=out/'reselection'/task;m=repair(row,robot,scene,dest);path=str((dest/'path.npz').relative_to(ROOT));okay=m['success'];seconds=m['incremental_seconds'];existing=None
             kind='supplement_DP' if m['accepted_stage']=='DP' else 'supplement_optimization' if okay else 'supplement_failed'
         selected[task]=dict(task=task,path=path,sha256=sha(ROOT/path),surface_online_passed=okay,kind=kind,
