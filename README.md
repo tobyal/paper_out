@@ -2,13 +2,15 @@
 
 Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](docs/repository_contents.md)。
 
+2026-12-09 当前工作为 **V5 全部 162 条工业几何规划与运动学仿真验证**，已实际启动。复用 V4.2 的 33 条，新增 129 条，保持权重、名义模型、590 mm TCP、20 mm 最终环境间距及 0.1 mm/0.1° 验收阈值。详细协议与恢复入口见 [V5 实验记录](docs/V5_experiment_notes.md)和[进度](docs/PROGRESS.md)。新实验使用独立 `results/v5`，旧图表及历史结果继续冻结；以下图表整理阶段的“没有新增实验”是历史记录，最终 V5 统计尚待队列完成。
+
 最新投稿图表已冻结为 **8 张正文图＋5 张表**：[图号与中文图注](results/paper_submission_8fig/FIGURE_INDEX.md)、[正文表及数据来源](results/paper_submission_8fig/TABLE_INDEX.md)、[冻结记录](docs/PAPER_SUBMISSION_FREEZE.md)。按新版五章结构进入论文撰写，突出 TCP 有界尺度优化和网格间距/区间验证。PDF/SVG/600 dpi PNG 共24个格式文件，5组公开图、3组私有工业图；没有新增训练、规划、实验或CAD渲染。授权本机写作入口为 `../paper/ori/main.md`。
 
 原 [paper_final_v3 的16组完整图](results/paper_final_v3/FIGURE_INDEX.md)继续作为历史及补充证据保留，[补充资料索引](results/paper_submission_8fig/SUPPLEMENTARY_INDEX.md)提供原文件入口。
 
 图7已按最新要求修订为“几何间距约束下的机器人构型优化对比”，采用R12_W002/R22_W024的同节点候选重选前后构型。正文集中于几何间距、构型重选和区间验证；基本网格反馈仅作基线背景，原intersection案例继续保存在历史资料中。其余七张图不变。
 
-研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前任务书为 [V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)，Master、V2、V3 保留为历史参考，主线为 Industrial Nominal Simulation。
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前以用户 V5 指令为准，[V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)、V4.2、Master、V2、V3 保留为历史依据，主线仍为 Industrial Nominal Simulation。
 
 2026-12-04 已按用户追加要求完成 [V4.2 碰撞研究](docs/V42_collision_report.md)：复查 33 条任务的 Flow/数值保存路径，新增源/显示间距、关节插值区间和包含复核；只重规划四条间距不足的 Flow 路径，四条均完成同源 Isaac 验证。20 mm 名义环境间距下，两方法最终均 31/33。采用 V4.2 碰撞接受流程，原 V4.1 研究结果保持历史原状；没有新训练或全 162 条重跑。公开结果在 `results/aggregate/v42`，私有 q/几何证据/截图和视频在 `results/v42`。
 
