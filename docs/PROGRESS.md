@@ -1,5 +1,7 @@
 # 当前进度：Ori2 正文 11 图精排
 
+2026-12-08：按用户指定更新本机 `paper/ori2/main.md` 所引用的图1。用已有车身斜视、162 条 RAPID 参考路径和机器人保存构型生成 175 × 86 mm 左右双图，标出 590 mm 名义偏移。原文件名及 PNG/PDF/SVG 引用沿用。复现入口 `scripts/paper_ori2_fig1_two_panel.py`，服务器私有成品在 `results/paper_ori2_11fig_private/fig01_two_panel`。
+
 2026-12-08：按逐图意见完成 Ori2 精排。Fig.1–5、9–11 高度分别为 144、132、124、111、156、122、135、154 mm。Fig.3 使用保存细化候选的真实 STL 连杆网格及统一视图，候选行与瓶颈 DP 示意颜色对应。Fig.5 回查原筛选 659/768、20 mm 源/LOD 联合筛选 602/768，两个保存 DP 输出逐节点回配候选池第 18 行和第 55 行。Fig.6 标明 50 s 终点和等耗时线，Fig.7 三格式原字节复用，Fig.8 补全阈值单位。
 
 Fig.10 在同相机构型嵌入原始源网格最近点细节，Fig.11 仅对三组保存关节状态调整相机，复用四条修正路径全部 238 个实测状态。私有成品位于 `results/paper_ori2_11fig_private/figures_refined`，本机对应 `paper/ori2/figures_11_refined`。正文副本为 `main_三项创新_11图精排版.md`。
