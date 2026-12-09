@@ -1,0 +1,5 @@
+task,projected_seed_rows,pose_valid_states,qualified_states,remaining_gaps,wall_seconds,accepted
+R11_W009,160,14175,11290,5,50.12092248722911,False
+R11_W043,222,6216,2925,13,51.29177190549672,False
+R21_W015,216,5832,1835,17,50.446499563753605,False
+R21_W044,176,14900,10791,17,50.14883169345558,False

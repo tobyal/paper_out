@@ -1,0 +1,53 @@
+{
+  "base_commit": "fc229b4",
+  "status": "COMPLETED",
+  "v5_original": 141,
+  "population": 162,
+  "failures_studied": 21,
+  "classes": {
+    "sampled_gap_no_global_certificate": 7,
+    "nominal_wrist_constraint_conflict": 13,
+    "validated_hybrid_cached_rescue": 1
+  },
+  "newly_accepted": 1,
+  "cumulative_with_supplement": 142,
+  "v5_hash_check": {
+    "verified": 5629,
+    "sha256_manifest": "7b3f6ae4d7e63b2b7d9ed0737dacb1088f392d3d185938b631ed409415e90436",
+    "status": "PASSED",
+    "base_commit": "f28c3a8f15e10611f41c526da608592dfc3db6af"
+  },
+  "wrist_crosscheck_states": 2137,
+  "task": "R11_W030",
+  "states": 885,
+  "isaac_position_max_mm": 0.003890408007034642,
+  "isaac_orientation_max_deg": 9.579700130760049e-05,
+  "source_interval_lower_mm": 147.53389029239722,
+  "lod_interval_lower_mm": 148.02349754045363,
+  "self_interval_lower_mm": 0.8694491516115969,
+  "source_sampled_min_mm": 150.54083034087913,
+  "max_rail_step_mm": 1.0540485382080078,
+  "max_joint_step_deg": 0.2622109622367895,
+  "selection_provenance": {
+    "numeric175": 102,
+    "flow175": 5,
+    "flow64": 8
+  },
+  "step_ratio_by_pool": {
+    "flow64": 26.31445076138403,
+    "flow175": 3.1117260456085205,
+    "numeric175": 1.3100028038024902,
+    "flow_only_union": 3.1102895736694336,
+    "all_pools": 0.9204506874084473
+  },
+  "target_sha256": "a279c499e156534de9253393416390d68f6e1231caabf86dbdeb543971f0a32c",
+  "reference_sha256": "0946546a7624bda66868915c2e7a50690a34e57a835bec69068fbb68374142a8",
+  "measurement_sha256": "b465f2c797e7e5f95eab685e9fa81551aa3eb80cc3403ae18940f0c405579a9f",
+  "diagnostic_controls": {
+    "status": "PASSED",
+    "brute_force_graphs": 24,
+    "rail_branch_round_trips": 75,
+    "max_branch_error_rad": 6.061817714453355e-14,
+    "source_sha256": "33b1099dc462f459684f4c2a7ef8efa3e07f546c89b117f6c0a2f3ddcf695987"
+  }
+}
