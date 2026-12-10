@@ -1,0 +1,37 @@
+{
+  "paired": {
+    "reflection_position_max_mm": 11.8595508123579,
+    "reflection_axis_max_deg": 0.4256279922830815
+  },
+  "closure_zip_members": 132,
+  "closure_static_usd": [
+    {
+      "meshes": 1,
+      "time_samples": 0,
+      "up_axis": "Y",
+      "metres_per_unit": 0.01
+    },
+    {
+      "meshes": 1,
+      "time_samples": 0,
+      "up_axis": "Y",
+      "metres_per_unit": 0.01
+    }
+  ],
+  "operations": {
+    "R12_W008": {
+      "program_points": 3,
+      "reference_nodes": 16,
+      "explicit_panel_signals": 0,
+      "source_door_hit_queries": 0
+    },
+    "R22_W019": {
+      "program_points": 3,
+      "reference_nodes": 16,
+      "explicit_panel_signals": 0,
+      "source_door_hit_queries": 24
+    }
+  },
+  "closure_timing_confirmed": false,
+  "target_triangle_assignment_confirmed": false
+}

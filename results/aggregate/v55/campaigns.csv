@@ -1,0 +1,8 @@
+campaign,windows,main_replay,gun_surface_free,full,strict_full,states,gains,losses
+v54_strict,162,162,157,154,154,12207,0,6
+v54_process,162,162,161,160,154,12162,0,0
+fixed180,162,162,161,160,154,12156,0,0
+variable,162,162,161,160,154,12162,0,0
+tilt15,162,162,162,160,154,12184,0,0
+tilt20,162,162,162,162,154,12221,2,0
+final,162,162,162,162,154,12221,2,0
