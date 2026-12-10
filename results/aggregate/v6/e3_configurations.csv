@@ -1,0 +1,5 @@
+configuration,total,positive_kinematic,node_pass,interval_pass,interval_audits,interval_rejections,stage_median_s,qualification_median_s,postcheck_median_s,with_augmentation,stage_augmented_median_s,additional_arm_interval_queries,additional_gun_interval_queries,paths_with_additional_interval_queries
+G0,162,159,119,,0,0,0.018132689408957958,,0.020880328491330147,0,,0,0,0
+G1,162,142,142,,0,0,0.013753349892795086,0.9912619851529598,0.016469405964016914,0,,0,0,0
+G2,162,147,147,147,147,0,0.002439107745885849,,0.016593522392213345,11,18.533839417621493,272,550,23
+G3,162,147,147,147,147,0,11.729244012385607,,0.016593522392213345,11,18.533839417621493,272,550,23

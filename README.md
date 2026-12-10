@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-10 [V6 核心算法整合与全量消融](docs/V6_research_report.md)已完成。固定 180 mm、原始姿态条件下，核心流程通过 147/162 条，本轮解析分支补解 5 条，复用历史严格命令 2 条，严格组共 154/162 条。另 8 条使用既有工艺调整。162 条均通过主链、整枪 20 mm 几何和实际 Isaac Sim 回放，共 11,365 个加密命令状态。[实验数据](results/aggregate/v6/summary.json) · [逐路径验收](results/aggregate/v6/e5_task_results.csv) · [复现](docs/V6_experiment_notes.md)
+
 2026-12-10 [V5.5 连续工艺冗余与全量救援](docs/V55_research_report.md)在 40–180 mm、合成倾斜不超过 20° 的独立探索范围内恢复 R12_W008 和 R22_W019。162 条路径均通过整枪 20 mm 几何和实际 Isaac Sim 运动学验收。两条补解仍有提前射线命中，工序状态和工艺窗口待现场确认。[逐路径结果](results/aggregate/v55/task_results.csv) · [复现](docs/V55_experiment_notes.md)
 
 2026-12-10 [V5.4 整枪避碰与工艺冗余](docs/V54_research_report.md)完成 162 条路径全量 Isaac Sim 回放。80 mm 名义距离下增加 Spin 后，147 条通过整枪 20 mm 和全部仿真验收。180 mm 独立探索组严格跟踪原姿态通过 154 条，允许工艺冗余时通过 160 条。后者仅余一条整枪相交，另有一条间距不足。枪体 CAD 已完整装配至 Isaac Sim 法兰，工作距离和工艺窗口待现场确认。[逐条结果](results/aggregate/v54/task_results.csv) · [复现](docs/V54_experiment_notes.md)
@@ -24,7 +26,7 @@ Git 仓库的提交范围及子模块获取方式见 [repository_contents.md](do
 
 图7已按最新要求修订为“几何间距约束下的机器人构型优化对比”，采用R12_W002/R22_W024的同节点候选重选前后构型。正文集中于几何间距、构型重选和区间验证；基本网格反馈仅作基线背景，原intersection案例继续保存在历史资料中。其余七张图不变。
 
-研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前以用户 V5 指令为准，[V4.1](docs/Codex_CppFlow_Paper_Supplementary_Experiments_V4_1.md)、V4.2、Master、V2、V3 保留为历史依据，主线仍为 Industrial Nominal Simulation。
+研究方向是 ICRA 2024 CppFlow + 官方 IKFlow/JRL，在 ABB IRB4400/L10-253 + 外轴、原始涂装工站轨迹上研究规划与 Isaac Sim 验证。当前以 V6 的核心算法和全量消融实验为准，主线为 Industrial Nominal Simulation。早期版本提供方法及历史实验依据。
 
 2026-12-04 已按用户追加要求完成 [V4.2 碰撞研究](docs/V42_collision_report.md)：复查 33 条任务的 Flow/数值保存路径，新增源/显示间距、关节插值区间和包含复核；只重规划四条间距不足的 Flow 路径，四条均完成同源 Isaac 验证。20 mm 名义环境间距下，两方法最终均 31/33。采用 V4.2 碰撞接受流程，原 V4.1 研究结果保持历史原状；没有新训练或全 162 条重跑。公开结果在 `results/aggregate/v42`，私有 q/几何证据/截图和视频在 `results/v42`。
 
