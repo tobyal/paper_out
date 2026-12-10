@@ -1,0 +1,9 @@
+tool,clock_deg,rail_ik,selected
+45,0,54,True
+45,90,36,False
+45,180,22,False
+45,270,33,False
+75,0,10,False
+75,90,32,False
+75,180,89,True
+75,270,39,False

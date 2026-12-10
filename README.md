@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-10 [V5.3 三喷嘴模型研究](docs/V53_research_report.md)从 STEP 提取三组喷嘴方向。以共用 80 mm 名义工作距离重算全部 162 条，主链几何和 Isaac Sim TCP 回放通过 162 条。追加整枪对车身 20 mm 区间要求后，135 条满足、22 条间距不足、5 条相交。工作距离及安装配准待标定。[逐条清单](results/aggregate/v53/task_results.csv) · [整枪接触定位](results/aggregate/v53/gun_contacts.csv) · [复现](docs/V53_experiment_notes.md)
+
 [V5.2 困难路径救援报告](docs/V52_research_report.md)记录了 20 条剩余工艺窗口的结果。原 590 mm 模型累计通过 142/162 条完整路径，三个局部区段新增通过 20 mm 几何检查和实际 Isaac 回放。五种工具配置各完成 162 条腕部筛查。[结果清单](results/aggregate/v52/whole_path_status.csv) · [实验复现](docs/V52_experiment_notes.md)
 
 2026-12-09 [V5.1 失败路径补充研究](docs/V51_failure_report.md)：21 条中，R11_W030 使用混合缓存候选新增通过 885 状态 Isaac 回放；13 条在名义模型下存在确定的腕部间距冲突，另 7 条的被试瓶颈仍未补解。V5 独立结果为 141/162，计入新增救援为 142/162。

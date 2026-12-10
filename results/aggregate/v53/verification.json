@@ -1,0 +1,34 @@
+{
+  "tasks": 162,
+  "replayed": 162,
+  "gun_decision": {
+    "over_20_mm": 135,
+    "under_margin": 22,
+    "intersection": 5
+  },
+  "states": 12572,
+  "audited_reference_nodes": 5796,
+  "fcl_queries": 23596,
+  "failed_projection_branches": [
+    {
+      "task": "R21_W035",
+      "branches": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "distinct_replays": 439,
+  "replay_status": {
+    "PASSED": 439
+  },
+  "selected": "uniform_standoff",
+  "historical_files": 1136
+}

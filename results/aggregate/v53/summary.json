@@ -1,0 +1,129 @@
+{
+  "complete": true,
+  "selected": "uniform_standoff",
+  "configurations": [
+    {
+      "configuration": "V52_replay",
+      "passed": 142,
+      "gains": 0,
+      "losses": 0,
+      "states": 11507,
+      "position_max_mm": 0.09224483829471507,
+      "rotation_max_deg": 0.020137514027038925,
+      "source_lower_mm": 20.000013611099657,
+      "lod_lower_mm": 20.028318223930036,
+      "self_lower_mm": 0.5297314989809269,
+      "gun_hit_windows": 84,
+      "gun_command_hit_windows": null,
+      "gun_interval_over_20": 3
+    },
+    {
+      "configuration": "frame_sensitivity",
+      "passed": 160,
+      "gains": 18,
+      "losses": 0,
+      "states": 12645,
+      "position_max_mm": 0.09140267966061193,
+      "rotation_max_deg": 0.022719780142328224,
+      "source_lower_mm": 20.000013611099657,
+      "lod_lower_mm": 20.028318223930036,
+      "self_lower_mm": 0.5297314989809269,
+      "gun_hit_windows": null,
+      "gun_command_hit_windows": null,
+      "gun_interval_over_20": null
+    },
+    {
+      "configuration": "CAD_relative",
+      "passed": 160,
+      "gains": 20,
+      "losses": 2,
+      "states": 13761,
+      "position_max_mm": 0.09140267966061193,
+      "rotation_max_deg": 0.020137514027038925,
+      "source_lower_mm": 20.000013611099657,
+      "lod_lower_mm": 20.028318223930036,
+      "self_lower_mm": 0.5297314989809269,
+      "gun_hit_windows": 92,
+      "gun_command_hit_windows": 92,
+      "gun_interval_over_20": null
+    },
+    {
+      "configuration": "CAD_75_standoff",
+      "passed": 162,
+      "gains": 20,
+      "losses": 0,
+      "states": 13728,
+      "position_max_mm": 0.09140267966061193,
+      "rotation_max_deg": 0.020137514027038925,
+      "source_lower_mm": 20.000013611099657,
+      "lod_lower_mm": 20.028318223930036,
+      "self_lower_mm": 0.5297314989809269,
+      "gun_hit_windows": 81,
+      "gun_command_hit_windows": 81,
+      "gun_interval_over_20": null
+    },
+    {
+      "configuration": "uniform_standoff",
+      "passed": 162,
+      "gains": 20,
+      "losses": 0,
+      "states": 12572,
+      "position_max_mm": 0.016071956312557027,
+      "rotation_max_deg": 0.008370807369432673,
+      "source_lower_mm": 20.000197191683224,
+      "lod_lower_mm": 20.002722133417205,
+      "self_lower_mm": 0.5639210030432343,
+      "gun_hit_windows": 5,
+      "gun_command_hit_windows": 5,
+      "gun_interval_over_20": 135
+    }
+  ],
+  "by_tool": {
+    "0": {
+      "total": 116,
+      "passed": 116,
+      "gun_hits": 2,
+      "states": 9318
+    },
+    "45": {
+      "total": 18,
+      "passed": 18,
+      "gun_hits": 0,
+      "states": 447
+    },
+    "75": {
+      "total": 28,
+      "passed": 28,
+      "gun_hits": 3,
+      "states": 2807
+    }
+  },
+  "methods": {
+    "cached-rail analytic branch continuation": 18,
+    "IKFlow + 40 TCP LM + physical DP + fixed-rail projection": 144
+  },
+  "recovered": [
+    "R11_W006",
+    "R11_W007",
+    "R11_W008",
+    "R11_W009",
+    "R11_W031",
+    "R11_W043",
+    "R11_W048",
+    "R11_W049",
+    "R12_W023",
+    "R12_W024",
+    "R21_W003",
+    "R21_W015",
+    "R21_W020",
+    "R21_W021",
+    "R21_W041",
+    "R21_W042",
+    "R21_W043",
+    "R21_W044",
+    "R22_W015",
+    "R22_W016"
+  ],
+  "lost": [],
+  "private_archive_v52_verified": 1136
+}

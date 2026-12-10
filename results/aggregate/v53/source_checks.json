@@ -1,0 +1,11 @@
+{
+  "matched_files": 21,
+  "rapid_modules": 4,
+  "explicit_ecco_moves": 729,
+  "consecutive_tool_changes": 31,
+  "shared_target_names": 0,
+  "tool_or_workobject_declarations": 0,
+  "programmed_target_instances": 535,
+  "reference_nodes": 5796,
+  "gun_faces": 104377
+}

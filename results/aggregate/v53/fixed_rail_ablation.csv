@@ -1,0 +1,11 @@
+model,subset,n,ik,upstream,wrist,jointly_clear,wrist_upper_conflicts
+shared,raw,143,130,86,103,86,22
+shared,witness,20,15,0,6,0,13
+translation,raw,143,131,88,101,88,31
+translation,witness,20,17,3,5,3,13
+rotation,raw,143,143,131,141,131,2
+rotation,witness,20,20,16,20,16,0
+relative,raw,143,143,131,141,131,0
+relative,witness,20,20,16,20,16,0
+native,raw,143,143,131,141,131,0
+native,witness,20,20,16,20,16,0
