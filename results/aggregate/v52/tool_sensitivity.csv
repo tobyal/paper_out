@@ -1,0 +1,6 @@
+config,translation_x_mm,translation_y_mm,translation_z_mm,tasks,wrist_conflicts,newly_blocked,reopened,variant_planning_attempts
+nominal590,0.0,0.0,590.0,162,13,,,0
+minus_plate,0.0,0.0,580.0,162,14,R21_W020,,2
+plus_plate,0.0,0.0,600.0,162,13,,,2
+axial_envelope,0.0,0.0,590.238464,162,13,,,7
+eccentric_envelope,8.804482,-5.8728110000000004,590.238464,162,14,R21_W020,,2

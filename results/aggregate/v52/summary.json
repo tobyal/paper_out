@@ -1,0 +1,202 @@
+{
+  "population": 162,
+  "v5": 141,
+  "v51_cumulative": 142,
+  "whole_paths_new": 0,
+  "whole_paths_cumulative": 142,
+  "whole_paths_failed": 20,
+  "new_whole_path_isaac_runs": 0,
+  "robot_passed": {
+    "R11": 49,
+    "R12": 22,
+    "R21": 49,
+    "R22": 22
+  },
+  "newly_filled_missing_nodes": 3,
+  "continuous_nodes": 39,
+  "continuous_trials": 15611,
+  "local_added_states_fcl_checked": 308,
+  "max_distance_disagreement_mm": 9.64561763794336e-13,
+  "local_replays": [
+    {
+      "run": "segments",
+      "segment": "R11_W009_20_21",
+      "states": 9,
+      "source_lower_mm": 20.03313843095144,
+      "lod_lower_mm": 20.250863310583046,
+      "self_lower_mm": 1.5132935126529061,
+      "fcl_queries": 22,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": false,
+      "position_max_mm": 0.10016644728257192,
+      "rotation_max_deg": 0.09992041726267985,
+      "joint_and_sim_pass": false,
+      "reference_sha256": "afeaf48c8c850cc0b5540b533e5d4dcf72dd3557618b775094e2870f8f2fef33",
+      "measurement_sha256": "984b6a072eb7695b47f7863c2a37af10f50acae4fa48e6585dba685f2ad3db1a"
+    },
+    {
+      "run": "segments",
+      "segment": "R11_W043_12_13",
+      "states": 9,
+      "source_lower_mm": 20.014333316173257,
+      "lod_lower_mm": 20.004216443161955,
+      "self_lower_mm": 1.4932648563868944,
+      "fcl_queries": 34,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": false,
+      "position_max_mm": 0.10022962677420805,
+      "rotation_max_deg": 0.09989923498819823,
+      "joint_and_sim_pass": false,
+      "reference_sha256": "1c99f64bbfdd87ffdf083dc1520b35fcc47d780cd7796546ce32267c95f0c38e",
+      "measurement_sha256": "6992fce28029e46acc208280ce35e0f57b58470545bc68322763a26e30c70bf4"
+    },
+    {
+      "run": "segments",
+      "segment": "R21_W044_30_31",
+      "states": 9,
+      "source_lower_mm": 20.00729771896704,
+      "lod_lower_mm": 20.144641265874107,
+      "self_lower_mm": 1.4850398505746931,
+      "fcl_queries": 22,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": false,
+      "position_max_mm": 0.10146623904456539,
+      "rotation_max_deg": 0.09987026882747645,
+      "joint_and_sim_pass": false,
+      "reference_sha256": "2dc35f13e36a87d7d3173ad6f6c3a39a5b97e48cb5337e843152805ae331cbb4",
+      "measurement_sha256": "f8444a71726c09345c51a0293afbdd34456a77c4db27cc58efc2ca10e2df2960"
+    },
+    {
+      "run": "segments_trim",
+      "segment": "R11_W009_20_21",
+      "states": 9,
+      "source_lower_mm": 20.0120911047847,
+      "lod_lower_mm": 20.229728682678445,
+      "self_lower_mm": 1.5116000176623696,
+      "fcl_queries": 22,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": true,
+      "position_max_mm": 0.08074109729940504,
+      "rotation_max_deg": 0.09703554799681262,
+      "joint_and_sim_pass": true,
+      "reference_sha256": "1cbc893b792a28ad5e08f97c8d523f0625979e43fc439e82d3e2477c9a75c2a2",
+      "measurement_sha256": "15dcf71a9cea0e5214190d3c2589c47f27d151ce751e6d3641f11046374fdaf9"
+    },
+    {
+      "run": "segments_trim",
+      "segment": "R11_W043_12_13",
+      "states": 9,
+      "source_lower_mm": 20.010653249490442,
+      "lod_lower_mm": 20.007719654238034,
+      "self_lower_mm": 1.493264856386767,
+      "fcl_queries": 38,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": true,
+      "position_max_mm": 0.08016531133612405,
+      "rotation_max_deg": 0.09701722727897368,
+      "joint_and_sim_pass": true,
+      "reference_sha256": "9b28320bb2df4c750c9b7b226616a8763d9030a0aa8196c03d327d8b74cde876",
+      "measurement_sha256": "a3d89d012ea4d17d2b796ea8d9794fa10fee2e7bceeae63d1e5c76f590154ca9"
+    },
+    {
+      "run": "segments_trim",
+      "segment": "R21_W044_30_31",
+      "states": 9,
+      "source_lower_mm": 20.00728102505209,
+      "lod_lower_mm": 20.127260780228436,
+      "self_lower_mm": 1.4857630894398384,
+      "fcl_queries": 25,
+      "clearance_pass": true,
+      "containment_pass": true,
+      "sim_pass": true,
+      "position_max_mm": 0.08201991570045992,
+      "rotation_max_deg": 0.09696548926284439,
+      "joint_and_sim_pass": true,
+      "reference_sha256": "e5ccc8f683fa356d3970cd4b3e0973d76dde30e2b1a8e007a76b456318058297",
+      "measurement_sha256": "d32f7be6ce86a1b023a83cdd8730824d9a3fd3a9ba4103b63b8fbfc529cc6e06"
+    }
+  ],
+  "tool_sensitivity": [
+    {
+      "config": "nominal590",
+      "translation_x_mm": 0.0,
+      "translation_y_mm": 0.0,
+      "translation_z_mm": 590.0,
+      "tasks": 162,
+      "wrist_conflicts": 13,
+      "newly_blocked": "",
+      "reopened": "",
+      "variant_planning_attempts": 0
+    },
+    {
+      "config": "minus_plate",
+      "translation_x_mm": 0.0,
+      "translation_y_mm": 0.0,
+      "translation_z_mm": 580.0,
+      "tasks": 162,
+      "wrist_conflicts": 14,
+      "newly_blocked": "R21_W020",
+      "reopened": "",
+      "variant_planning_attempts": 2
+    },
+    {
+      "config": "plus_plate",
+      "translation_x_mm": 0.0,
+      "translation_y_mm": 0.0,
+      "translation_z_mm": 600.0,
+      "tasks": 162,
+      "wrist_conflicts": 13,
+      "newly_blocked": "",
+      "reopened": "",
+      "variant_planning_attempts": 2
+    },
+    {
+      "config": "axial_envelope",
+      "translation_x_mm": 0.0,
+      "translation_y_mm": 0.0,
+      "translation_z_mm": 590.238464,
+      "tasks": 162,
+      "wrist_conflicts": 13,
+      "newly_blocked": "",
+      "reopened": "",
+      "variant_planning_attempts": 7
+    },
+    {
+      "config": "eccentric_envelope",
+      "translation_x_mm": 8.804482,
+      "translation_y_mm": -5.8728110000000004,
+      "translation_z_mm": 590.238464,
+      "tasks": 162,
+      "wrist_conflicts": 14,
+      "newly_blocked": "R21_W020",
+      "reopened": "",
+      "variant_planning_attempts": 2
+    }
+  ],
+  "calibrated_replacement_identified": false,
+  "alternative_full_population_motion_success": null,
+  "private_hash_checks": [
+    {
+      "version": "v5",
+      "verified": 5607,
+      "manifest_sha256": "7b3f6ae4d7e63b2b7d9ed0737dacb1088f392d3d185938b631ed409415e90436"
+    },
+    {
+      "version": "v51",
+      "verified": 133,
+      "manifest_sha256": "de8d12787615d77d1169507f43a416b8d7b78450a100bb9e797d44e1482f304f"
+    }
+  ],
+  "tool_usage": {
+    "ECCO_0_50_NEW": 116,
+    "ECCO_75_50_NEW": 28,
+    "ECCO_45_50_NEW": 18
+  },
+  "test_command_passed": 25,
+  "variant_trial_count": 13
+}
