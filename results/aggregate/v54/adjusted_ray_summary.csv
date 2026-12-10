@@ -1,0 +1,8 @@
+task,nodes,hits,different_first_part,original_hit_missing,adjusted_first_before_reference,median_first_mm
+R11_W006,12,12,0,0,0,15.79985
+R11_W007,22,22,1,0,0,40.56065
+R11_W031,39,39,0,0,0,12.6929
+R12_W008,16,16,0,0,16,-147.45645000000002
+R21_W003,37,37,0,0,0,6.6182
+R21_W041,12,12,0,0,0,7.971850000000002
+R21_W042,23,23,0,0,0,4.1165

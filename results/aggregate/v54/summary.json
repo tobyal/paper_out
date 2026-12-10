@@ -1,0 +1,127 @@
+{
+  "campaigns": [
+    {
+      "campaign": "v53_rechecked",
+      "windows": 162,
+      "main_replay": 162,
+      "gun_surface_free": 157,
+      "gun_margin_pass": 135,
+      "gun_self_pass": 162,
+      "full": 135,
+      "strict_pose": 162,
+      "process_pose": 162,
+      "states": 12572,
+      "gains": 0,
+      "losses": 0,
+      "failures": {
+        "gun_under_20_mm": 22,
+        "gun_vehicle_intersection": 5
+      }
+    },
+    {
+      "campaign": "nominal_strict",
+      "windows": 162,
+      "main_replay": 162,
+      "gun_surface_free": 157,
+      "gun_margin_pass": 135,
+      "gun_self_pass": 162,
+      "full": 135,
+      "strict_pose": 162,
+      "process_pose": 162,
+      "states": 12572,
+      "gains": 0,
+      "losses": 0,
+      "failures": {
+        "gun_under_20_mm": 22,
+        "gun_vehicle_intersection": 5
+      }
+    },
+    {
+      "campaign": "nominal_process",
+      "windows": 162,
+      "main_replay": 162,
+      "gun_surface_free": 157,
+      "gun_margin_pass": 147,
+      "gun_self_pass": 162,
+      "full": 147,
+      "strict_pose": 142,
+      "process_pose": 162,
+      "states": 12534,
+      "gains": 12,
+      "losses": 0,
+      "failures": {
+        "gun_under_20_mm": 10,
+        "gun_vehicle_intersection": 5
+      }
+    },
+    {
+      "campaign": "expanded_strict",
+      "windows": 162,
+      "main_replay": 162,
+      "gun_surface_free": 157,
+      "gun_margin_pass": 154,
+      "gun_self_pass": 162,
+      "full": 154,
+      "strict_pose": 162,
+      "process_pose": 162,
+      "states": 12207,
+      "gains": 19,
+      "losses": 0,
+      "failures": {
+        "gun_under_20_mm": 2,
+        "gun_vehicle_intersection": 5,
+        "interval_uncertified": 1
+      }
+    },
+    {
+      "campaign": "expanded_process",
+      "windows": 162,
+      "main_replay": 162,
+      "gun_surface_free": 161,
+      "gun_margin_pass": 160,
+      "gun_self_pass": 162,
+      "full": 160,
+      "strict_pose": 155,
+      "process_pose": 162,
+      "states": 12162,
+      "gains": 25,
+      "losses": 0,
+      "failures": {
+        "gun_under_20_mm": 1,
+        "gun_vehicle_intersection": 1
+      }
+    }
+  ],
+  "expanded_tool_distance_mm": {
+    "0": 180,
+    "45": 180,
+    "75": 180
+  },
+  "asset_faces": 104377,
+  "expanded_evidence": {
+    "selected_adjusted": 7,
+    "adjusted_full": 6,
+    "maximum_command_error_mm": 0.006521042544895638,
+    "maximum_command_error_deg": 0.001961297901383811,
+    "minimum_gun_20_lower_mm": 20.000400333319934,
+    "minimum_gun_arm_lower_mm": 4.362365214222678
+  },
+  "prior_model": "V5.3 nominal 80 mm",
+  "source_mount": {
+    "relative_constant": true,
+    "link": "link_6",
+    "step_radius_mm": 32.0,
+    "step_height_mm": 10.0,
+    "observed_contacts": 2356,
+    "outside_witness_count": 12,
+    "outside_triangle_vertex_count": 0,
+    "nonmount_triangles": 102537,
+    "nonmount_hit": false,
+    "nonmount_distance_mm": 9.760058710575022,
+    "passed": true,
+    "contact_radial_max_mm": 33.34421961671291,
+    "contact_axial_min_mm": 0.0,
+    "contact_axial_max_mm": 10.000000000000009,
+    "tolerance_mm": 0.05
+  }
+}

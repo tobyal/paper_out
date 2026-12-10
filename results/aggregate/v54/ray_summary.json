@@ -1,0 +1,16 @@
+{
+  "nodes": 5796,
+  "intercepts": 5775,
+  "nearest_abs_median_mm": 13.127099999999999,
+  "nearest_signed_median_mm": 13.0816,
+  "within_5_mm": 1249,
+  "within_20_mm": 4442,
+  "80": {
+    "intercepts": 5775,
+    "before_reference": 152
+  },
+  "180": {
+    "intercepts": 5775,
+    "before_reference": 157
+  }
+}

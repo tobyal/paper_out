@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-10 [V5.4 整枪避碰与工艺冗余](docs/V54_research_report.md)完成 162 条路径全量 Isaac Sim 回放。80 mm 名义距离下增加 Spin 后，147 条通过整枪 20 mm 和全部仿真验收。180 mm 独立探索组严格跟踪原姿态通过 154 条，允许工艺冗余时通过 160 条。后者仅余一条整枪相交，另有一条间距不足。枪体 CAD 已完整装配至 Isaac Sim 法兰，工作距离和工艺窗口待现场确认。[逐条结果](results/aggregate/v54/task_results.csv) · [复现](docs/V54_experiment_notes.md)
+
 2026-12-10 [V5.3 三喷嘴模型研究](docs/V53_research_report.md)从 STEP 提取三组喷嘴方向。以共用 80 mm 名义工作距离重算全部 162 条，主链几何和 Isaac Sim TCP 回放通过 162 条。追加整枪对车身 20 mm 区间要求后，135 条满足、22 条间距不足、5 条相交。工作距离及安装配准待标定。[逐条清单](results/aggregate/v53/task_results.csv) · [整枪接触定位](results/aggregate/v53/gun_contacts.csv) · [复现](docs/V53_experiment_notes.md)
 
 [V5.2 困难路径救援报告](docs/V52_research_report.md)记录了 20 条剩余工艺窗口的结果。原 590 mm 模型累计通过 142/162 条完整路径，三个局部区段新增通过 20 mm 几何检查和实际 Isaac 回放。五种工具配置各完成 162 条腕部筛查。[结果清单](results/aggregate/v52/whole_path_status.csv) · [实验复现](docs/V52_experiment_notes.md)

@@ -1,5 +1,7 @@
 # 当前进度：V5 全量工业几何规划与仿真已完成
 
+2026-12-10　[V5.4 整枪避碰与工艺冗余](V54_research_report.md)完成。80 mm 工艺冗余组 147/162，180 mm 独立探索组严格跟踪为 154/162，允许姿态调整后为 160/162。后者 162 条主链与回放通过、161 条整枪无相交、25 条新增完整通过、零退化。R12_W008 无相交但间距不足，R22_W019 仍与车门相交。实际回放共 406 个不同队列项，视口视频、完整枪体 USD 和命令保存在私有实验目录。[汇总](../results/aggregate/v54/summary.json) · [失败诊断](../results/aggregate/v54/failure_diagnosis.csv)
+
 2026-12-10　[V5.3 工具模型专项](V53_research_report.md)完成全量名义回归。共用 80 mm 工作距离下，144 条经生成式候选、TCP 细化、DP 及投影求解，18 条靠缓存外轴解析分支补解。162 条均通过主链几何和 Isaac Sim 回放，共 12,572 个状态。整枪与车身间距区间下界超过 20 mm 的有 135 条，其中 10 条来自原失败组。22 条间距不足，5 条有源网格相交。控制器 tooldata、枪体配准和工作距离仍待核实。[分层统计](../results/aggregate/v53/gun_intervals.csv) · [复现](V53_experiment_notes.md)
 
 2026-12-10　[V5.2 困难路径定向救援](V52_research_report.md)完成。原模型累计 142/162，新增完整路径 0 条。三个原空节点与邻节点接通，三段均保留初次超差和收紧内部目标后的实际回放。五种工具配置共完成 810 项腕部核查。[区段测量](../results/aggregate/v52/local_segment_validation.csv) · [20 条困难路径清单](../results/aggregate/v52/difficult_tasks.csv)

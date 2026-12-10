@@ -1,0 +1,10 @@
+{
+  "v53_files": 8187,
+  "tests": "25 passed, 2 warnings in 22.15s",
+  "distinct_new_replays": 244,
+  "baseline_replays": 162,
+  "plans": {
+    "cached-rail analytic branch continuation": 20,
+    "IKFlow + 40 TCP LM + physical DP + fixed-rail projection": 142
+  }
+}
