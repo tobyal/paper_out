@@ -1,0 +1,53 @@
+{
+  "scope": "industrial_nominal",
+  "seed": 1,
+  "planner_budget_s": 50,
+  "independent_audit_budget_s": 1800,
+  "independent_audit_queries": 12000,
+  "time_budgets_s": [
+    1,
+    2.5,
+    5,
+    10,
+    20,
+    50
+  ],
+  "work_distance_mm": 180,
+  "tcp_position_mm": 0.1,
+  "tcp_orientation_deg": 0.1,
+  "rail_coarse_mm": 20,
+  "joint_coarse_deg": 7,
+  "rail_replay_mm": 2,
+  "joint_replay_deg": 0.5,
+  "environment_clearance_mm": 20,
+  "B1": {
+    "k": 64,
+    "anytime": true,
+    "native_rerun": true,
+    "box_pitch_m": 0.75,
+    "gpu_ids": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  "Tesseract": {
+    "native_pipelines": {
+      "B2": "DescartesDPipeline",
+      "B3": "CartesianPipeline"
+    },
+    "rail_resolution_m": 0.018,
+    "native_threads": 2,
+    "pose_policy": "strict_nominal",
+    "geometry": "CAD-triangle meshes",
+    "trajopt_collision_evaluator": "LVS_DISCRETE",
+    "policy_seed": "joint-zero clipped to common domains",
+    "min_length": 2,
+    "trajopt_solver_budget_s": 40,
+    "worker_counts": {
+      "B2": 8,
+      "B3": 12
+    }
+  }
+}

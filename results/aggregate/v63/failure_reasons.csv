@@ -1,0 +1,14 @@
+method,stage,reason,count
+B1,baseline_failure,native_self_capsule_saturation,162
+B1,acceptance_failure,no_native_output,162
+B2,baseline_failure,native_descartes_graph,4
+B2,baseline_failure,native_contact_check,2
+B2,acceptance_failure,mesh_nodes,24
+B2,acceptance_failure,no_native_output,6
+B2,acceptance_failure,dense_tcp_tracking,3
+B2,acceptance_failure,reference_continuity,1
+B3,baseline_failure,timeout,51
+B3,baseline_failure,native_descartes_graph,4
+B3,baseline_failure,native_trajopt,3
+B3,acceptance_failure,no_native_output,58
+B3,acceptance_failure,mesh_nodes,11

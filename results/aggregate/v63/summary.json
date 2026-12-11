@@ -1,0 +1,336 @@
+{
+  "methods": [
+    {
+      "method": "B1",
+      "total": 162,
+      "native_declared": 0,
+      "native_usable": 0,
+      "strict": 0,
+      "fixed180": 0,
+      "full": 0,
+      "adjusted": 0,
+      "native_descartes_ok": null,
+      "native_trajopt_seen": null,
+      "native_trajopt_ok": null,
+      "geometry_checked": 0,
+      "node_geometry_pass": 0,
+      "interval_geometry_pass": 0,
+      "geometry_passed": 0,
+      "simulated": 0,
+      "states": 0,
+      "hard_full": 0,
+      "hard_native_usable": 0,
+      "last_attempt_s": 18.304466219,
+      "last_command_s": null,
+      "last_audit_decision_s": null,
+      "last_geometry_s": null,
+      "last_replay_s": null,
+      "planning_workers_done_s": 19.396366922,
+      "exit_s": 19.396846488,
+      "distance_max_delta_mm": null,
+      "isaac_position_mm": null,
+      "isaac_rotation_deg": null,
+      "rail_step_mm": null,
+      "joint_step_deg": null,
+      "arm_lower_mm": null,
+      "gun_lower_mm": null,
+      "compute_union_s": 4.64888439,
+      "audit_union_s": null,
+      "replay_union_s": null,
+      "isaac_lock_wait_s": null
+    },
+    {
+      "method": "B2",
+      "total": 162,
+      "native_declared": 156,
+      "native_usable": 156,
+      "strict": 130,
+      "fixed180": 130,
+      "full": 130,
+      "adjusted": 0,
+      "native_descartes_ok": 158,
+      "native_trajopt_seen": null,
+      "native_trajopt_ok": null,
+      "geometry_checked": 156,
+      "node_geometry_pass": 132,
+      "interval_geometry_pass": 132,
+      "geometry_passed": 130,
+      "simulated": 130,
+      "states": 5577,
+      "hard_full": 3,
+      "hard_native_usable": 11,
+      "last_attempt_s": 469.178918778,
+      "last_command_s": 469.178918778,
+      "last_audit_decision_s": 1393.49026296,
+      "last_geometry_s": 1393.49026296,
+      "last_replay_s": 2092.749975832,
+      "planning_workers_done_s": 470.257365857,
+      "exit_s": 2098.164991906,
+      "distance_max_delta_mm": 0.0,
+      "isaac_position_mm": 0.05624419664409842,
+      "isaac_rotation_deg": 0.02337636157028494,
+      "rail_step_mm": 17.99813963526642,
+      "joint_step_deg": 1.7117573786973703,
+      "arm_lower_mm": 20.04150964878853,
+      "gun_lower_mm": 20.000181053110797,
+      "compute_union_s": 230.35946503,
+      "audit_union_s": 620.121596333,
+      "replay_union_s": 444.360780353,
+      "isaac_lock_wait_s": 219.040979151
+    },
+    {
+      "method": "B3",
+      "total": 162,
+      "native_declared": 104,
+      "native_usable": 104,
+      "strict": 93,
+      "fixed180": 93,
+      "full": 93,
+      "adjusted": 0,
+      "native_descartes_ok": 107,
+      "native_trajopt_seen": 107,
+      "native_trajopt_ok": 104,
+      "geometry_checked": 104,
+      "node_geometry_pass": 93,
+      "interval_geometry_pass": 93,
+      "geometry_passed": 93,
+      "simulated": 93,
+      "states": 1820,
+      "hard_full": 2,
+      "hard_native_usable": 6,
+      "last_attempt_s": 838.479985376,
+      "last_command_s": 838.479985376,
+      "last_audit_decision_s": 1350.683871912,
+      "last_geometry_s": 1350.683871912,
+      "last_replay_s": 1597.878451819,
+      "planning_workers_done_s": 840.942072677,
+      "exit_s": 1601.879354304,
+      "distance_max_delta_mm": 0.0,
+      "isaac_position_mm": 0.057423003969494,
+      "isaac_rotation_deg": 0.020756363868856608,
+      "rail_step_mm": 17.70816223421301,
+      "joint_step_deg": 1.6660231885847534,
+      "arm_lower_mm": 20.3486746384337,
+      "gun_lower_mm": 20.298701539793193,
+      "compute_union_s": 753.281394175,
+      "audit_union_s": 214.54884121,
+      "replay_union_s": 209.579545243,
+      "isaac_lock_wait_s": 2.1288e-05
+    },
+    {
+      "method": "Ours",
+      "total": 162,
+      "native_declared": 162,
+      "native_usable": 162,
+      "strict": 154,
+      "fixed180": 160,
+      "full": 162,
+      "adjusted": 8,
+      "native_descartes_ok": null,
+      "native_trajopt_seen": null,
+      "native_trajopt_ok": null,
+      "geometry_checked": 162,
+      "node_geometry_pass": 162,
+      "interval_geometry_pass": 162,
+      "geometry_passed": 162,
+      "simulated": 162,
+      "states": 11372,
+      "hard_full": 15,
+      "hard_native_usable": 15,
+      "last_attempt_s": 2587.710113785,
+      "last_command_s": 2587.710113785,
+      "last_audit_decision_s": 2685.962111255,
+      "last_geometry_s": 2685.962111255,
+      "last_replay_s": 2739.096735825,
+      "planning_workers_done_s": null,
+      "exit_s": 3493.903444925,
+      "distance_max_delta_mm": 2.592592593000006,
+      "isaac_position_mm": 0.012355841006005815,
+      "isaac_rotation_deg": 0.027067620681656815,
+      "rail_step_mm": 18.667936325073242,
+      "joint_step_deg": 5.589683382765865,
+      "arm_lower_mm": 20.00003313783886,
+      "gun_lower_mm": 20.016342338636214,
+      "compute_union_s": 3455.337525131,
+      "audit_union_s": 2389.866421712,
+      "replay_union_s": 1651.975511527,
+      "isaac_lock_wait_s": 1.9294e-05
+    }
+  ],
+  "cohort": 162,
+  "reference_nodes": 5796,
+  "run_provenance": {
+    "B1": {
+      "run": "results/v63_b1",
+      "hardware": {
+        "cpu_count": 144,
+        "gpu": "index, name, memory.used [MiB], utilization.gpu [%]\n0, NVIDIA RTX A6000, 34396 MiB, 0 %\n1, NVIDIA RTX A6000, 2074 MiB, 0 %\n2, NVIDIA RTX A6000, 4741 MiB, 0 %\n3, NVIDIA RTX A6000, 5635 MiB, 0 %\n",
+        "os": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+        "start_epoch_ns": 1797008802865245085,
+        "workers": 4,
+        "settings_sha256": "e5c4d8713e35c40ab967c033a54364bfa199c78e4e9497f609f6ff3c8d4d09b1",
+        "campaign_sha256": "5087fd9cd538c2fb8d033f21bd8c2088dbcfc14f30789b8a5febad00727de2df",
+        "approved_inputs": 182,
+        "campaign_end_sha256": "cbb3d9d0a00f310b15c2d52093d33005239de2c76d251a56956e696292cde9ad",
+        "reference_manifest_sha256": "9a000d862551f26af2227764cb2c5eece240fa515160bb390701477460316b05",
+        "weight_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+        "arm_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+        "gun_sha256": "40715fa588310e18a7740c3fecc7cb8edaa719b392f888ddd701b07143f0979c",
+        "source_hashes": {
+          "scripts/v63_assets.py": "5018d051b75b5d1dc84bf6521f0faae95b012df4d8e39652434248bbdd087b42",
+          "scripts/v63_cppflow.py": "23eb24d7222c48408ceaf243f507990245182661aabd0a8f11015f67cf59d375",
+          "scripts/v63_run.py": "a3e1b306d426fdb858d1b9617f1537421d53dd6df9bb64f1873f538e66d7ca64"
+        }
+      },
+      "planning_workers_done_s": 19.396366922,
+      "exit_s": 19.396846488,
+      "native_time": {
+        "first_start_s": 12.428374305,
+        "last_end_s": 18.304466219,
+        "span_s": 5.876091914,
+        "active_union_s": 4.65064686,
+        "max_overlap": 3
+      }
+    },
+    "B2": {
+      "run": "results/v63_b2",
+      "hardware": {
+        "cpu_count": 144,
+        "gpu": "index, name, memory.used [MiB], utilization.gpu [%]\n0, NVIDIA RTX A6000, 34396 MiB, 0 %\n1, NVIDIA RTX A6000, 2074 MiB, 0 %\n2, NVIDIA RTX A6000, 4741 MiB, 11 %\n3, NVIDIA RTX A6000, 5635 MiB, 0 %\n",
+        "os": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+        "start_epoch_ns": 1797009552475181872,
+        "workers": 8,
+        "settings_sha256": "f4e8173903486c56e77c1afa6619573f1b2c143f484c7926976bc7c6b6a0abe3",
+        "campaign_sha256": "18a9bada0dc1da74adcb56199a8ab1f6db612e200d643802c912b31875d9835f",
+        "approved_inputs": 182,
+        "campaign_end_sha256": "24538e6c3b9360b7fe5b911e131aaa216ac222d4b3f937c998c6b508f80534db",
+        "reference_manifest_sha256": "fb169e7074325b8e376003038b0d5d2dc89329c062e73972b5e856ded3f6a955",
+        "weight_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+        "arm_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+        "gun_sha256": "40715fa588310e18a7740c3fecc7cb8edaa719b392f888ddd701b07143f0979c",
+        "source_hashes": {
+          "scripts/v63_assets.py": "a3aa4072ede370cc77b9420d9a0518322b68530d3268e761fee4ed78cc9262d7",
+          "scripts/v63_cppflow.py": "23eb24d7222c48408ceaf243f507990245182661aabd0a8f11015f67cf59d375",
+          "scripts/v63_run.py": "04cf5ceda4e0c0e262cdb05a365594013d8f9798b7c945002722b39968e66bad",
+          "scripts/v63_tesseract.py": "9050c8353e6a19b59f13d8e98441ce4093b3ffe0a960488f025efe5bb64151d3",
+          "scripts/v63_verify.py": "f0a29d923fa6c9ed9c07240321a0d1ffeb59f7e42d7ecd8783108d77e6257b4a"
+        }
+      },
+      "planning_workers_done_s": 470.257365857,
+      "exit_s": 2098.164991906,
+      "native_time": {
+        "first_start_s": 22.159693412,
+        "last_end_s": 469.178918778,
+        "span_s": 447.019225366,
+        "active_union_s": 230.434730151,
+        "max_overlap": 8
+      }
+    },
+    "B3": {
+      "run": "results/v63_b3",
+      "hardware": {
+        "cpu_count": 144,
+        "gpu": "index, name, memory.used [MiB], utilization.gpu [%]\n0, NVIDIA RTX A6000, 34396 MiB, 0 %\n1, NVIDIA RTX A6000, 2074 MiB, 0 %\n2, NVIDIA RTX A6000, 4741 MiB, 0 %\n3, NVIDIA RTX A6000, 5635 MiB, 0 %\n",
+        "os": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+        "start_epoch_ns": 1797009568144545110,
+        "workers": 12,
+        "settings_sha256": "f4e8173903486c56e77c1afa6619573f1b2c143f484c7926976bc7c6b6a0abe3",
+        "campaign_sha256": "75991f4ea2dca86c29927f1dcbddc9182d6c90873870f0ab4cc5bcfe822ac88d",
+        "approved_inputs": 182,
+        "campaign_end_sha256": "8b9213dec6d665c379e1b738bbb31240dca988fd85562616e44fbffbde0c1776",
+        "reference_manifest_sha256": "8894b17550576e3643b1720503d6025f0607b11fdb0bd6dcd724c8419106f781",
+        "weight_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+        "arm_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+        "gun_sha256": "40715fa588310e18a7740c3fecc7cb8edaa719b392f888ddd701b07143f0979c",
+        "source_hashes": {
+          "scripts/v63_assets.py": "a3aa4072ede370cc77b9420d9a0518322b68530d3268e761fee4ed78cc9262d7",
+          "scripts/v63_cppflow.py": "23eb24d7222c48408ceaf243f507990245182661aabd0a8f11015f67cf59d375",
+          "scripts/v63_run.py": "04cf5ceda4e0c0e262cdb05a365594013d8f9798b7c945002722b39968e66bad",
+          "scripts/v63_tesseract.py": "9050c8353e6a19b59f13d8e98441ce4093b3ffe0a960488f025efe5bb64151d3",
+          "scripts/v63_verify.py": "f0a29d923fa6c9ed9c07240321a0d1ffeb59f7e42d7ecd8783108d77e6257b4a"
+        }
+      },
+      "planning_workers_done_s": 840.942072677,
+      "exit_s": 1601.879354304,
+      "native_time": {
+        "first_start_s": 23.583708733,
+        "last_end_s": 838.479985376,
+        "span_s": 814.896276643,
+        "active_union_s": 753.386278447,
+        "max_overlap": 12
+      }
+    },
+    "Ours": {
+      "run": "results/aggregate/v62_clean_full",
+      "planning_workers_done_s": null,
+      "exit_s": 3493.903444925,
+      "hardware": {
+        "frozen_timing_sha256": "05f26da8e71cf83659bdb9f98b31b273a875125d9b12a40e30bfb2f138def699",
+        "frozen_task_result_sha256": "ab6118dbd673a9cfdf85a2036b33e50193867eec6a41e9fe538ae949b6079a47",
+        "start_epoch_ns": 1797002092777487559
+      }
+    }
+  },
+  "difficult_tasks": {
+    "R11_W001": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R11_W006": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R11_W007": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R11_W020": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R11_W030": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R11_W031": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R11_W043": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R12_W008": [
+      "4",
+      "fixed_tool_bound_candidate"
+    ],
+    "R21_W002": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R21_W003": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R21_W035": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R21_W036": [
+      "2",
+      "no_continuous_candidate"
+    ],
+    "R21_W041": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R21_W042": [
+      "3",
+      "fixed_tool_bound_candidate"
+    ],
+    "R22_W019": [
+      "4",
+      "fixed_tool_bound_candidate"
+    ]
+  }
+}
