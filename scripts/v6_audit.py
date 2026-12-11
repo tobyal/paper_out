@@ -40,7 +40,7 @@ def nodes(cmd,folder):
                             and g[:,:6].min()>.020 and g[:,6:].min()>0))
 
 
-def intervals(cmd,folder,key,contain=False):
+def intervals(cmd,folder,key,contain=False,*,mount=None):
     then=time.perf_counter()
     folder.mkdir(parents=True,exist_ok=True)
     path=folder/"command.npz"
@@ -57,7 +57,8 @@ def intervals(cmd,folder,key,contain=False):
     np.savez_compressed(file,samples=samples)
     gun_surface_valid=not any(gun["hit_queries"]) and not gun["unresolved"]
     fn=inc.audit(folder/"arm",folder/"inclusion") if contain and arm_pass and gun_surface_valid and min(gun["lower_mm"][:6])>20.0 and min(gun["lower_mm"][6:])>0 else None
-    mount=read(V54/"mount_detail.json")["passed"]
+    if mount is None:
+        mount=read(V54/"mount_detail.json")["passed"]
     passed=bool(arm_pass and gun_surface_valid and mount and min(gun["lower_mm"][:6])>20.0
                 and min(gun["lower_mm"][6:])>0 and (not contain or (fn is not None and fn["passed"])))
     result=dict(arm_pass=bool(arm_pass),arm_unresolved=arm["unresolved_leaves"],

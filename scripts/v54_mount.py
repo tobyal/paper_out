@@ -7,8 +7,8 @@ from v5_common import ROOT, read, write
 from v54_geometry import OUT, Geometry, gun_mesh
 
 
-def main():
-    g = Geometry(environment=False)
+def check_mount(g):
+    """Recheck the constant mounting pair on the supplied CAD assembly."""
     tf = g.scene.robot.transforms(np.zeros(7))[0]
     g.place(tf["flange"])
     arm = g.scene.objects["link_6"]
@@ -64,6 +64,11 @@ def main():
         contact_axial_max_mm=float(xyz[:, 2].max(initial=0)),
         tolerance_mm=0.05,
     )
+    return result
+
+
+def main():
+    result = check_mount(Geometry(environment=False))
     write(OUT / "mount_detail.json", result)
     print(result)
 

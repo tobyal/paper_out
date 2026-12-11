@@ -12,6 +12,7 @@ from v5_audit_global import audit as arm_audit
 from v5_common import read, write
 from v5_containment import ContainmentScene
 from v54_geometry import Geometry
+from v54_mount import check_mount
 from v55_model import Process
 from v55_plan import PARAM_STEP, process_delta, sampled_goal, tool_poses_variable
 from v55_search import MODES
@@ -90,7 +91,8 @@ def audit(row, record):
     if metric["passed"]:
         for level, q in (("dense", x["q"]), ("coarse", x["q"][x["node_indices"]])):
             partitions[level] = v6_audit.intervals(dict(x, q=q), folder / level,
-                                                  target.task + "_" + record["key"] + "_" + level, contain=True)
+                                                  target.task + "_" + record["key"] + "_" + level,
+                                                  contain=True, mount=mount["passed"])
             if not partitions[level]["passed"]:
                 break
     gun_rejected = any(min(p["gun_source_lower_mm"], p["gun_lod_lower_mm"]) <= 20. for p in partitions.values())
@@ -102,13 +104,18 @@ def audit(row, record):
 
 
 def main():
-    global geo, config
+    global geo, config, mount
     a = argparse.ArgumentParser()
     a.add_argument("--workers", type=int, default=24)
     args = a.parse_args()
     config = configuration()
     rows = {r["task"]: r for r in config["tasks"]}
     geo = Geometry()
+    started = time.perf_counter()
+    mount = check_mount(geo)
+    write(OUT / "mount_check.json", dict(mount, seconds=time.perf_counter()-started))
+    if not mount["passed"]:
+        raise ValueError("The freshly checked link-6 mounting pair did not pass")
     v54_audit.geometry = geo
     v6_audit.geo = geo
     v6_audit.inc = ContainmentScene()
@@ -134,7 +141,10 @@ def main():
                 if value.ready():
                     print("AUDIT", *value.get(), flush=True)
                     del jobs[k]
-            if not jobs and all((task_dir(t) / "selection.json").exists() for t in rows):
+            if (not jobs and (OUT / "profile_repair_done.json").exists()
+                    and all((task_dir(t) / "selection.json").exists() for t in rows)
+                    and all(p.with_name("audit.json").exists()
+                            for p in OUT.glob("tasks/*/*/request.json"))):
                 break
             time.sleep(2)
     write(OUT / "audit_done.json", dict(tasks=len(rows)))

@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-11 [V6.1 独立冷启动验证](docs/V61_clean_validation.md)完成。统一入口单次运行，重新求解并通过全部 162 条路径的完整几何验收和 Isaac Sim 回放。核心流程 147 条，严格原始姿态累计 154 条，另 8 条采用预设工艺调整，共 11,372 个加密关节状态。批次墙钟 58 分 54 秒。[逐路径结果](results/aggregate/v61_clean/task_results.csv) · [阶段计时](results/aggregate/v61_clean/stage_times.csv)
+
 2026-12-11 [V6.1 统一规划器](docs/V61_research_report.md)完成 162 条工艺路径的重新求解和实际 Isaac Sim 回放。146 条由核心流程求解，8 条经解析分支补解，共 154 条通过严格原始姿态验收。另 8 条使用预设工艺调节。最终 162 条通过整枪 20 mm 几何审核及回放，共 11,354 个加密状态。[入口](scripts/v61_run.sh) · [逐路径结果](results/aggregate/v61/task_results.csv) · [耗时与复现](docs/V61_experiment_notes.md)
 
 2026-12-10 [V6 核心算法整合与全量消融](docs/V6_research_report.md)已完成。固定 180 mm、原始姿态条件下，核心流程通过 147/162 条，本轮解析分支补解 5 条，复用历史严格命令 2 条，严格组共 154/162 条。另 8 条使用既有工艺调整。162 条均通过主链、整枪 20 mm 几何和实际 Isaac Sim 回放，共 11,365 个加密命令状态。[实验数据](results/aggregate/v6/summary.json) · [逐路径验收](results/aggregate/v6/e5_task_results.csv) · [复现](docs/V6_experiment_notes.md)
