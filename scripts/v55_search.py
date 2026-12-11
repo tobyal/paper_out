@@ -36,11 +36,13 @@ def seeds(task, j, mode):
                 yield from load(f)["candidates"][:10, :4]
 
 
-def optimize(job):
+def optimize(job, *, root=None, process=None, meshes=None, seed_factory=None):
     mode, task, j, maxfun = job
     (dlo, dhi), tilt_max = MODES[mode]
-    p = processes[task]
-    f = OUT / "nodes" / mode / task / f"{j:02d}.json"
+    p = processes[task] if process is None else process
+    geo_model = geo if meshes is None else meshes
+    make_seeds = seeds if seed_factory is None else seed_factory
+    f = (OUT if root is None else root) / "nodes" / mode / task / f"{j:02d}.json"
     if f.exists():
         return read(f)
     start = time.perf_counter()
@@ -59,19 +61,19 @@ def optimize(job):
         key = tuple(np.round(x, 9))
         if not details and key in samples:
             return samples[key][1]
-        d, tf, witness = geo.query(p, j, x, details=details)
+        d, tf, witness = geo_model.query(p, j, x, details=details)
         value = d
         if d == 0.0 and active:
-            value = 0.4 * min(geo.proxy(tf, active), 0.0)
+            value = 0.4 * min(geo_model.proxy(tf, active), 0.0)
         if details and d == 0.0:
-            planes = geo.active_planes(tf, witness)
+            planes = geo_model.active_planes(tf, witness)
             if planes:
-                value = 0.4 * min(geo.proxy(tf, planes), 0.0)
+                value = 0.4 * min(geo_model.proxy(tf, planes), 0.0)
         samples[key] = (d, value, stage)
         stats[stage] += 1
         return value
 
-    for x in seeds(task, j, mode):
+    for x in make_seeds(task, j, mode):
         exact(x, "survey")
     before = max(v[0] for v in samples.values())
     bounds = [(dlo, dhi), (-180.0, 180.0), (-tilt_max, tilt_max), (-tilt_max, tilt_max)]
@@ -105,10 +107,10 @@ def optimize(job):
         if len(starts) == 5:
             break
     for x in starts:
-        d, tf, w = geo.query(p, j, x, details=True)
+        d, tf, w = geo_model.query(p, j, x, details=True)
         if d == 0.0:
             for _ in range(2):
-                active[:] = geo.active_planes(tf, w)
+                active[:] = geo_model.active_planes(tf, w)
                 if not active:
                     break
 
@@ -116,8 +118,8 @@ def optimize(job):
                     k = expand(y)
                     if k[0] < dlo or k[0] > dhi or np.linalg.norm(k[2:]) > tilt_max + 1e-9:
                         return 0.050
-                    F = p.flange(j, k, world=True) @ geo.rig
-                    return -geo.proxy(F, active)
+                    F = p.flange(j, k, world=True) @ geo_model.rig
+                    return -geo_model.proxy(F, active)
 
                 co = minimize(
                     local_proxy,
@@ -133,7 +135,7 @@ def optimize(job):
                 exact(candidate, "active", details=True)
                 if not dlo <= candidate[0] <= dhi or np.linalg.norm(candidate[2:]) > tilt_max + 1e-9:
                     break
-                d, tf, w = geo.query(p, j, candidate, details=True)
+                d, tf, w = geo_model.query(p, j, candidate, details=True)
                 x = candidate
                 if d > 0.0:
                     break

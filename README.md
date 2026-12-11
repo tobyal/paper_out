@@ -1,5 +1,7 @@
 # Industrial CppFlow
 
+2026-12-11 [V6.1 统一规划器](docs/V61_research_report.md)完成 162 条工艺路径的重新求解和实际 Isaac Sim 回放。146 条由核心流程求解，8 条经解析分支补解，共 154 条通过严格原始姿态验收。另 8 条使用预设工艺调节。最终 162 条通过整枪 20 mm 几何审核及回放，共 11,354 个加密状态。[入口](scripts/v61_run.sh) · [逐路径结果](results/aggregate/v61/task_results.csv) · [耗时与复现](docs/V61_experiment_notes.md)
+
 2026-12-10 [V6 核心算法整合与全量消融](docs/V6_research_report.md)已完成。固定 180 mm、原始姿态条件下，核心流程通过 147/162 条，本轮解析分支补解 5 条，复用历史严格命令 2 条，严格组共 154/162 条。另 8 条使用既有工艺调整。162 条均通过主链、整枪 20 mm 几何和实际 Isaac Sim 回放，共 11,365 个加密命令状态。[实验数据](results/aggregate/v6/summary.json) · [逐路径验收](results/aggregate/v6/e5_task_results.csv) · [复现](docs/V6_experiment_notes.md)
 
 2026-12-10 [V5.5 连续工艺冗余与全量救援](docs/V55_research_report.md)在 40–180 mm、合成倾斜不超过 20° 的独立探索范围内恢复 R12_W008 和 R22_W019。162 条路径均通过整枪 20 mm 几何和实际 Isaac Sim 运动学验收。两条补解仍有提前射线命中，工序状态和工艺窗口待现场确认。[逐路径结果](results/aggregate/v55/task_results.csv) · [复现](docs/V55_experiment_notes.md)

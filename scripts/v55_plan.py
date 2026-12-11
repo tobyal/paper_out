@@ -8,9 +8,7 @@ from scipy.spatial.transform import Rotation
 from v5_common import ROOT, load, read, sha, write
 from v51_rail_probe import solutions
 from v52_local import setup_base
-from v53_cad_plan import WEIGHTS, flow, load_solver
 from v53_plan import SCALE, closest
-from v54_plan import pose_refs
 from v55_model import HARD, OUT, V54, Process, rotation_distance, row_data
 
 from industrial_cppflow.clearance_scene import ClearanceScene
@@ -19,6 +17,7 @@ from industrial_cppflow.geometry import (
     matrix_pose,
     normalize,
     pose_matrix,
+    slerp,
     tool_poses,
 )
 from industrial_cppflow.robot import SerialRobot
@@ -76,7 +75,8 @@ def best_profile(groups, weight):
 
 def sampled_goal(p, j, u, a, b):
     x = (a + process_delta(b, a) * u)[:4]
-    exact = pose_refs(p.reference, j, u)
+    ref = p.reference
+    exact = np.r_[(1 - u) * ref[j, :3] + u * ref[j + 1, :3], slerp(ref[j, 3:], ref[j + 1, 3:], u)]
     F = pose_matrix(exact)
     axis = F[:3, 2]
     tangent = (1 - u) * p.tangent[j] + u * p.tangent[j + 1]
@@ -159,7 +159,9 @@ def make_dense(p, coarse, params, robot, limits, scene):
     return None
 
 
-def seed_flow(p, row, profile, mode, tag, scene, solver, robot):
+def seed_flow(p, row, profile, mode, tag, scene, solver, robot, root=OUT):
+    from v53_cad_plan import flow
+
     # The fixed 180 mm representation preserves each desired flange pose.
     # We solve the actual distance-varying TCP reference independently below.
     key = f"{mode}_{tag}"
@@ -168,13 +170,13 @@ def seed_flow(p, row, profile, mode, tag, scene, solver, robot):
         target=np.array([p.virtual_reference(j, x[:4]) for j, x in enumerate(profile)]),
         T_F_TCP=np.eye(4),
     )
-    derived = OUT / "flow_targets" / key / (p.task + ".npz")
+    derived = root / "flow_targets" / key / (p.task + ".npz")
     derived.parent.mkdir(parents=True, exist_ok=True)
     if not derived.exists():
         np.savez_compressed(derived, **d)
     new = dict(row, target=derived.relative_to(ROOT).as_posix(), target_sha256=sha(derived))
-    run = flow(solver, robot, scene, new, key, p.tool_180, root=OUT / "flow")
-    folder = OUT / "flow/plan" / key / p.task
+    run = flow(solver, robot, scene, new, key, p.tool_180, root=root / "flow")
+    folder = root / "flow/plan" / key / p.task
     pool = load(folder / "flow.npz")
     rails = []
     for j in range(len(profile)):
@@ -306,6 +308,8 @@ def joint_graph(p, groups, scene, robot, limits, anchors, rail_seeds, reverse, w
 
 
 def main():
+    from v53_cad_plan import WEIGHTS, load_solver
+
     parser = argparse.ArgumentParser()
     parser.add_argument("task", choices=HARD)
     a = parser.parse_args()

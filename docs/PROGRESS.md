@@ -1,5 +1,7 @@
 # 当前进度
 
+2026-12-11　[V6.1 全量自动求解](V61_research_report.md)完成。统一流程从原始任务重新生成全部 162 条最终关节命令。严格姿态 154 条，其中核心流程 146 条、解析补解 8 条。另 8 条使用预设工艺调节。全量通过整枪及主链几何审核、区间验证和实际回放，合计 11,354 个状态。[逐路径结果](../results/aggregate/v61/task_results.csv) · [阶段耗时](../results/aggregate/v61/stage_times.csv) · [复现](V61_experiment_notes.md)
+
 2026-12-10　[V6 核心算法整合](V6_research_report.md)完成 162 条全量对照。2.5 s 内生成式首解通过 124 条，数值连续 IK 通过 0 条。50 s 内法兰、常规 TCP、有界尺度 TCP LM 分别通过 110、112、138 条。G0、G1、G2 节点通过 119、142、147 条，G3 区间通过 147 条。核心流程经加密及实际回放通过 147 条，另有本轮解析补解 5 条和历史严格路径 2 条，共 154 条严格姿态。其余 8 条采用历史工艺调整，最终 162 条通过几何和实际回放，共 11,365 个状态。[实验汇总](../results/aggregate/v6/summary.json) · [复现](V6_experiment_notes.md) · [论文图表数据](../results/aggregate/v6/PAPER_DATA_INDEX.md)
 
 2026-12-10　[V5.5 连续工艺冗余](V55_research_report.md)完成。固定 180 mm、10° 工艺窗内用刚体上界排除两个困难窗口的尾节点。20° 独立探索组新增完整通过 2 条、零退化，共 162/162 和 12,221 个命令状态。两条补解的整枪源网格下界为 20.331 mm 与 20.053 mm。原 160 条实际重放，原姿态严格组保留 154/162 的历史结果。两条补解仍观测到提前射线命中。[全量汇总](../results/aggregate/v55/summary.json) · [射线候选](../results/aggregate/v55/ray_candidate_tradeoff.csv)

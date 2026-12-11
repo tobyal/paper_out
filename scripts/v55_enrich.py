@@ -38,10 +38,13 @@ def different(a, b):
     return np.linalg.norm(delta / [6.0, 6.0, 1.8, 1.8]) > 1.0
 
 
-def run(job):
+def run(job, *, root=None, process=None, meshes=None, ray_cost=None):
     t, mode = job
-    p = processes[t]
-    dst = OUT / "enriched_bounded" / mode / t
+    p = processes[t] if process is None else process
+    geo_model = geo if meshes is None else meshes
+    store = OUT if root is None else root
+    score_ray = ray if ray_cost is None else ray_cost
+    dst = store / "enriched_bounded" / mode / t
     result = dst / "result.json"
     if result.exists():
         return read(result)
@@ -49,7 +52,7 @@ def run(job):
     groups = []
     excluded = 0
     for j in range(len(p.reference)):
-        f = OUT / "nodes" / mode / t / f"{j:02d}.npz"
+        f = store / "nodes" / mode / t / f"{j:02d}.npz"
         assert sha(f) == read(f.with_suffix(".json"))["sha256"]
         raw = load(f)["evaluations"]
         legal = (
@@ -85,7 +88,7 @@ def run(job):
             for seed in seeds:
                 x = seed[:4].copy()
                 attempts += 1
-                d = 1000 * geo.query(p, j, x)[0]
+                d = 1000 * geo_model.query(p, j, x)[0]
                 if d > 0:
                     forming.append(np.r_[x, d])
                     inherited += 1
@@ -98,7 +101,7 @@ def run(job):
                     def cost(y):
                         if not lo <= y[0] <= hi or np.linalg.norm(y[2:]) > angle + 1e-8:
                             return 0.020
-                        return -geo.query(p, j, y)[0] + 0.0001 * np.linalg.norm((y - x) / [8, 7, 2, 2])
+                        return -geo_model.query(p, j, y)[0] + 0.0001 * np.linalg.norm((y - x) / [8, 7, 2, 2])
 
                     s = minimize(
                         cost,
@@ -109,7 +112,7 @@ def run(job):
                         options={"maxiter": 27, "rhobeg": 1.0, "tol": 1e-3},
                     )
                     if np.linalg.norm(s.x[2:]) <= angle + 1e-8 and lo - 1e-8 <= s.x[0] <= hi + 1e-8:
-                        val = 1000 * geo.query(p, j, s.x)[0]
+                        val = 1000 * geo_model.query(p, j, s.x)[0]
                         if val > d + 0.01:
                             forming.append(np.r_[s.x, val])
                             local += 1
@@ -121,7 +124,7 @@ def run(job):
             if y[-1] <= 0 and q:
                 continue
             if all(different(y[:4], a[:4]) for a in q):
-                q.append(np.r_[y, ray(p, j, y[:4])])
+                q.append(np.r_[y, score_ray(p, j, y[:4])])
             if len(q) == 40:
                 break
         np.savez_compressed(dst / f"{j:02d}.npz", candidates=np.array(q))

@@ -68,7 +68,7 @@ def dense_path(path, ref, tool, robot, limits, fixed, scene):
     return None
 
 
-def run(scene, robot, row, key, tool, mode, root=OUT):
+def run(scene, robot, row, key, tool, mode, root=OUT, *, pool=None, witness=None, rail_count=33):
     task = row["task"]
     folder = root / "plan" / key / task
     dest = folder / "result.json"
@@ -86,23 +86,28 @@ def run(scene, robot, row, key, tool, mode, root=OUT):
     lim[0] = d["rail_limits_m"]
     setup_base(scene, d["T_C_B0"])
     start = time.monotonic()
-    b = initial(row)
-    pool = load(ROOT / b["pool"])
+    if pool is None:
+        b = initial(row)
+        pool = load(ROOT / b["pool"])
+        pool_hash = b["pool_sha256"]
+        w = ROOT / "results/v51/wrist" / (task + ".json")
+        g = ROOT / "results/v51/gap_distance" / (task + ".json")
+        j = N // 2
+        if w.exists():
+            j = min(read(w)["nodes"], key=lambda z: z["link6_upper_mm"])["node"]
+        if g.exists():
+            j = int(read(g)["node"])
+    else:
+        pool_hash = pool["sha256"]
+        j = N // 2 if witness is None else witness
     q = pool["q"]
     valid = pool["pose_eligible"]
-    w = ROOT / "results/v51/wrist" / (task + ".json")
-    g = ROOT / "results/v51/gap_distance" / (task + ".json")
-    j = N // 2
-    if w.exists():
-        j = min(read(w)["nodes"], key=lambda z: z["link6_upper_mm"])["node"]
-    if g.exists():
-        j = int(read(g)["node"])
     v = q[valid[:, j], j, 0]
     rails = np.unique(
         np.clip(
             np.r_[
                 d["external_axis_m"][j],
-                np.linspace(*lim[0], 33),
+                np.linspace(*lim[0], rail_count),
                 np.quantile(v, np.linspace(0, 1, 21)) if len(v) else [],
             ],
             *lim[0],
@@ -214,7 +219,7 @@ def run(scene, robot, row, key, tool, mode, root=OUT):
         task=task,
         config=key,
         task_sha256=row["target_sha256"],
-        pool_sha256=b["pool_sha256"],
+        pool_sha256=pool_hash,
         nodes=N,
         witness=j,
         anchor_candidates=len(states),
