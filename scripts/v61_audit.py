@@ -18,9 +18,13 @@ from v55_plan import PARAM_STEP, process_delta, sampled_goal, tool_poses_variabl
 from v55_search import MODES
 from v6_common import SCALE, Target
 from v61_common import OUT, POLICY, configuration, evidence, task_dir
+from v62_timing import Span, clock, enabled, flush, journaled, mark, stage_for
 
 
+@journaled
 def bound(row, request):
+    observation = Span(row["task"], "3", "independent_fixed_tool_bound",
+                       queued=request.get("dispatch_mono_ns"), nodes=len(request["nodes"]))
     start = time.perf_counter()
     target = Target(row, config["tools"])
     geo.base(target.base)
@@ -31,6 +35,8 @@ def bound(row, request):
                   observed_m=distances.tolist(), upper_m=upper.tolist(),
                   seconds=time.perf_counter()-start, completed_at=time.time())
     write(task_dir(target.task) / "bound.json", answer)
+    observation.result(answer["proven"], blocked_nodes=int((upper <= .020).sum()))
+    observation.finish()
     return target.task, "fixed_gun_bound", answer["proven"]
 
 
@@ -74,7 +80,12 @@ def validate_process(target, cmd, mode):
                     angular_distance(goals[:, 3:], references[:, 3:])).max()))
 
 
+@journaled
 def audit(row, record):
+    task = row["task"]
+    phase = stage_for(record["source"], record["mode"])
+    observation = Span(task, phase, "independent_geometry", role="envelope",
+                       queued=record.get("dispatch_mono_ns"), key=record["key"], mode=record["mode"])
     start = time.perf_counter()
     target = Target(row, config["tools"])
     x = evidence(record)
@@ -83,16 +94,23 @@ def audit(row, record):
     assert np.array_equal(x["T_F_TCP"], target.tool)
     folder = task_dir(target.task) / record["key"]
     strict = record["mode"] == "strict"
-    metric = v6_audit.validate_dense(target, x) if strict else validate_process(target, x, record["mode"])
+    with Span(task, phase, "audit_tcp", key=record["key"], states=len(x["q"])) as e:
+        metric = v6_audit.validate_dense(target, x) if strict else validate_process(target, x, record["mode"])
+        e.result(metric["passed"], states=metric["states"], position_mm=metric["position_mm"],
+                 rotation_deg=metric["rotation_deg"])
     if strict:
         metric.update(min_work_distance_mm=180., max_work_distance_mm=180.,
                       max_tilt_deg=0., max_process_orientation_delta_deg=0.)
     partitions = {}
     if metric["passed"]:
         for level, q in (("dense", x["q"]), ("coarse", x["q"][x["node_indices"]])):
-            partitions[level] = v6_audit.intervals(dict(x, q=q), folder / level,
-                                                  target.task + "_" + record["key"] + "_" + level,
-                                                  contain=True, mount=mount["passed"])
+            with Span(task, phase, "geometry_interval", key=record["key"], level=level,
+                      states=len(q), intervals=len(q)-1) as e:
+                partitions[level] = v6_audit.intervals(dict(x, q=q), folder / level,
+                                                      target.task + "_" + record["key"] + "_" + level,
+                                                      contain=True, mount=mount["passed"])
+                e.result(partitions[level]["passed"], states=len(q),
+                         arm_queries=partitions[level]["arm_queries"], gun_queries=partitions[level]["gun_queries"])
             if not partitions[level]["passed"]:
                 break
     gun_rejected = any(min(p["gun_source_lower_mm"], p["gun_lod_lower_mm"]) <= 20. for p in partitions.values())
@@ -100,6 +118,11 @@ def audit(row, record):
                   passed=len(partitions) == 2 and all(p["passed"] for p in partitions.values()),
                   gun_rejected=gun_rejected, seconds=time.perf_counter()-start, completed_at=time.time())
     write(folder / "audit.json", result)
+    observation.result(result["passed"], paths=int(result["passed"]), states=len(x["q"]),
+                       certificates=len(partitions), sha256=record["command_sha256"])
+    observation.finish()
+    mark(task, phase, "audit_completed", passed=result["passed"], key=record["key"],
+         sha256=record["command_sha256"])
     return target.task, record["key"], result["passed"]
 
 
@@ -110,9 +133,12 @@ def main():
     args = a.parse_args()
     config = configuration()
     rows = {r["task"]: r for r in config["tasks"]}
-    geo = Geometry()
+    with Span(None, "batch", "audit_geometry_setup"):
+        geo = Geometry()
     started = time.perf_counter()
-    mount = check_mount(geo)
+    with Span(None, "batch", "mount_check") as e:
+        mount = check_mount(geo)
+        e.result(mount["passed"], contacts=mount["observed_contacts"])
     write(OUT / "mount_check.json", dict(mount, seconds=time.perf_counter()-started))
     if not mount["passed"]:
         raise ValueError("The freshly checked link-6 mounting pair did not pass")
@@ -121,8 +147,18 @@ def main():
     v6_audit.inc = ContainmentScene()
     v6_audit.arm_audit = partial(arm_audit, max_seconds=POLICY["arm_audit_seconds"],
                                 max_queries=POLICY["arm_audit_queries"])
+    flush()
     jobs = {}
     seen = set()
+
+    def dispatched(record, task, phase, key):
+        if enabled():
+            stamp = clock()
+            record["dispatch_mono_ns"] = stamp[1]
+            mark(task, phase, "audit_dispatched", at=stamp, key=key,
+                 submitted_mono_ns=record["submitted_mono_ns"])
+        return record
+
     with mp.get_context("fork").Pool(args.workers) as pool:
         while True:
             for t, row in rows.items():
@@ -131,12 +167,15 @@ def main():
                 folder = task_dir(t)
                 f = folder / "bound_request.json"
                 if f.exists() and not (folder / "bound.json").exists() and f not in seen:
-                    jobs[f] = pool.apply_async(bound, (row, read(f)))
+                    jobs[f] = pool.apply_async(bound, (row, dispatched(read(f), t, "3", "fixed_gun_bound")))
                     seen.add(f)
                 for f in folder.glob("*/request.json"):
                     if f not in seen and not f.with_name("audit.json").exists():
-                        jobs[f] = pool.apply_async(audit, (row, read(f)))
+                        record = read(f)
+                        phase = stage_for(record["source"], record["mode"])
+                        jobs[f] = pool.apply_async(audit, (row, dispatched(record, t, phase, record["key"])))
                         seen.add(f)
+            flush()
             for k, value in list(jobs.items()):
                 if value.ready():
                     print("AUDIT", *value.get(), flush=True)
@@ -148,6 +187,8 @@ def main():
                 break
             time.sleep(2)
     write(OUT / "audit_done.json", dict(tasks=len(rows)))
+    mark(None, "batch", "audit_worker_completed", tasks=len(rows))
+    flush()
 
 
 if __name__ == "__main__":

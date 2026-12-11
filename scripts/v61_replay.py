@@ -10,10 +10,12 @@ from v54_replay_assets import task as queue_item
 from v55_results import measure
 from v6_common import table
 from v61_common import GUN, MODES, OUT, configuration, evidence, rel, task_dir
+from v62_timing import START_NS, START_MONO_NS, clock, enabled, flush, mark, stage_for
 
 
 def dispatch(config):
     path = OUT / "replay_queue.json"
+    admission = {}
     while True:
         entries = []
         done = 0
@@ -30,11 +32,20 @@ def dispatch(config):
             assert selected["audit"]["passed"]
             e = queue_item(task, cmd["command"], OUT / "isaac" / "tasks" / task)
             assert e["reference_sha256"] == cmd["command_sha256"]
+            if enabled():
+                phase = stage_for(cmd["source"], cmd["mode"])
+                if task not in admission:
+                    stamp = clock()
+                    admission[task] = stamp[1]
+                    mark(task, phase, "isaac_enqueued", at=stamp, key=cmd["key"],
+                         selected_mono_ns=selected["selected_mono_ns"])
+                e.update(trace_stage=phase, trace_key=cmd["key"], queued_mono_ns=admission[task])
             entries.append(e)
         complete = done == len(config["tasks"])
         state = dict(tasks=entries, complete=complete)
         if not path.exists() or read(path) != state:
             write(path, state)
+        flush()
         if complete:
             break
         time.sleep(2)
@@ -170,6 +181,8 @@ def summarize(config):
     table(dest / "task_results.csv", rows)
     table(dest / "stage_times.csv", [dict(stage=k, **v) for k, v in summary["per_stage"].items()])
     write(dest / "summary.json", summary)
+    mark(None, "batch", "pipeline_summary_saved", tasks=len(rows))
+    flush()
     print(summary, flush=True)
 
 
@@ -181,7 +194,11 @@ def main():
     if args.action == "prepare":
         recover_replay()
         if not (OUT / "campaign.json").exists():
-            write(OUT / "campaign.json", dict(start_epoch=time.time(), input=rel(OUT / "input.json")))
+            campaign = dict(start_epoch=time.time(), input=rel(OUT / "input.json"))
+            if enabled():
+                campaign.update(start_epoch=START_NS/1e9, start_epoch_ns=START_NS,
+                                start_monotonic_ns=START_MONO_NS)
+            write(OUT / "campaign.json", campaign)
         if not (OUT / "replay_queue.json").exists():
             write(OUT / "replay_queue.json", dict(tasks=[], complete=False))
     elif args.action == "dispatch":

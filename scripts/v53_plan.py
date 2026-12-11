@@ -68,7 +68,8 @@ def dense_path(path, ref, tool, robot, limits, fixed, scene):
     return None
 
 
-def run(scene, robot, row, key, tool, mode, root=OUT, *, pool=None, witness=None, rail_count=33):
+def run(scene, robot, row, key, tool, mode, root=OUT, *, pool=None, witness=None,
+        rail_count=33, trace_stage=None):
     task = row["task"]
     folder = root / "plan" / key / task
     dest = folder / "result.json"
@@ -139,7 +140,13 @@ def run(scene, robot, row, key, tool, mode, root=OUT, *, pool=None, witness=None
     def try_chain(P):
         if np.max(abs(np.diff(P, axis=0)) / SCALE) > 1:
             return False
-        x = dense_path(P, ref, tool, robot, lim, fixed, scene)
+        if trace_stage:
+            from v62_timing import Span
+            with Span(task, trace_stage, "densification", attempt=key, nodes=len(P)) as e:
+                x = dense_path(P, ref, tool, robot, lim, fixed, scene)
+                e.result(x is not None, states=len(x["q"]) if x is not None else 0)
+        else:
+            x = dense_path(P, ref, tool, robot, lim, fixed, scene)
         if x is None:
             return False
         for label, Q in [("coarse", P), ("dense", x["q"])]:

@@ -10,8 +10,10 @@ from v55_plan import make_dense
 from v6_common import Target
 from v61_common import OUT, configuration, rel, request, task_dir
 from v61_plan import Planner, process_profiles
+from v62_timing import Span, enabled, journaled, mark, stage_for
 
 
+@journaled
 def search_profile(planner, target, folder, mode):
     stage = folder / mode
     checkpoint = stage / "profile_repair.json"
@@ -22,14 +24,18 @@ def search_profile(planner, target, folder, mode):
     limits[0] = target.rail
     setup_base(planner.scene, target.base)
     target.configure(planner.robot)
+    phase, task = stage_for("process", mode), target.task
+    observation = Span(task, phase, "profile_branch", role="envelope", mode=mode, nodes=target.n)
     now = time.perf_counter()
     root = stage / "repair"
     root.mkdir(exist_ok=True)
-    if mode == "catalog180":
-        profiles, _ = planner.catalog(p, root)
-    else:
-        groups = [load(stage / ("layer_%04d.npz" % j))["candidates"] for j in range(target.n)]
-        profiles = process_profiles(groups)
+    with Span(task, phase, "repair_profile_screen", mode=mode, nodes=target.n) as e:
+        if mode == "catalog180":
+            profiles, _ = planner.catalog(p, root)
+        else:
+            groups = [load(stage / ("layer_%04d.npz" % j))["candidates"] for j in range(target.n)]
+            profiles = process_profiles(groups)
+        e.result(bool(profiles), profiles=len(profiles))
     diagnostics = []
     command = None
     for i, profile in enumerate(profiles[:5]):
@@ -47,13 +53,20 @@ def search_profile(planner, target, folder, mode):
         attempts = ((target.n // 2, 33), (witness, 65))
         for j, grid in attempts:
             label = f"{key}_{j}_{grid}"
-            summary = run(planner.scene, planner.serial, adjusted, label, target.tool, "strict",
-                          root=root, pool=data, witness=j, rail_count=grid)
+            with Span(task, phase, "analytic_branch_search", role="envelope", mode=mode,
+                      profile=i, witness=j, rail_samples=grid, nodes=target.n) as e:
+                summary = run(planner.scene, planner.serial, adjusted, label, target.tool, "strict",
+                              root=root, pool=data, witness=j, rail_count=grid,
+                              trace_stage=phase if enabled() else None)
+                e.result(summary["geometry_precheck"], paths=int(summary["geometry_precheck"]),
+                         anchors=summary["anchor_valid"], connected_nodes=summary["connected_nodes"])
             diagnostics.append(summary)
             if not summary["geometry_precheck"]:
                 continue
             q = load(root / "plan" / label / target.task / "command.npz")
-            cmd = make_dense(p, q["q"][q["node_indices"]], profile, planner.serial, limits, planner.scene)
+            with Span(task, phase, "densification", mode=mode, profile=i, nodes=target.n) as e:
+                cmd = make_dense(p, q["q"][q["node_indices"]], profile, planner.serial, limits, planner.scene)
+                e.result(cmd is not None, states=len(cmd["q"]) if cmd is not None else 0)
             if cmd is None:
                 continue
             cmd["source_target_sha256"] = target.row["target_sha256"]
@@ -68,6 +81,10 @@ def search_profile(planner, target, folder, mode):
     outcome = dict(seconds=wall, trials=diagnostics, command=command)
     write(checkpoint, outcome)
     publish(stage, outcome)
+    observation.result(command is not None, paths=int(command is not None), attempts=len(diagnostics))
+    observation.finish()
+    mark(task, phase, "profile_repair_completed", passed=command is not None, mode=mode,
+         paths=int(command is not None))
     print("PROFILE BRANCH", target.task, mode, bool(command), round(wall, 3), flush=True)
     return command
 

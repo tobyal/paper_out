@@ -22,6 +22,7 @@ from v6_e1 import fence, problem
 from v6_e2 import refine
 from v6_e3 import WholeGun
 from v61_common import MODES, OUT, POLICY, configuration, request, task_dir, timed
+from v62_timing import Span, clock, enabled, flush, journaled, mark, stage_for
 
 
 class Gun(WholeGun):
@@ -66,21 +67,28 @@ def process_profiles(groups):
 
 
 class Planner:
+    @journaled
     def __init__(self, config, sample):
-        self.config = config
-        self.solver = load_solver(URDF, WEIGHTS)
-        self.robot = self.solver.robot
-        self.serial = SerialRobot(URDF)
-        self.scene = ClearanceScene(self.robot, sample.base, CLEARANCE)
-        self.gun = Gun(self.scene)
+        with Span(None, "batch", "planner_setup"):
+            self.config = config
+            self.solver = load_solver(URDF, WEIGHTS)
+            self.robot = self.solver.robot
+            self.serial = SerialRobot(URDF)
+            self.scene = ClearanceScene(self.robot, sample.base, CLEARANCE)
+            self.gun = Gun(self.scene)
 
+    @journaled
     def core(self, target, folder):
         timings = {}
         started = time.time()
+        task, nodes = target.task, target.n
+        mark(task, "1", "planning_started", nodes=nodes)
         limits = target.configure(self.robot)
-        with timed(timings, "fixed_tool_precheck"):
+        with timed(timings, "fixed_tool_precheck"), Span(task, "1.3", "fixed_tool_precheck", nodes=nodes) as e:
             self.gun.bind(target)
-        with timed(timings, "ikflow"):
+            e.result(not self.gun.blocked_nominal.any(), blocked_nodes=int(self.gun.blocked_nominal.sum()))
+        with timed(timings, "ikflow"), Span(task, "1.1", "ikflow", nodes=nodes,
+                                            samples=POLICY["generated"]) as e:
             set_seed(POLICY["seed"])
             k = POLICY["generated"]
             p = problem(target, self.robot)
@@ -90,10 +98,13 @@ class Planner:
                 latents = sampler._sample_latents(k, target.n)
                 raw = torch.stack(sampler._get_k_ikflow_qpaths(p.target_path, latents, k)).cpu().numpy()
             fence()
+            e.result(True, groups=len(raw), candidates=int(np.prod(raw.shape[:-1])))
         q0 = POLICY["initial"]
-        with timed(timings, "bounded_tcp_lm"):
+        with timed(timings, "bounded_tcp_lm"), Span(task, "1.2", "bounded_tcp_lm",
+                                                     pool="initial", groups=q0, candidates=q0*nodes) as e:
             q = refine(self.robot, target, raw[:q0], "bounded_tcp")
             pose = target.pose_eligible(q, self.robot, limits)
+            e.result(pose.any(), groups=len(q), candidates=pose.size, valid_candidates=int(pose.sum()))
         missing = np.flatnonzero(self.gun.blocked_nominal).tolist()
         stages = []
         if missing:
@@ -102,31 +113,51 @@ class Planner:
             path = None
             ratio = None
         else:
-            with timed(timings, "geometry_qualification"):
+            with timed(timings, "geometry_qualification"), Span(task, "1.3", "geometry_qualification",
+                                                                 pool="initial", candidates=int(pose.sum())) as e:
                 mask, stats = self.gun.mask(q, pose)
-            with timed(timings, "candidate_reselection"):
+                e.result(not stats["missing_layers"], valid_candidates=int(mask.sum()), **stats)
+            with timed(timings, "candidate_reselection"), Span(task, "1.3", "candidate_reselection",
+                                                                pool="initial", candidates=int(mask.sum())) as e:
                 layers, ratio, path = search(q, mask)
+                ok = path is not None and ratio is not None and ratio <= 1.
+                e.result(ok, paths=int(ok))
             stages.append(stats)
         if not missing and (ratio is None or ratio > 1.0):
             deadline = time.perf_counter() + POLICY["augment_seconds"]
-            with timed(timings, "candidate_augmentation"):
-                extra = refine(self.robot, target, raw[q0:], "bounded_tcp")
-                eligible = target.pose_eligible(extra, self.robot, limits)
-                ok, stats = self.gun.mask(extra, eligible, deadline)
+            with timed(timings, "candidate_augmentation"), Span(task, "1.3", "candidate_augmentation",
+                                                                 role="envelope", groups=len(raw)-q0) as augment:
+                with Span(task, "1.2", "bounded_tcp_lm", pool="augment", groups=len(raw)-q0,
+                          candidates=(len(raw)-q0)*nodes) as e:
+                    extra = refine(self.robot, target, raw[q0:], "bounded_tcp")
+                    eligible = target.pose_eligible(extra, self.robot, limits)
+                    e.result(eligible.any(), groups=len(extra), candidates=eligible.size,
+                             valid_candidates=int(eligible.sum()))
+                with Span(task, "1.3", "geometry_qualification", pool="augment",
+                          candidates=int(eligible.sum())) as e:
+                    ok, stats = self.gun.mask(extra, eligible, deadline)
+                    e.result(not stats["missing_layers"], valid_candidates=int(ok.sum()), **stats)
                 q = np.concatenate((q, extra))
                 pose = np.concatenate((pose, eligible))
                 mask = np.concatenate((mask, ok))
                 if time.perf_counter() <= deadline:
-                    layers, ratio, path = search(q, mask)
+                    with Span(task, "1.3", "candidate_reselection", pool="augment",
+                              candidates=int(mask.sum())) as e:
+                        layers, ratio, path = search(q, mask)
+                        found = path is not None and ratio is not None and ratio <= 1.
+                        e.result(found, paths=int(found))
                 stages.append(stats)
+                found = path is not None and ratio is not None and ratio <= 1.
+                augment.result(found, groups=len(q), valid_candidates=int(mask.sum()), paths=int(found))
         pool = folder / "pool.npz"
         np.savez_compressed(pool, q=q, pose_eligible=pose, eligible=mask)
         result = None
         reason = "fixed_tool_bound_candidate" if missing else "no_continuous_candidate"
         if path is not None and ratio is not None and ratio <= 1.0:
-            with timed(timings, "densification"):
+            with timed(timings, "densification"), Span(task, "1.3", "densification", nodes=len(path)) as e:
                 dense = dense_path(path.astype(float), target.tcp, target.tool, self.serial,
                                    limits, self.serial.joints[-1][2], self.scene)
+                e.result(dense is not None, states=len(dense["q"]) if dense is not None else 0)
             if dense is not None:
                 cmd = dict(dense, joint_names=self.serial.names, T_F_TCP=target.tool, T_C_B0=target.base,
                            T_C_O=target.data["T_C_O"], source_target_sha256=target.row["target_sha256"])
@@ -138,8 +169,11 @@ class Planner:
                  layers=layers, graph_ratio=ratio, qualifications=stages, command=result, reason=reason,
                  bound_nodes=missing, tool_motion_slack_m=float(self.gun.slack))
         write(folder / "core.json", c)
+        mark(task, "1.3", "core_completed", passed=result is not None, reason=reason,
+             groups=len(q), paths=int(result is not None))
         print("CORE", target.task, reason or "audit", len(q), round(sum(timings.values()), 3), flush=True)
 
+    @journaled
     def solve_analytic(self, target, folder, core, attempt):
         data = load(folder / "pool.npz")
         assert sha(folder / "pool.npz") == core["pool_sha256"]
@@ -151,8 +185,14 @@ class Planner:
         # Each retry changes redundancy coverage, using only this run's samples.
         witness = first if attempt == 0 else (target.n // 2 if first != target.n // 2 else target.n // 4)
         key = "analytic_" + str(attempt)
-        r = analytic(self.scene, self.serial, target.row, key, target.tool, "strict", root=folder,
-                     pool=data, witness=witness, rail_count=(33, 65)[attempt])
+        with Span(target.task, "2", "analytic_branch_search", role="envelope", attempt=attempt,
+                  nodes=target.n, witness=witness, rail_samples=(33, 65)[attempt],
+                  reason=core["reason"]) as e:
+            r = analytic(self.scene, self.serial, target.row, key, target.tool, "strict", root=folder,
+                         pool=data, witness=witness, rail_count=(33, 65)[attempt],
+                         trace_stage=("2" if enabled() else None))
+            e.result(r["geometry_precheck"], paths=int(r["geometry_precheck"]),
+                     anchors=r["anchor_valid"], connected_nodes=r["connected_nodes"])
         if r["geometry_precheck"]:
             f = folder / "plan" / key / target.task / "command.npz"
             assert sha(f) == r["command_sha256"]
@@ -160,6 +200,7 @@ class Planner:
         write(folder / (key + ".json"), r)
         print("ANALYTIC", target.task, attempt, r["geometry_precheck"], flush=True)
 
+    @journaled
     def process(self, target, folder, mode, index, core):
         stage = folder / mode
         stage.mkdir(parents=True, exist_ok=True)
@@ -170,13 +211,19 @@ class Planner:
         limits = self.serial.limits.copy()
         limits[0] = target.rail
         setup_base(self.scene, target.base)
+        phase = stage_for("process", mode)
+        task = target.task
         if mode == "catalog180":
-            with timed(timing, "process_catalog"):
+            with timed(timing, "process_catalog"), Span(task, phase, "process_catalog",
+                                                        mode=mode, nodes=target.n) as e:
                 profiles, groups = self.catalog(p, stage)
+                e.result(bool(profiles), full_profiles=len(profiles), candidate_parameters=sum(map(len, groups)))
         else:
-            with timed(timing, "process_profile_dp"):
+            with timed(timing, "process_profile_dp"), Span(task, phase, "process_profile_dp",
+                                                           mode=mode, nodes=target.n) as e:
                 groups = [load(stage / ("layer_%04d.npz" % j))["candidates"] for j in range(target.n)]
                 profiles = process_profiles(groups)
+                e.result(bool(profiles), full_profiles=len(profiles), candidate_parameters=sum(map(len, groups)))
         diagnostics = []
         chosen = []
         rail_seeds = [np.empty(0) for _ in range(target.n)]
@@ -186,11 +233,19 @@ class Planner:
         idx = np.argmax(nominal["pose_eligible"], axis=0)
         anchors = nominal["q"][idx, np.arange(target.n)]
         for i, profile in enumerate(profiles[:5]):
-            with timed(timing, "process_ikflow"):
+            with timed(timing, "process_ikflow"), Span(task, phase, "process_seed_pipeline",
+                                                       role="envelope", mode=mode, profile=i, nodes=target.n) as e:
                 rail_seeds, coarse = seed_flow(p, target.row, profile, mode, str(i), self.scene,
-                                               self.solver, self.serial, root=stage)
+                                               self.solver, self.serial, root=stage,
+                                               trace_stage=phase if enabled() else None)
+                e.result(coarse is not None, rail_seeds=sum(map(len, rail_seeds)), paths=int(coarse is not None))
             with timed(timing, "process_projection"):
-                cmd = make_dense(p, coarse, profile, self.serial, limits, self.scene) if coarse is not None else None
+                if coarse is not None:
+                    with Span(task, phase, "densification", mode=mode, profile=i, nodes=len(coarse)) as e:
+                        cmd = make_dense(p, coarse, profile, self.serial, limits, self.scene)
+                        e.result(cmd is not None, states=len(cmd["q"]) if cmd is not None else 0)
+                else:
+                    cmd = None
             if cmd is not None:
                 chosen.append((cmd, profile, "process_flow"))
                 # Keep multiple independently audited candidates in a continuous window.
@@ -202,14 +257,19 @@ class Planner:
                 if not all(map(len, good)):
                     continue
                 for reverse in (False, True):
-                    with timed(timing, "process_analytic_dp"):
+                    with timed(timing, "process_analytic_dp"), Span(task, phase, "process_analytic_dp",
+                                                                    mode=mode, reverse=reverse,
+                                                                    candidates=sum(map(len, good))) as e:
                         chain, diag = joint_graph(p, good, self.scene, self.serial, limits, anchors,
                                                   rail_seeds, reverse, weight)
+                        e.result(bool(chain), paths=int(bool(chain)))
                     diagnostics.append(diag)
                     if chain:
                         coarse, profile = map(np.asarray, zip(*chain))
-                        with timed(timing, "process_projection"):
+                        with timed(timing, "process_projection"), Span(task, phase, "densification",
+                                                                        mode=mode, nodes=len(coarse)) as e:
                             cmd = make_dense(p, coarse, profile, self.serial, limits, self.scene)
+                            e.result(cmd is not None, states=len(cmd["q"]) if cmd is not None else 0)
                         if cmd is not None:
                             chosen.append((cmd, profile, "process_analytic"))
                             break
@@ -221,6 +281,8 @@ class Planner:
             cmd["node_screen_clearance_mm"] = profile[:, 4]
             jobs.append(request(folder / f"adjusted_{index}_{k}", target, cmd, source, mode, timing.copy()))
         write(stage / "planned.json", dict(jobs=jobs, timings=timing, trials=diagnostics, profiles=len(profiles)))
+        mark(task, phase, "process_planning_completed", passed=bool(jobs), mode=mode,
+             reason=core["reason"], paths=len(jobs))
         print("PROCESS PLAN", target.task, mode, len(jobs), flush=True)
 
     def catalog(self, p, stage):
@@ -266,8 +328,14 @@ class Planner:
         if c["bound_nodes"]:
             f = folder / "bound_request.json"
             if not f.exists():
-                write(f, dict(task=target.task, nodes=c["bound_nodes"], slack_m=c["tool_motion_slack_m"],
-                              submitted_at=time.time()))
+                item = dict(task=target.task, nodes=c["bound_nodes"], slack_m=c["tool_motion_slack_m"],
+                            submitted_at=time.time())
+                if enabled():
+                    stamp = clock()
+                    item["submitted_mono_ns"] = stamp[1]
+                    mark(target.task, "3", "bound_requested", at=stamp, nodes=len(item["nodes"]))
+                write(f, item)
+                flush()
             ack = folder / "bound.json"
             if not ack.exists():
                 return False
@@ -287,7 +355,14 @@ class Planner:
             if not f.exists():
                 if mode != "catalog180" and not (stage / "ready.json").exists():
                     if not (stage / "search_request.json").exists():
-                        write(stage / "search_request.json", dict(task=target.task, mode=mode, started=time.time()))
+                        item = dict(task=target.task, mode=mode, started=time.time())
+                        if enabled():
+                            stamp = clock()
+                            item["submitted_mono_ns"] = stamp[1]
+                            mark(target.task, stage_for("process", mode), "process_search_requested",
+                                 at=stamp, mode=mode, nodes=target.n, reason=c["reason"])
+                        write(stage / "search_request.json", item)
+                        flush()
                     return False
                 self.process(target, folder, mode, index, c)
                 return False
@@ -311,8 +386,16 @@ class Planner:
 
 
 def finish(folder, core, cmd=None, audit=None, reason=None):
-    write(folder / "selection.json", dict(task=folder.name, started_at=core["start_epoch"], selected_at=time.time(),
-          selected=cmd, audit=audit, failure=reason))
+    selection = dict(task=folder.name, started_at=core["start_epoch"], selected_at=time.time(),
+                     selected=cmd, audit=audit, failure=reason)
+    if enabled():
+        stamp = clock()
+        selection["selected_mono_ns"] = stamp[1]
+        phase = stage_for(cmd["source"], cmd["mode"]) if cmd else "1"
+        mark(folder.name, phase, "path_selected", at=stamp, passed=cmd is not None, reason=reason,
+             source=cmd["source"] if cmd else None, key=cmd["key"] if cmd else None)
+    write(folder / "selection.json", selection)
+    flush()
     print("DECISION", folder.name, cmd["source"] if cmd else reason, flush=True)
     return True
 

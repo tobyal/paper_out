@@ -6,6 +6,7 @@ Each task commits commands, original-target TCP errors, USD and source identitie
 import argparse,json,time,traceback,hashlib,os,sys
 from pathlib import Path
 import numpy as np
+from v62_timing import Span, flush, mark
 p=argparse.ArgumentParser();p.add_argument('--queue',required=True);p.add_argument('--session',required=True);a=p.parse_args()
 ROOT=Path(__file__).resolve().parents[1];queue_path=Path(a.queue);session=Path(a.session).resolve();session.mkdir(parents=True,exist_ok=True)
 source=Path(__file__).read_bytes();source_sha=hashlib.sha256(source).hexdigest();(session/'implementation.py').write_bytes(source)
@@ -16,7 +17,10 @@ def angle(x,y):
     x=x/np.linalg.norm(x,axis=1,keepdims=True);y=y/np.linalg.norm(y,axis=1,keepdims=True);y=y*np.where((x*y).sum(1)<0,-1,1)[:,None]
     return np.rad2deg(4*np.arctan2(np.linalg.norm(x-y,axis=1),np.linalg.norm(x+y,axis=1)))
 import fcntl
-lock=(ROOT/'results/.isaac_replay.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX)
+lock=(ROOT/'results/.isaac_replay.lock').open('w')
+with Span(None, "batch", "isaac_lock", role="wait"):
+    fcntl.flock(lock,fcntl.LOCK_EX)
+setup_timing=Span(None, "batch", "isaac_setup")
 from isaacsim import SimulationApp
 app=SimulationApp(dict(headless=True,width=1280,height=720,active_gpu=0,physics_gpu=0,multi_gpu=False))
 failed=False;ledger=[]
@@ -73,6 +77,8 @@ try:
             app.update()
         pending.result()
     for _ in range(20):app.update()
+    setup_timing.finish()
+    flush()
     done=set()
     while True:
         queue=read(queue_path)
@@ -84,6 +90,9 @@ try:
                 old=read(out/'validation.json');assert old['reference_sha256']==digest and old['source_sha256']==source_sha
                 done.add(key);continue
             if out.exists() and any(out.iterdir()):raise FileExistsError('Partial task preserved: '+str(out))
+            phase=task.get("trace_stage", "simulation")
+            replay=Span(key, phase, "isaac_replay", role="envelope",
+                        queued=task.get("queued_mono_ns"), key=task.get("trace_key"), sha256=digest)
             out.mkdir(parents=True,exist_ok=True);ref=np.load(reference);indices=[robot.dof_names.index(n) for n in ref['joint_names'].tolist()]
             assert len(indices)==7
             tool=ref['T_F_TCP']
@@ -107,6 +116,7 @@ try:
             stride=task.get('capture_stride',0)
             if stride:(out/'frames').mkdir()
             measured=[];gun_world=[];started=time.perf_counter();print('ISAAC START',key,len(ref['q']),flush=True)
+            steps=Span(key, phase, "isaac_kinematic_steps", states=len(ref["q"]))
             for i,q in enumerate(ref['q']):
                 robot.set_dof_positions(q[None],dof_indices=indices);robot.set_dof_velocities(np.zeros((1,len(q))),dof_indices=indices);app.update()
                 cache=UsdGeom.XformCache()
@@ -117,6 +127,8 @@ try:
                 xyz=matrix.ExtractTranslation();quat=matrix.ExtractRotationQuat()
                 measured.append(np.r_[list(xyz),quat.GetReal(),list(quat.GetImaginary())])
                 if stride and (i%stride==0 or i==len(ref['q'])-1):capture(out/'frames'/f'frame_{i:05d}.png')
+            steps.result(True, states=len(measured))
+            steps.finish()
             measured=np.asarray(measured);quat=measured[:,3:]/np.linalg.norm(measured[:,3:],axis=1,keepdims=True)
             offset=offsets;cross=2*np.cross(quat[:,1:],offset);tip=measured[:,:3]+offset+quat[:,:1]*cross+np.cross(quat[:,1:],cross)
             # Compose the measured USD flange quaternion with the tool frame (wxyz).
@@ -143,13 +155,22 @@ try:
                 original_pose_passed=bool(origpos.max()<=.1 and origrot.max()<=.1),
                 geometry_scope='Visible original gun rigidly mounted, measured per state; FCL geometry audited separately')
             write(out/'validation.json',report);ledger.append(report);write(session/'ledger.json',ledger);done.add(key)
+            passed=report["status"]=="PASSED"
+            replay.result(passed, states=len(pos), position_mm=report["position_max_mm"],
+                          rotation_deg=report["rotation_max_deg"])
+            replay.finish()
+            mark(key, phase, "isaac_completed", passed=passed, key=task.get("trace_key"),
+                 sha256=digest, states=len(pos))
+            flush()
             print('ISAAC RESULT',key,report['status'],len(pos),pos.max(),rot.max(),flush=True)
         if queue['complete'] and len(done)==len(queue['tasks']):break
         time.sleep(2)
     write(session/'completed.json',dict(status='COMPLETED',tasks=len(done),source_sha256=source_sha))
+    mark(None, "batch", "isaac_session_completed", tasks=len(done))
 except Exception:
     failed=True;(session/'error.txt').write_text(traceback.format_exc());traceback.print_exc()
 finally:
+    flush()
     write(session/'execution.json',dict(exit_code=1 if failed else 0,native_cleanup='SKIPPED_EXPLICIT_WORKAROUND',
         reason='Existing Isaac native teardown deadlock workaround; task outputs committed synchronously'))
     sys.stdout.flush();sys.stderr.flush();os._exit(1 if failed else 0)

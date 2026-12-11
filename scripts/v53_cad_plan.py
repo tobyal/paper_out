@@ -29,7 +29,9 @@ OUT = ROOT / "results/v53/cad"
 WEIGHTS = ROOT / "checkpoints/abb_v2_capacity12_100k_seed0"
 
 
-def flow(solver, model, scene, row, key, T, root=OUT):
+def flow(solver, model, scene, row, key, T, root=OUT, *, trace_stage=None, trace_mode=None):
+    from v62_timing import Span
+
     t = row["task"]
     dest = root / "plan" / key / t
     dest.mkdir(parents=True, exist_ok=True)
@@ -60,27 +62,42 @@ def flow(solver, model, scene, row, key, T, root=OUT):
     sampler = make_sampler(solver, k, 50.0)
     start = time.perf_counter()
     with industrial_semantics("kinematics_debug", lm_damping=0.001):
-        latent = sampler._sample_latents(k, n)
-        raw = torch.stack(sampler._get_k_ikflow_qpaths(target, latent, k))
+        with Span(t, trace_stage, "process_seed_ikflow", mode=trace_mode, profile=key,
+                  groups=k, nodes=n) as e:
+            latent = sampler._sample_latents(k, n)
+            raw = torch.stack(sampler._get_k_ikflow_qpaths(target, latent, k))
+            if e and raw.is_cuda:
+                torch.cuda.synchronize(raw.device)
+            e.result(True, groups=k, candidates=k*n)
+        tracking = Span(t, trace_stage, "process_seed_tcp_lm", mode=trace_mode, profile=key,
+                        groups=k, candidates=k*n)
         with tcp_frame(robot, prob, T):
             Q = refine_pose(robot, raw.reshape(-1, 7), prob.target_path.repeat(k, 1), 40).reshape(k, n, 7)
         lim = torch.as_tensor(limits, device=DEVICE, dtype=Q.dtype)
         Q = Q.clamp(lim[:, 0] + 1e-6, lim[:, 1] - 1e-6)
     q = Q.cpu().numpy()
-    valid = np.isfinite(q).all(2)
-    allowed = np.zeros_like(valid)
-    actual = tool_poses(robot.forward_kinematics_klampt(q[valid]), T)
-    requested = np.broadcast_to(ref, (k, n, 7))[valid]
-    valid[valid.copy()] = (np.linalg.norm(actual[:, :3] - requested[:, :3], axis=1) <= 0.0001) & (
-        np.rad2deg(angular_distance(actual[:, 3:], requested[:, 3:])) <= 0.1
-    )
+    tracking.result(True, groups=k, candidates=k*n)
+    tracking.finish()
+    with Span(t, trace_stage, "process_seed_pose_qualification", mode=trace_mode, profile=key,
+              candidates=k*n) as e:
+        valid = np.isfinite(q).all(2)
+        allowed = np.zeros_like(valid)
+        actual = tool_poses(robot.forward_kinematics_klampt(q[valid]), T)
+        requested = np.broadcast_to(ref, (k, n, 7))[valid]
+        valid[valid.copy()] = (np.linalg.norm(actual[:, :3] - requested[:, :3], axis=1) <= 0.0001) & (
+            np.rad2deg(angular_distance(actual[:, 3:], requested[:, 3:])) <= 0.1
+        )
+        e.result(valid.any(), valid_candidates=int(valid.sum()))
     checked = 0
-    for a, j in np.argwhere(valid):
-        if time.perf_counter() - start > 50:
-            break
-        sc, ec, _ = scene.state(q[a, j])
-        allowed[a, j] = not (sc or ec)
-        checked += 1
+    with Span(t, trace_stage, "process_seed_geometry_qualification", mode=trace_mode, profile=key,
+              candidates=int(valid.sum())) as e:
+        for a, j in np.argwhere(valid):
+            if time.perf_counter() - start > 50:
+                break
+            sc, ec, _ = scene.state(q[a, j])
+            allowed[a, j] = not (sc or ec)
+            checked += 1
+        e.result(allowed.any(0).all(), checked=checked, valid_candidates=int(allowed.sum()))
     result = dict(
         task=t,
         config=key,
@@ -99,22 +116,33 @@ def flow(solver, model, scene, row, key, T, root=OUT):
     )
     if np.all(allowed.any(0)):
         costs = torch.tensor(np.where(allowed, 0.0, np.inf), device=DEVICE, dtype=Q.dtype)
-        with industrial_semantics("kinematics_debug", lm_damping=0.001):
+        with Span(t, trace_stage, "process_seed_dp", mode=trace_mode, profile=key,
+                  candidates=int(allowed.sum())) as e, industrial_semantics("kinematics_debug", lm_damping=0.001):
             path = (
                 physical_dp(robot, Q, torch.zeros_like(costs), costs).detach().cpu().numpy().astype(float)
             )
+            e.result(True, paths=1, states=len(path))
         fixed = model.joints[-1][2]
         off = np.linalg.inv(T) @ np.linalg.inv(fixed)
-        exact = [
-            closest(solutions(pose_matrix(r) @ off, [s[0]], limits), s, limits) for r, s in zip(ref, path)
-        ]
+        with Span(t, trace_stage, "process_seed_fixed_rail_projection", mode=trace_mode, profile=key,
+                  nodes=n) as e:
+            exact = [
+                closest(solutions(pose_matrix(r) @ off, [s[0]], limits), s, limits) for r, s in zip(ref, path)
+            ]
+            e.result(all(s is not None for s in exact), states=sum(s is not None for s in exact))
         if all(s is not None for s in exact):
             P = np.asarray(exact)
             ratio = float(np.max(np.abs(np.diff(P, axis=0)) / SCALE))
             result["ratio"] = ratio
             if ratio <= 1:
-                x = dense_path(P, ref, T, model, limits, fixed, scene)
-                if x is not None and scene.verify_path(P)["passed"] and scene.verify_path(x["q"])["passed"]:
+                with Span(t, trace_stage, "densification", mode=trace_mode, profile=key,
+                          purpose="seed_path", nodes=n) as e:
+                    x = dense_path(P, ref, T, model, limits, fixed, scene)
+                    e.result(x is not None, states=len(x["q"]) if x is not None else 0)
+                with Span(t, trace_stage, "process_seed_path_screen", mode=trace_mode, profile=key) as e:
+                    passed = x is not None and scene.verify_path(P)["passed"] and scene.verify_path(x["q"])["passed"]
+                    e.result(passed, paths=int(passed))
+                if passed:
                     np.savez_compressed(
                         dest / "command.npz",
                         **x,

@@ -8,6 +8,7 @@ import numpy as np
 
 from v5_common import ROOT, load, read, sha, write
 from v6_common import URDF, V54, WEIGHTS
+from v62_timing import clock, enabled, flush, mark, stage_for
 
 OUT = (ROOT / os.getenv("V61_OUTPUT", "results/v61")).resolve()
 GEOMETRY = ROOT / "results/v42/geometry/manifest.json"
@@ -37,8 +38,9 @@ def inputs():
 
 
 def configuration():
-    if OUT.parent != ROOT / "results" or not OUT.name.startswith("v61"):
-        raise ValueError("V6.1 requires a separate results directory")
+    prefix = "v62" if enabled() else "v61"
+    if OUT.parent != ROOT / "results" or not OUT.name.startswith(prefix):
+        raise ValueError(f"{prefix} requires a separate results directory")
     design = read(MODELS)
     tools = {}
     for name in ("0", "45", "75"):
@@ -64,7 +66,15 @@ def request(folder, target, command, source, mode, stats):
     item = dict(task=target.task, key=folder.name, command=rel(f), command_sha256=sha(f),
                 originating_target_sha256=target.row["target_sha256"], source=source,
                 mode=mode, stats=stats, submitted_at=time.time())
+    if enabled():
+        stamp = clock()
+        item["submitted_mono_ns"] = stamp[1]
+        mark(target.task, stage_for(source, mode), "command_submitted", at=stamp,
+             key=folder.name, source=source, mode=mode, sha256=item["command_sha256"],
+             paths=1, states=len(command["q"]))
     write(folder / "request.json", item)
+    if enabled():
+        flush()
     return item
 
 

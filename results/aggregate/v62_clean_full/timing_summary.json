@@ -1,0 +1,115 @@
+{
+  "start_epoch_ns": 1797002092777487559,
+  "paths_total": 162,
+  "paths_by_phase": {
+    "2": 7,
+    "1.3": 147,
+    "3": 6,
+    "4": 2
+  },
+  "passed": 162,
+  "trace_events": 3799,
+  "proposed_commands": 162,
+  "child_returned_wall_s": 3493.903444925,
+  "child_returned_epoch_ns": 1797005586680938471,
+  "exit_code": 0,
+  "phase_timing": [
+    {
+      "stage": "1.1",
+      "paths_recovered": 0,
+      "planning_tasks": 162,
+      "planning_first_start_s": 220.093182484,
+      "planning_last_end_s": 604.936151903,
+      "planning_span_s": 384.842969419,
+      "planning_active_union_s": 9.970372125,
+      "planning_max_overlap": 2,
+      "last_plan_s": null,
+      "last_geometry_s": null,
+      "last_replay_s": null
+    },
+    {
+      "stage": "1.2",
+      "paths_recovered": 0,
+      "planning_tasks": 162,
+      "planning_first_start_s": 220.188196324,
+      "planning_last_end_s": 612.0454166,
+      "planning_span_s": 391.857220276,
+      "planning_active_union_s": 366.140702405,
+      "planning_max_overlap": 6,
+      "last_plan_s": null,
+      "last_geometry_s": null,
+      "last_replay_s": null
+    },
+    {
+      "stage": "1.3",
+      "paths_recovered": 147,
+      "planning_tasks": 162,
+      "planning_first_start_s": 22.694493138,
+      "planning_last_end_s": 621.315118834,
+      "planning_span_s": 598.620625696,
+      "planning_active_union_s": 553.904787991,
+      "planning_max_overlap": 7,
+      "last_plan_s": 621.324985386,
+      "last_geometry_s": 1138.309413401,
+      "last_replay_s": 2040.567846369
+    },
+    {
+      "stage": "2",
+      "paths_recovered": 7,
+      "planning_tasks": 7,
+      "planning_first_start_s": 252.667921267,
+      "planning_last_end_s": 545.714037031,
+      "planning_span_s": 293.046115764,
+      "planning_active_union_s": 50.275786157,
+      "planning_max_overlap": 2,
+      "last_plan_s": 545.733850458,
+      "last_geometry_s": 2685.962111255,
+      "last_replay_s": 2728.304058925
+    },
+    {
+      "stage": "3",
+      "paths_recovered": 6,
+      "planning_tasks": 8,
+      "planning_first_start_s": 296.116627666,
+      "planning_last_end_s": 2587.711780582,
+      "planning_span_s": 2291.595152916,
+      "planning_active_union_s": 1078.32679455,
+      "planning_max_overlap": 18,
+      "last_plan_s": 2587.710113785,
+      "last_geometry_s": 2660.808192155,
+      "last_replay_s": 2739.096735825
+    },
+    {
+      "stage": "4",
+      "paths_recovered": 2,
+      "planning_tasks": 3,
+      "planning_first_start_s": 659.272195473,
+      "planning_last_end_s": 3484.390634106,
+      "planning_span_s": 2825.118438633,
+      "planning_active_union_s": 2526.156914592,
+      "planning_max_overlap": 10,
+      "last_plan_s": 1415.789167053,
+      "last_geometry_s": 1480.144346778,
+      "last_replay_s": 2051.086436984
+    }
+  ],
+  "checkpoints": {
+    "plan": {
+      "paths": 162,
+      "last_s": 2587.710113785,
+      "final_task": "R21_W003"
+    },
+    "geometry": {
+      "paths": 162,
+      "last_s": 2685.962111255,
+      "final_task": "R11_W001"
+    },
+    "replay": {
+      "paths": 162,
+      "last_s": 2739.096735825,
+      "final_task": "R21_W003"
+    }
+  },
+  "pipeline_summary_s": 3493.687495405,
+  "isaac_session_done_s": 2739.09833171
+}

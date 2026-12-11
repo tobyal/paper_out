@@ -159,7 +159,7 @@ def make_dense(p, coarse, params, robot, limits, scene):
     return None
 
 
-def seed_flow(p, row, profile, mode, tag, scene, solver, robot, root=OUT):
+def seed_flow(p, row, profile, mode, tag, scene, solver, robot, root=OUT, *, trace_stage=None):
     from v53_cad_plan import flow
 
     # The fixed 180 mm representation preserves each desired flange pose.
@@ -175,7 +175,8 @@ def seed_flow(p, row, profile, mode, tag, scene, solver, robot, root=OUT):
     if not derived.exists():
         np.savez_compressed(derived, **d)
     new = dict(row, target=derived.relative_to(ROOT).as_posix(), target_sha256=sha(derived))
-    run = flow(solver, robot, scene, new, key, p.tool_180, root=root / "flow")
+    run = flow(solver, robot, scene, new, key, p.tool_180, root=root / "flow",
+               trace_stage=trace_stage, trace_mode=mode)
     folder = root / "flow/plan" / key / p.task
     pool = load(folder / "flow.npz")
     rails = []
