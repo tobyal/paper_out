@@ -1,0 +1,136 @@
+{
+  "initial": {
+    "network": {
+      "coupling_layer": "glow",
+      "nb_nodes": 12,
+      "dim_latent_space": 8,
+      "coeff_fn_config": 3,
+      "coeff_fn_internal_size": 512,
+      "permute_random_enabled": true,
+      "sigmoid_on_output": false,
+      "lambd_predict": 1.0,
+      "init_scale": 0.04473500291638653,
+      "rnvp_clamp": 2.5,
+      "y_noise_scale": 1e-07,
+      "zeros_noise_scale": 0.001,
+      "softflow_noise_scale": 0.001,
+      "softflow_enabled": true
+    },
+    "steps": 0,
+    "seed": 0,
+    "selection": "initialization only",
+    "dataset_sha256": "9c55e2971c57c16a4e309f1a4ef740e663b4efb891c6d6af6e134c754e9ed2f1",
+    "training_examples_seen": 0,
+    "weights_sha256": "17e2d71facaf56e67e5777560428c44a3988d461b6cf80743fc10e3bb176161d",
+    "urdf_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+    "tensor_sha256": "a2ff2519393e9988adf43841b1f735cefc02564168744e04540af7717ab08338",
+    "two_initializations_identical": true,
+    "strict_state_dict_load": true,
+    "torch": "2.7.0+cu126",
+    "gpu": "NVIDIA RTX A6000",
+    "formal_eligible": false
+  },
+  "trained": {
+    "weights_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+    "dataset_sha256": "9c55e2971c57c16a4e309f1a4ef740e663b4efb891c6d6af6e134c754e9ed2f1",
+    "urdf_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+    "network": {
+      "coupling_layer": "glow",
+      "nb_nodes": 12,
+      "dim_latent_space": 8,
+      "coeff_fn_config": 3,
+      "coeff_fn_internal_size": 512,
+      "permute_random_enabled": true,
+      "sigmoid_on_output": false,
+      "lambd_predict": 1.0,
+      "init_scale": 0.04473500291638653,
+      "rnvp_clamp": 2.5,
+      "y_noise_scale": 1e-07,
+      "zeros_noise_scale": 0.001,
+      "softflow_noise_scale": 0.001,
+      "softflow_enabled": true
+    },
+    "identity_hash": "b656a7578f8108ee7fac101f76dd80dd33cb9a7a04f61445b565df9cb0edd363",
+    "steps": 20000,
+    "formal_eligible": false,
+    "gpu": "NVIDIA RTX A6000",
+    "torch": "2.7.0+cu126"
+  },
+  "v3": {
+    "urdf": "assets/assumption_robot/robot.urdf",
+    "checkpoint_root": "checkpoints/abb_v2_capacity12_100k_seed0",
+    "output_root": "results/v3/fresh_evaluation_fast/v2_20k",
+    "count": 1000,
+    "ks": [
+      1,
+      10,
+      175
+    ],
+    "steps": 15,
+    "refinement_batch_size": 4096,
+    "seed": 20261127,
+    "resume": true,
+    "test_data": "results/v3/fresh_fk_confirmation_20261129.npz",
+    "clamp_inset": 1e-06,
+    "uniform_reference": null,
+    "urdf_sha256": "a516368da13e4e8cf93db5a89c94b05ac2dbc988516abe3f797f518377efb657",
+    "weights_sha256": "ca81a793167bc78b26025932059db18ebe6d8089e7992bcd58565cd7cbf150cd",
+    "dataset_sha256": "ec61e78dd73308f6b66076933be2b9f1f735b382a1dfeb357f0153cd4d117a17",
+    "training_dataset_sha256": "9c55e2971c57c16a4e309f1a4ef740e663b4efb891c6d6af6e134c754e9ed2f1",
+    "source_hash": "80708bbe3f03a71b016a5e991b4277104f40fda3ad59998b30c08b3c47c59334",
+    "scope": "ASSUMPTION heldout kinematics only",
+    "formal_eligible": false
+  },
+  "catalog": {
+    "panda__full__lp191_5.25m": {
+      "robot_name": "panda",
+      "dim_latent_space": 7,
+      "nb_nodes": 12,
+      "coeff_fn_internal_size": 1024
+    },
+    "panda_lite_tpm": {
+      "robot_name": "panda",
+      "dim_latent_space": 7,
+      "nb_nodes": 6,
+      "coeff_fn_internal_size": 1024
+    },
+    "fetch_full_temp_nsc_tpm": {
+      "robot_name": "fetch",
+      "dim_latent_space": 8,
+      "nb_nodes": 12,
+      "coeff_fn_internal_size": 1024
+    },
+    "fetch__large__ns183_9.75m": {
+      "robot_name": "fetch",
+      "dim_latent_space": 8,
+      "nb_nodes": 16,
+      "coeff_fn_internal_size": 1024
+    },
+    "fetch_arm__large__mh186_9.25m": {
+      "robot_name": "fetch_arm",
+      "dim_latent_space": 10,
+      "nb_nodes": 16,
+      "coeff_fn_internal_size": 1024
+    },
+    "rizon4__snowy-brook-208__global_step=2.75M": {
+      "robot_name": "rizon4",
+      "dim_latent_space": 7,
+      "nb_nodes": 12,
+      "coeff_fn_internal_size": 1024
+    }
+  },
+  "upstream": "19634d436eb805f22578b4c5b6526f96d91d0323",
+  "hashes": {
+    "scripts/train_ikflow.py": "0299ff8fa8b1dc233e16da03d91c2196d826b3c917e7c6109277c615ea1573d6",
+    "scripts/v6_e1.py": "34321203e62c044d74e8db410b18d0a68d90a450ff039cf78394ea74d1b1543e",
+    "scripts/v6_common.py": "301cae7d1497696d5c229746a0ff9640c0cf582ef3455b6c881fb07cb4f36c00",
+    "scripts/evaluate_ikflow.py": "80708bbe3f03a71b016a5e991b4277104f40fda3ad59998b30c08b3c47c59334",
+    "src/industrial_cppflow/learning.py": "a759459293d3cec4323aba9013b87e7a75438d6b4e88b1e530c33ac2ad64e78e",
+    "src/industrial_cppflow/upstream_adapter.py": "a416db045ce0fc685374b427ba49bec6f600864a1968c5ab35911fd81a089b1f",
+    "src/industrial_cppflow/tcp_optimization.py": "93bc1a1b2bae063b09357286f237e8b48e358dc36d875ae6b57eedb552a3e0db",
+    "external/ikflow/ikflow/model.py": "34cd999b2e5e5ac64ac218a84ecd8118f0878fbbaddaa19af73eb21e7dba0890",
+    "external/ikflow/ikflow/model_descriptions.yaml": "18914b341630a2be90d523475ecd2384413040dec9cb649b45f423806a418768",
+    "results/v6/specification.json": "b1f53bd5e7bef61e5710b5a810b88ba79f005d9044ee4b5120710f746c886367",
+    "results/v3/fresh_evaluation_fast/v2_20k/metrics.json": "985108b306da39e2da8097d40f1d69dcb26fdc909a59f6f0484eb3f6d022d100"
+  }
+}

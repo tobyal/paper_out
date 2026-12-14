@@ -1,0 +1,14 @@
+{
+  "checked_archives": 18,
+  "unique_targets": 1000,
+  "train_val_test_overlap_exact_q_or_y": 0,
+  "training_log_sha256": "6732dd549871b3b1b8513b1390e101d83ab253906ce833334e02ad2b9eb6628d",
+  "step_of_lowest_recorded_validation_nll": 19800,
+  "v3_summary_sha256": "3c592497debee0e65e929d7329dd138721a3413454c2dac2b452cc14d1567e1f",
+  "uniform_seeds_verified": true,
+  "v3_aggregate_matches": true,
+  "thresholds_mm_deg": [
+    0.1,
+    0.1
+  ]
+}

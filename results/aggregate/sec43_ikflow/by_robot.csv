@@ -1,0 +1,13 @@
+robot,method,paths,nodes,solved
+R11,Numeric,57,1954,50
+R12,Numeric,24,1001,22
+R21,Numeric,57,1884,52
+R22,Numeric,24,957,22
+R11,Untrained,57,1954,33
+R12,Untrained,24,1001,13
+R21,Untrained,57,1884,32
+R22,Untrained,24,957,19
+R11,Ours,57,1954,53
+R12,Ours,24,1001,22
+R21,Ours,57,1884,53
+R22,Ours,24,957,24

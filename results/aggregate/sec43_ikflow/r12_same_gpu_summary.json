@@ -1,0 +1,13 @@
+{
+  "scope": "R12",
+  "reference": "Untrained",
+  "both": 16,
+  "trained_only": 6,
+  "reference_only": 2,
+  "neither": 0,
+  "faster": 15,
+  "equal": 0,
+  "reference_median_s": 1.8737405855208635,
+  "trained_median_s": 0.5795799009501934,
+  "median_paired_ratio": 2.7768298140507994
+}

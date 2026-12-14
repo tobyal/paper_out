@@ -1,0 +1,28 @@
+timestamp, index, name, memory.free [MiB], utilization.gpu [%]
+2026/12/14 17:31:39.052, 0, NVIDIA RTX A6000, 12912 MiB, 100 %
+2026/12/14 17:31:39.056, 1, NVIDIA RTX A6000, 2817 MiB, 100 %
+2026/12/14 17:31:39.059, 2, NVIDIA RTX A6000, 3849 MiB, 100 %
+2026/12/14 17:31:39.061, 3, NVIDIA RTX A6000, 43175 MiB, 0 %
+FK GPU 3
+2026-12-14T17:32:01+08:00
+timestamp, index, name, memory.free [MiB], utilization.gpu [%]
+2026/12/14 17:32:01.606, 0, NVIDIA RTX A6000, 12912 MiB, 100 %
+2026/12/14 17:32:01.610, 1, NVIDIA RTX A6000, 2817 MiB, 100 %
+2026/12/14 17:32:01.613, 2, NVIDIA RTX A6000, 3849 MiB, 100 %
+2026/12/14 17:32:01.615, 3, NVIDIA RTX A6000, 43175 MiB, 0 %
+pilot GPUs 0 1 2 3
+{'stage': 'pilot', 'tasks': 24, 'nodes': 1001, 'successes': 13, 'verified': True}
+2026-12-14T17:36:04+08:00
+timestamp, index, name, memory.free [MiB], utilization.gpu [%]
+2026/12/14 17:36:04.678, 0, NVIDIA RTX A6000, 12912 MiB, 100 %
+2026/12/14 17:36:04.683, 1, NVIDIA RTX A6000, 2817 MiB, 100 %
+2026/12/14 17:36:04.686, 2, NVIDIA RTX A6000, 3849 MiB, 100 %
+2026/12/14 17:36:04.688, 3, NVIDIA RTX A6000, 43175 MiB, 0 %
+extend GPUs 0 1 2 3
+{'stage': 'extend', 'tasks': 138, 'nodes': 4795, 'successes': 84, 'verified': True}
+timestamp, index, name, memory.free [MiB], utilization.gpu [%]
+2026/12/14 17:56:28.807, 0, NVIDIA RTX A6000, 12912 MiB, 100 %
+2026/12/14 17:56:28.811, 1, NVIDIA RTX A6000, 2817 MiB, 100 %
+2026/12/14 17:56:28.814, 2, NVIDIA RTX A6000, 3849 MiB, 99 %
+2026/12/14 17:56:28.817, 3, NVIDIA RTX A6000, 42508 MiB, 8 %
+2026-12-14T17:56:28+08:00

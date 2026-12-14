@@ -1,0 +1,7 @@
+K,reference,both,trained_only,reference_only,neither,more_valid,same_valid,fewer_valid
+1,Uniform,349,356,104,191,356,540,104
+1,Untrained,293,412,87,208,412,501,87
+10,Uniform,958,39,1,2,860,77,63
+10,Untrained,943,54,1,2,915,52,33
+175,Uniform,1000,0,0,0,993,2,5
+175,Untrained,999,1,0,0,1000,0,0

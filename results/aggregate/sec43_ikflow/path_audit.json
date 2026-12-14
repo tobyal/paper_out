@@ -1,0 +1,15 @@
+{
+  "tasks": 162,
+  "nodes": 5796,
+  "verified_independent_fk": 395,
+  "new_failures_last_in_budget": {
+    "pose": 44,
+    "pose+continuity": 20,
+    "continuity": 1
+  },
+  "hashes": {
+    "e1_task_results.csv": "e09922fed9e9f96891b9b2253f449372346e1314920045a064ffd72015344f80",
+    "e1_paired_times.csv": "6c626da2e9b048fdbd53b4104a6d87109c2dae38b0d1b7b2e27ba9a7a59c4a2f",
+    "e1_budget.csv": "9754e4cafaa68ea03fcf936d37bbf0efb532bded725f024c8820b3be166b84d7"
+  }
+}
