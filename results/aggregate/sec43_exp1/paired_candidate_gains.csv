@@ -1,0 +1,7 @@
+K,reference,more,equal,fewer,additional_valid,additional_solved,gain_valid_pp
+1,Numerical,356,540,104,252,252,25.200000
+1,Untrained,412,501,87,325,325,32.500000
+10,Numerical,860,77,63,2828,38,28.280000
+10,Untrained,915,52,33,3438,53,34.380000
+175,Numerical,993,2,5,49582,0,28.332571
+175,Untrained,1000,0,0,62243,1,35.567429

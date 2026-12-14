@@ -1,0 +1,6 @@
+Verified step-zero manifest, architecture, weight files, test data, evaluator.
+2026-12-14T21:22:36+08:00
+index, name, memory.free [MiB], utilization.gpu [%]
+3, NVIDIA RTX A6000, 43175 MiB, 0 %
+2026-12-14T21:23:07+08:00
+Untrained evaluation available. Numerical and Ours are from V3.
